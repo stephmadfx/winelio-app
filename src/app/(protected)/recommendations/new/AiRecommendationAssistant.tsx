@@ -696,6 +696,10 @@ export function AiRecommendationAssistant({
       name: p.company_name ?? `${p.first_name ?? ""} ${p.last_name ?? ""}`.trim(),
       category_name: p.category_name,
       city: p.city,
+      avg_rating: p.avg_rating,
+      review_count: p.review_count,
+      is_claimed: p.is_claimed,
+      distance: p.distance,
     }));
 
     try {

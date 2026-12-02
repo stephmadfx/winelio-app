@@ -435,15 +435,100 @@ export type CandidateProOption = {
   name: string;
   category_name: string | null;
   city: string | null;
+  avg_rating?: number | null;
+  review_count?: number;
+  is_claimed?: boolean;
+  distance?: number | null;
+};
+
+export type ResolvedProSelection = CandidateProOption & {
+  selectionAnnouncement?: string;
 };
 
 const NEGATIVE_CHOICE_RE =
   /\b(aucun|pas\s+celui|pas\s+ceux|un\s+autre|une\s+autre|ailleurs|change\w*|plutot\s+(?:a|sur|vers)\b|non\b)/;
 
+const CLOSEST_PRO_RE =
+  /\b(le\s+plus\s+proche|la\s+plus\s+proche|le\s+plus\s+pres|moins\s+loin|plus\s+a\s+cote)\b/;
+
+const BEST_QUALITY_PRO_RE =
+  /\b(mieux\s+not\w*|plus\s+not\w*|plus\s+dot\w*|meilleur\w*\s+(?:note\w*|avis|pro\w*|artisan\w*|agence\w*|conseiller\w*)?|le\s+meilleur|la\s+meilleure|plus\s+competent\w*|plus\s+serieux|plus\s+serieuse|plus\s+fiable\w*|plus\s+recommand\w*|plus\s+qualifi\w*|plus\s+experiment\w*|pro\s+verifi\w*|fiche\s+verifi\w*|(?:lequel|laquelle|qui)\s+.*(?:conseill\w*|recommand\w*|choisir\w*|prendr\w*|meilleur\w*|mieux|serieux|serieuse|competent\w*|not\w*|dot\w*)|(?:choisis\w*|prends|selectionn\w*|mets|retenir|garde)\s+.*(?:meilleur\w*|serieux|serieuse|competent\w*|not\w*|dot\w*|fiable\w*|verifi\w*|pour\s+moi|que\s+tu\s+(?:veux|conseill\w*|recommand\w*)))\b/;
+
+function pickSmartCandidateByCriteria(
+  normMessage: string,
+  recentPros: CandidateProOption[],
+): ResolvedProSelection | null {
+  if (CLOSEST_PRO_RE.test(normMessage)) {
+    const sortedByDist = [...recentPros].sort(
+      (a, b) => (a.distance ?? 9999) - (b.distance ?? 9999) || a.rank - b.rank,
+    );
+    const best = sortedByDist[0];
+    if (!best) return null;
+    const distPart =
+      best.distance != null ? ` (${Math.max(1, Math.round(best.distance))} km)` : "";
+    return {
+      ...best,
+      selectionAnnouncement: `Je vous sélectionne ${best.name}, le plus proche du secteur${distPart} !`,
+    };
+  }
+
+  if (!BEST_QUALITY_PRO_RE.test(normMessage)) return null;
+
+  // 1. Priorité aux professionnels ayant déjà des avis clients sur Winelio
+  const withReviews = recentPros.filter(
+    (p) => (p.review_count ?? 0) > 0 && p.avg_rating != null,
+  );
+  if (withReviews.length > 0) {
+    const scoreOf = (p: CandidateProOption) =>
+      (p.avg_rating ?? 0) + Math.min(0.25, Math.log10((p.review_count ?? 0) + 1) * 0.15);
+    withReviews.sort(
+      (a, b) =>
+        scoreOf(b) - scoreOf(a) ||
+        Number(Boolean(b.is_claimed)) - Number(Boolean(a.is_claimed)) ||
+        (a.distance ?? 9999) - (b.distance ?? 9999) ||
+        a.rank - b.rank,
+    );
+    const best = withReviews[0];
+    const ratingStr = Number.isInteger(best.avg_rating)
+      ? String(best.avg_rating)
+      : best.avg_rating!.toFixed(1).replace(".", ",");
+    const avisLabel = (best.review_count ?? 0) > 1 ? `${best.review_count} avis` : "1 avis";
+    return {
+      ...best,
+      selectionAnnouncement: `Je vous sélectionne ${best.name}, le mieux noté sur Winelio (${ratingStr}/5 sur ${avisLabel}) !`,
+    };
+  }
+
+  // 2. À défaut d'avis, priorité aux membres professionnels inscrits et vérifiés sur Winelio (SIRET contrôlé + partenaires prioritaires)
+  const verifiedPros = recentPros.filter((p) => Boolean(p.is_claimed));
+  if (verifiedPros.length > 0) {
+    verifiedPros.sort((a, b) => a.rank - b.rank || (a.distance ?? 9999) - (b.distance ?? 9999));
+    const best = verifiedPros[0];
+    const distPart =
+      best.distance != null ? ` à ${Math.max(1, Math.round(best.distance))} km` : "";
+    return {
+      ...best,
+      selectionAnnouncement: `Je vous sélectionne ${best.name}, professionnel vérifié du réseau Winelio${distPart} !`,
+    };
+  }
+
+  // 3. Si aucun pro du secteur n'a encore d'avis ni de fiche vérifiée : retenir le plus proche en toute transparence
+  const closest = [...recentPros].sort(
+    (a, b) => (a.distance ?? 9999) - (b.distance ?? 9999) || a.rank - b.rank,
+  )[0];
+  if (!closest) return null;
+  const distPart =
+    closest.distance != null ? ` (${Math.max(1, Math.round(closest.distance))} km)` : "";
+  return {
+    ...closest,
+    selectionAnnouncement: `Aucun n'a encore d'avis sur Winelio dans ce secteur : je vous retiens ${closest.name}, le plus proche${distPart} (vous pouvez toucher « Changer » si vous en préférez un autre) !`,
+  };
+}
+
 export function resolveSpokenProSelection(
   userMessage: string,
   recentPros: CandidateProOption[] | undefined,
-): CandidateProOption | null {
+): ResolvedProSelection | null {
   if (!recentPros || recentPros.length === 0) return null;
   const norm = foldText(userMessage);
   if (!norm || NEGATIVE_CHOICE_RE.test(norm)) return null;
@@ -473,6 +558,10 @@ export function resolveSpokenProSelection(
   ) {
     return recentPros[0];
   }
+
+  // 3. Sélection intelligente par critère ("le mieux noté", "le plus sérieux", "le plus compétent", "lequel tu conseilles", "le plus proche")
+  const criteriaPick = pickSmartCandidateByCriteria(norm, recentPros);
+  if (criteriaPick) return criteriaPick;
 
   // 3. Correspondance sur le nom de l'entreprise ou du professionnel proposé
   const STOP_WORDS = new Set([

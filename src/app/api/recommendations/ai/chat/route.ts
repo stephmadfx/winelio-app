@@ -224,6 +224,10 @@ type RecentProSummary = {
   name: string;
   category_name: string | null;
   city: string | null;
+  avg_rating?: number | null;
+  review_count?: number;
+  is_claimed?: boolean;
+  distance?: number | null;
 };
 
 type DraftInput = {
@@ -488,16 +492,16 @@ export async function POST(req: Request) {
         city: rp.city,
         latitude: null,
         longitude: null,
-        distance: null,
-        avg_rating: null,
-        review_count: 0,
-        is_claimed: false,
+        distance: rp.distance ?? null,
+        avg_rating: rp.avg_rating ?? null,
+        review_count: rp.review_count ?? 0,
+        is_claimed: Boolean(rp.is_claimed),
         last_active_at: new Date().toISOString(),
       });
     }
   }
 
-  // Résolution déterministe immédiate si le membre désigne un pro proposé récemment ("le premier", "oui", ou son nom)
+  // Résolution déterministe immédiate si le membre désigne un pro proposé récemment ("le premier", "le mieux noté", "le plus sérieux", "oui", ou son nom)
   const preSelectedPro = !draft?.selectedProId
     ? resolveSpokenProSelection(latestUserMessage, draft?.recentProfessionals)
     : null;
@@ -506,16 +510,18 @@ export async function POST(req: Request) {
     if (lastSearchedPros.has(preSelectedPro.id)) {
       patch.selectedPro = lastSearchedPros.get(preSelectedPro.id)!;
     }
-    // Court-circuit instantané (0 appel LLM) si le message ne contient que le choix du professionnel
+    const announcement =
+      preSelectedPro.selectionAnnouncement ?? `C'est bien noté pour ${preSelectedPro.name} !`;
+    // Court-circuit instantané (0 appel LLM) si le message ne contient que le choix ou le critère de sélection
     const strippedChoice = fold(latestUserMessage)
       .replace(fold(preSelectedPro.name), "")
       .replace(
-        /\b(je|le|la|les|choisis|prends|selectionne|retenir|opte|pour|plutot|premier|1er|deuxieme|second|2e|2eme|troisieme|3e|3eme|quatrieme|cinquieme|sixieme|dernier|numero|oui|ok|d['’\s]*accord|parfait|tres\s+bien|vas[\s-]y|celui[\s-]la|ca\s+me\s+va|c['’\s]*est\s+bon|valide|[1-6])\b/g,
+        /\b(je|tu|me|moi|nous|vous|le|la|les|un|une|du|de|des|et|ou|en|dans|parmi|liste|choisis\w*|prends|selectionn\w*|retenir|opte|mets|garde|conseill\w*|recommand\w*|peux|pourrais|veux|voudrais|aimerais|s['’\s]*il\s+te\s+plait|stp|svp|pour|plutot|premier|1er|deuxieme|second|2e|2eme|troisieme|3e|3eme|quatrieme|cinquieme|sixieme|dernier|numero|oui|ok|d['’\s]*accord|parfait|tres\s+bien|vas[\s-]y|celui[\s-]la|celui|celle|qui|est|a|ont|avec|lequel|laquelle|mieux|plus|meilleur\w*|not\w*|dot\w*|avis|competent\w*|serieux|serieuse|fiable\w*|qualifi\w*|experiment\w*|verifi\w*|proche|pres|loin|pro\w*|artisan\w*|agence\w*|[1-6])\b/g,
         " ",
       )
       .replace(/[^a-z0-9]/g, "")
       .trim();
-    if (strippedChoice.length <= 3 && !isUserMetaOrBypassQuestion(latestUserMessage)) {
+    if (strippedChoice.length <= 4 && !isUserMetaOrBypassQuestion(latestUserMessage)) {
       const afterPick = computeMissingState(draft, patch, 0);
       const cleanQuestion = afterPick.suggestedQuestion.replace(
         /^(?:Parfait|Merci|C'est (?:bien )?noté(?:\s+pour\s+[^!]+)?)\s*!\s*/i,
@@ -523,7 +529,7 @@ export async function POST(req: Request) {
       );
       return NextResponse.json(
         {
-          reply: `C'est bien noté pour ${preSelectedPro.name} ! ${cleanQuestion}`,
+          reply: `${announcement} ${cleanQuestion}`,
           patch,
         },
         { headers: { "Cache-Control": "no-store" } },
@@ -1211,6 +1217,13 @@ Brouillon : ${draftSummary}`;
         !surfacedContacts?.length
       ) {
         let directReply = postToolStatus.suggestedQuestion;
+        if (preSelectedPro?.selectionAnnouncement) {
+          const cleanQ = directReply.replace(
+            /^(?:Parfait|Merci|C'est (?:bien )?noté(?:\s+pour\s+[^!]+)?)\s*!\s*/i,
+            "",
+          );
+          directReply = `${preSelectedPro.selectionAnnouncement} ${cleanQ}`;
+        }
         if (justCapturedSpokenEmail && !directReply.toLowerCase().includes(justCapturedSpokenEmail)) {
           directReply = `J'ai bien noté l'e-mail ${justCapturedSpokenEmail}${
             justCapturedSpokenName ? ` pour ${justCapturedSpokenName}` : ""

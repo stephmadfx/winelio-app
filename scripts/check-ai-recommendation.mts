@@ -183,6 +183,33 @@ assert.equal(resolveSpokenProSelection("Je choisis Antoine Futura", samplePros)?
 assert.equal(resolveSpokenProSelection("Non aucun des deux, cherche à Lille", samplePros), null);
 assert.equal(resolveSpokenProSelection("Oui vas-y je le prends", [samplePros[0]])?.id, "dj-1");
 
+// Sélection intelligente par critères (avis Winelio -> pro vérifié -> proximité, y compris "le plus doté")
+const ratedAndVerifiedPros = [
+  { rank: 1, id: "p-1", name: "Artisan Annuaire", category_name: "Plomberie", city: "Maubeuge", avg_rating: null, review_count: 0, is_claimed: false, distance: 2 },
+  { rank: 2, id: "p-2", name: "Pro Vérifié Winelio", category_name: "Plomberie", city: "Hautmont", avg_rating: null, review_count: 0, is_claimed: true, distance: 4 },
+  { rank: 3, id: "p-3", name: "Top Artisan 5 Étoiles", category_name: "Plomberie", city: "Aulnoye", avg_rating: 4.9, review_count: 6, is_claimed: true, distance: 9 },
+];
+const pickRated = resolveSpokenProSelection("Peux-tu me choisir le plus compétent et le plus sérieux ?", ratedAndVerifiedPros);
+assert.equal(pickRated?.id, "p-3");
+assert.ok(pickRated?.selectionAnnouncement?.includes("4,9/5 sur 6 avis"));
+
+const pickDote = resolveSpokenProSelection("Prends le plus doté de la liste", ratedAndVerifiedPros);
+assert.equal(pickDote?.id, "p-3");
+
+const pickClosest = resolveSpokenProSelection("Choisis le plus proche", ratedAndVerifiedPros);
+assert.equal(pickClosest?.id, "p-1");
+assert.ok(pickClosest?.selectionAnnouncement?.includes("le plus proche"));
+
+const withoutReviews = ratedAndVerifiedPros.slice(0, 2);
+const pickVerified = resolveSpokenProSelection("Lequel tu me conseilles ?", withoutReviews);
+assert.equal(pickVerified?.id, "p-2");
+assert.ok(pickVerified?.selectionAnnouncement?.includes("professionnel vérifié"));
+
+const unverifiedOnly = [ratedAndVerifiedPros[0]];
+const pickFallbackClosest = resolveSpokenProSelection("Choisis le meilleur pour moi", unverifiedOnly);
+assert.equal(pickFallbackClosest?.id, "p-1");
+assert.ok(pickFallbackClosest?.selectionAnnouncement?.includes("Aucun n'a encore d'avis"));
+
 // Épellation lettre par lettre + auto-recommandation + mapping des 26 catégories
 assert.equal(
   cleanGuardrailEmail("l e f e b v r e point marc arobase orange point fr"),
