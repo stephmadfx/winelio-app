@@ -252,15 +252,13 @@ export function AiRecommendationAssistant({
     }
   }, [messages, transcribing, thinking]);
 
-  const setAudioSessionMode = (forRecording: boolean) => {
+  const setAudioSessionMode = (mode: "play-and-record" | "auto") => {
     if (typeof window === "undefined") return;
     try {
       const nav = navigator as Navigator & { audioSession?: { type?: string } };
-      if (nav.audioSession) {
-        const desired = forRecording ? "play-and-record" : "playback";
-        if (nav.audioSession.type !== desired) {
-          nav.audioSession.type = desired;
-        }
+      if (nav.audioSession && nav.audioSession.type !== mode) {
+        // Sur iOS WebKit/WKWebView, ne JAMAIS forcer "playback" avant ou pendant un flux micro : WebKit rejette alors getUserMedia() ou coupe la piste active !
+        nav.audioSession.type = mode;
       }
     } catch {
       // Ignoré sur les navigateurs sans navigator.audioSession
@@ -269,7 +267,9 @@ export function AiRecommendationAssistant({
 
   const unlockAudioContext = (forRecording = false) => {
     if (typeof window === "undefined") return null;
-    setAudioSessionMode(forRecording);
+    setAudioSessionMode(forRecording || Boolean(mediaStreamRef.current) ? "play-and-record" : "auto");
+    // Sur iOS, ne pas instancier AudioContext AVANT getUserMedia() (verrouille AVAudioSession)
+    if (forRecording && !mediaStreamRef.current) return audioCtxRef.current;
     const Ctx =
       window.AudioContext ||
       (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -306,8 +306,11 @@ export function AiRecommendationAssistant({
       mediaStreamRef.current.getAudioTracks().forEach((t) => {
         t.enabled = !muted;
       });
+      // Tant que le MediaStream existe, garder "play-and-record" sur iOS pour que WebKit ne tue pas la piste micro
+      setAudioSessionMode("play-and-record");
+    } else {
+      setAudioSessionMode("auto");
     }
-    setAudioSessionMode(!muted);
   };
 
   const stopAudioPlayback = (completedNaturally = false) => {
@@ -372,7 +375,7 @@ export function AiRecommendationAssistant({
       mediaStreamRef.current = null;
     }
     mediaRecorderRef.current = null;
-    setAudioSessionMode(false);
+    setAudioSessionMode("auto");
   };
 
   const setHandsFreeState = (active: boolean) => {
@@ -861,7 +864,9 @@ export function AiRecommendationAssistant({
     if (existing && existing.getAudioTracks().some((t) => t.readyState === "live")) {
       return existing;
     }
-    cleanupMediaStream();
+    if (existing) {
+      cleanupMediaStream();
+    }
 
     if (isAndroidNativeWithoutMicManifest()) {
       setHandsFreeState(false);
@@ -880,6 +885,9 @@ export function AiRecommendationAssistant({
 
     const platform = getWinelioNativePlatform();
     const androidBuild = getNativeAndroidBuild();
+    const isIosLike =
+      platform === "ios" ||
+      (typeof navigator !== "undefined" && /iPhone|iPad|iPod/i.test(navigator.userAgent));
 
     try {
       // Android natif (build >= 20) : demande groupée Micro + Contacts en un seul appel système avant getUserMedia
@@ -902,14 +910,25 @@ export function AiRecommendationAssistant({
         }
       }
 
-      const audioConstraints: MediaTrackConstraints = {
-        echoCancellation: true,
-        noiseSuppression: true,
-        autoGainControl: true,
-      };
-      // Sur iOS : appel direct dans le geste utilisateur (sans await intermédiaire)
+      // Positionne explicitement "play-and-record" juste avant getUserMedia (indispensable sur iOS WebKit)
+      setAudioSessionMode("play-and-record");
+
+      // Sur iOS WebKit/WKWebView : { audio: true } direct dans le geste utilisateur (AVAudioSession gère l'annulation d'écho matériellement)
+      const requestMedia = () =>
+        isIosLike
+          ? navigator.mediaDevices.getUserMedia({ audio: true })
+          : navigator.mediaDevices
+              .getUserMedia({
+                audio: {
+                  echoCancellation: true,
+                  noiseSuppression: true,
+                  autoGainControl: true,
+                },
+              })
+              .catch(() => navigator.mediaDevices.getUserMedia({ audio: true }));
+
       // Sur Android builds < 20 : garde-fou de 2,8 s si RNCWebChromeClient ne rejette pas un refus micro
-      const rawMediaPromise = navigator.mediaDevices.getUserMedia({ audio: audioConstraints });
+      const rawMediaPromise = requestMedia();
       const stream =
         platform === "android" && androidBuild < 20
           ? await new Promise<MediaStream>((resolve, reject) => {
@@ -948,10 +967,27 @@ export function AiRecommendationAssistant({
     } catch {
       setHandsFreeState(false);
       cleanupMediaStream();
-      if (canOpenWinelioAppSettings()) {
-        if (platform === "ios") {
-          void prepareAssistantNativePermissions({ includeContacts: true, promptSettings: true });
+      if (platform === "ios") {
+        // Vérifie l'état réel de la permission iOS avant d'afficher "Ouvrir les réglages" à tort
+        const iosPerm = await prepareAssistantNativePermissions({
+          includeContacts: false,
+          promptSettings: false,
+        });
+        if (iosPerm?.microphone === "granted") {
+          setShowSettingsCta(false);
+          setAssistantError(
+            "Le microphone n'a pas pu démarrer (une autre application audio utilise peut-être le micro). Réessayez en touchant « Parler ».",
+          );
+          return null;
         }
+        void prepareAssistantNativePermissions({ includeContacts: true, promptSettings: true });
+        setShowSettingsCta(true);
+        setAssistantError(
+          "Autorisez l'accès au microphone et au répertoire dans les réglages de Winelio, ou écrivez votre message ci-dessous.",
+        );
+        return null;
+      }
+      if (canOpenWinelioAppSettings()) {
         setShowSettingsCta(true);
         setAssistantError(
           "Autorisez l'accès au microphone et au répertoire dans les réglages de Winelio, ou écrivez votre message ci-dessous.",
