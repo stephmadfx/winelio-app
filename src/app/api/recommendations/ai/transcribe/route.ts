@@ -11,10 +11,14 @@ const HALLUCINATION_PATTERNS = [
   /sous-titr(es?|age)/i,
   /radio-canada/i,
   /t[ée]l[ée]-qu[ée]bec/i,
-  /^merci d'avoir regard[ée]/i,
+  /^merci d'avoir (regard[ée]|[ée]cout[ée])/i,
   /^abonnez-vous/i,
   /amara\.org/i,
   /^merci\.?$/i,
+  /discussion vocale en fran[cç]ais/i,
+  /villes comme hautmont/i,
+  /m[ée]tiers\s*:\s*plombier/i,
+  /^[♪*\s.…!?,-]+$/,
 ];
 
 function extFromMime(mime: string): { ext: string; mime: string } {

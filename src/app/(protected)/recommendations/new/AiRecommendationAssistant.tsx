@@ -55,7 +55,7 @@ type UiMessage = {
 };
 
 const INITIAL_GREETING =
-  "Bonjour ! Touchez « Parler » et dites-moi simplement quel professionnel vous cherchez et autour de quelle ville.";
+  "Bonjour ! Touchez « Parler » une seule fois : je vous écoute, j'envoie dès que vous marquez une pause et le micro se rallume tout seul après chacune de mes réponses.";
 
 const QUICK_PROMPTS = [
   "Mon voisin cherche un plombier rapidement",
@@ -175,6 +175,8 @@ export function AiRecommendationAssistant({
   const [inputText, setInputText] = useState("");
   const [recording, setRecording] = useState(false);
   const [recordingSec, setRecordingSec] = useState(0);
+  const [handsFreeActive, setHandsFreeActive] = useState(false);
+  const [voiceDetectedInTurn, setVoiceDetectedInTurn] = useState(false);
   const [transcribing, setTranscribing] = useState(false);
   const [thinking, setThinking] = useState(false);
   const [speaking, setSpeaking] = useState(false);
@@ -193,6 +195,12 @@ export function AiRecommendationAssistant({
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
+  const micSourceNodeRef = useRef<MediaStreamAudioSourceNode | null>(null);
+  const analyserNodeRef = useRef<AnalyserNode | null>(null);
+  const vadIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const autoResumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const handsFreeRef = useRef(false);
+  const emptyTranscriptStreakRef = useRef(0);
   const chunksRef = useRef<BlobPart[]>([]);
   const discardRecordingRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -202,6 +210,7 @@ export function AiRecommendationAssistant({
   const activeSourcesRef = useRef<Set<AudioBufferSourceNode>>(new Set());
   const ttsAbortRef = useRef<AbortController | null>(null);
   const playbackSeqRef = useRef(0);
+  const playbackResolverRef = useRef<((completedNaturally: boolean) => void) | null>(null);
   const assistantCardRef = useRef<HTMLDivElement | null>(null);
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
   const summaryCardRef = useRef<HTMLDivElement | null>(null);
@@ -243,8 +252,8 @@ export function AiRecommendationAssistant({
     }
   }, [messages, transcribing, thinking]);
 
-  const unlockAudioContext = (forRecording = false) => {
-    if (typeof window === "undefined") return null;
+  const setAudioSessionMode = (forRecording: boolean) => {
+    if (typeof window === "undefined") return;
     try {
       const nav = navigator as Navigator & { audioSession?: { type?: string } };
       if (nav.audioSession) {
@@ -256,7 +265,11 @@ export function AiRecommendationAssistant({
     } catch {
       // Ignoré sur les navigateurs sans navigator.audioSession
     }
-    if (forRecording) return audioCtxRef.current;
+  };
+
+  const unlockAudioContext = (forRecording = false) => {
+    if (typeof window === "undefined") return null;
+    setAudioSessionMode(forRecording);
     const Ctx =
       window.AudioContext ||
       (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -270,7 +283,34 @@ export function AiRecommendationAssistant({
     return audioCtxRef.current;
   };
 
-  const stopAudioPlayback = () => {
+  const clearAutoResumeTimer = () => {
+    if (autoResumeTimerRef.current) {
+      clearTimeout(autoResumeTimerRef.current);
+      autoResumeTimerRef.current = null;
+    }
+  };
+
+  const clearTurnTimers = () => {
+    if (vadIntervalRef.current) {
+      clearInterval(vadIntervalRef.current);
+      vadIntervalRef.current = null;
+    }
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  const muteMicTracks = (muted: boolean) => {
+    if (mediaStreamRef.current) {
+      mediaStreamRef.current.getAudioTracks().forEach((t) => {
+        t.enabled = !muted;
+      });
+    }
+    setAudioSessionMode(!muted);
+  };
+
+  const stopAudioPlayback = (completedNaturally = false) => {
     playbackSeqRef.current += 1;
     if (ttsAbortRef.current) {
       ttsAbortRef.current.abort();
@@ -287,6 +327,8 @@ export function AiRecommendationAssistant({
     }
     activeSourcesRef.current.clear();
     if (audioRef.current) {
+      audioRef.current.onended = null;
+      audioRef.current.onerror = null;
       audioRef.current.pause();
       audioRef.current.src = "";
       audioRef.current = null;
@@ -299,18 +341,72 @@ export function AiRecommendationAssistant({
       window.speechSynthesis.cancel();
     }
     setSpeaking(false);
+    if (playbackResolverRef.current) {
+      const resolve = playbackResolverRef.current;
+      playbackResolverRef.current = null;
+      resolve(completedNaturally);
+    }
   };
 
   const cleanupMediaStream = () => {
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
+    clearAutoResumeTimer();
+    clearTurnTimers();
+    if (micSourceNodeRef.current) {
+      try {
+        micSourceNodeRef.current.disconnect();
+      } catch {
+        // Déjà déconnecté
+      }
+      micSourceNodeRef.current = null;
+    }
+    if (analyserNodeRef.current) {
+      try {
+        analyserNodeRef.current.disconnect();
+      } catch {
+        // Déjà déconnecté
+      }
+      analyserNodeRef.current = null;
     }
     if (mediaStreamRef.current) {
       mediaStreamRef.current.getTracks().forEach((t) => t.stop());
       mediaStreamRef.current = null;
     }
     mediaRecorderRef.current = null;
+    setAudioSessionMode(false);
+  };
+
+  const setHandsFreeState = (active: boolean) => {
+    handsFreeRef.current = active;
+    setHandsFreeActive(active);
+  };
+
+  const pauseCurrentTurnRecording = () => {
+    clearAutoResumeTimer();
+    clearTurnTimers();
+    setVoiceDetectedInTurn(false);
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+      discardRecordingRef.current = true;
+      mediaRecorderRef.current.stop();
+    } else {
+      setRecording(false);
+      setRecordingSec(0);
+    }
+    muteMicTracks(true);
+  };
+
+  const endHandsFreeSession = () => {
+    setHandsFreeState(false);
+    emptyTranscriptStreakRef.current = 0;
+    clearAutoResumeTimer();
+    clearTurnTimers();
+    setVoiceDetectedInTurn(false);
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+      discardRecordingRef.current = true;
+      mediaRecorderRef.current.stop();
+    }
+    cleanupMediaStream();
+    setRecording(false);
+    setRecordingSec(0);
   };
 
   useEffect(() => {
@@ -325,6 +421,10 @@ export function AiRecommendationAssistant({
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
         setShowManualAndroidGuide(false);
+      } else {
+        // Sécurité confidentialité : ne jamais laisser le micro ouvert en arrière-plan
+        stopAudioPlayback(false);
+        endHandsFreeSession();
       }
     };
     requestInitialNativePermissions();
@@ -333,21 +433,26 @@ export function AiRecommendationAssistant({
     return () => {
       window.removeEventListener("winelio:native-ready", requestInitialNativePermissions);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      stopAudioPlayback();
-      cleanupMediaStream();
+      stopAudioPlayback(false);
+      endHandsFreeSession();
       if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
         void audioCtxRef.current.close().catch(() => undefined);
       }
     };
   }, []);
 
-  const speakText = async (text: string) => {
+  const speakText = async (text: string): Promise<boolean> => {
     const trimmed = text.trim();
-    if (!stateSnapRef.current.voiceEnabled || !trimmed) return;
-    stopAudioPlayback();
+    if (!stateSnapRef.current.voiceEnabled || !trimmed) return true;
+    stopAudioPlayback(false);
+    muteMicTracks(true);
     const mySeq = playbackSeqRef.current;
     const abortCtrl = new AbortController();
     ttsAbortRef.current = abortCtrl;
+
+    const playbackPromise = new Promise<boolean>((resolve) => {
+      playbackResolverRef.current = resolve;
+    });
 
     const patchWavSizes = (bytes: Uint8Array): Uint8Array<ArrayBuffer> => {
       const out = new Uint8Array(new ArrayBuffer(bytes.byteLength));
@@ -377,13 +482,13 @@ export function AiRecommendationAssistant({
       const audio = new Audio(url);
       audioRef.current = audio;
       audio.onended = () => {
-        if (playbackSeqRef.current === mySeq) stopAudioPlayback();
+        if (playbackSeqRef.current === mySeq) stopAudioPlayback(true);
       };
       audio.onerror = () => {
-        if (playbackSeqRef.current === mySeq) stopAudioPlayback();
+        if (playbackSeqRef.current === mySeq) stopAudioPlayback(true);
       };
       await audio.play().catch(() => {
-        if (playbackSeqRef.current === mySeq) stopAudioPlayback();
+        if (playbackSeqRef.current === mySeq) stopAudioPlayback(true);
       });
     };
 
@@ -396,12 +501,12 @@ export function AiRecommendationAssistant({
         signal: abortCtrl.signal,
       });
       if (!res.ok || playbackSeqRef.current !== mySeq) {
-        if (playbackSeqRef.current === mySeq) stopAudioPlayback();
-        return;
+        if (playbackSeqRef.current === mySeq) stopAudioPlayback(true);
+        return playbackPromise;
       }
 
       const contentType = (res.headers.get("content-type") || "").toLowerCase();
-      const ctx = unlockAudioContext();
+      const ctx = unlockAudioContext(false);
 
       // Lecture PCM temps réel via Web Audio API (compatible iOS WKWebView/Safari + Android WebView dès ~120 ms TTFB)
       if (contentType.includes("wav") && res.body && ctx) {
@@ -455,7 +560,7 @@ export function AiRecommendationAssistant({
           src.onended = () => {
             activeSourcesRef.current.delete(src);
             if (streamDone && activeSourcesRef.current.size === 0 && playbackSeqRef.current === mySeq) {
-              stopAudioPlayback();
+              stopAudioPlayback(true);
             }
           };
           src.start(startAt);
@@ -465,7 +570,7 @@ export function AiRecommendationAssistant({
           const { done, value } = await reader.read();
           if (playbackSeqRef.current !== mySeq) {
             await reader.cancel().catch(() => undefined);
-            return;
+            return playbackPromise;
           }
           if (value && value.byteLength > 0) {
             if (!headerParsed) collectedFallback.push(value);
@@ -516,7 +621,7 @@ export function AiRecommendationAssistant({
                 pos += c.byteLength;
               }
               await playBlobFallback(full, "audio/wav");
-              return;
+              return playbackPromise;
             }
             headerParsed = true;
             collectedFallback.length = 0;
@@ -538,18 +643,20 @@ export function AiRecommendationAssistant({
           if (done) {
             streamDone = true;
             if (activeSourcesRef.current.size === 0 && playbackSeqRef.current === mySeq) {
-              stopAudioPlayback();
+              stopAudioPlayback(true);
             }
             break;
           }
         }
-        return;
+        return playbackPromise;
       }
 
       const rawBuf = new Uint8Array(await res.arrayBuffer());
       await playBlobFallback(rawBuf, contentType || "audio/mpeg");
+      return playbackPromise;
     } catch {
-      if (playbackSeqRef.current === mySeq) stopAudioPlayback();
+      if (playbackSeqRef.current === mySeq) stopAudioPlayback(true);
+      return playbackPromise;
     }
   };
 
@@ -557,8 +664,9 @@ export function AiRecommendationAssistant({
     const content = rawContent.trim();
     if (!content || thinking) return;
 
-    unlockAudioContext();
-    stopAudioPlayback();
+    pauseCurrentTurnRecording();
+    unlockAudioContext(false);
+    stopAudioPlayback(false);
     setAssistantError(null);
 
     const snap = stateSnapRef.current;
@@ -719,36 +827,55 @@ export function AiRecommendationAssistant({
       setMessages((prev) => [...prev, assistantMsg]);
       setThinking(false);
 
+      const afterTurnStage = computeConversationStage({
+        selectedProId: nextProId,
+        description: nextDescription,
+        selectedContactId: nextSelectedContactId,
+        contactForm: nextContactForm,
+      });
+      const isEmergencyReply = /18\s*\(Sapeurs-pompiers/i.test(finalReply);
+      const shouldContinueHandsFree =
+        handsFreeRef.current && afterTurnStage.stage !== "complete" && !isEmergencyReply;
+
+      if (!shouldContinueHandsFree && handsFreeRef.current) {
+        endHandsFreeSession();
+      }
+
       if (stateSnapRef.current.voiceEnabled && assistantMsg.content) {
-        void speakText(assistantMsg.content);
+        const completedNaturally = await speakText(assistantMsg.content);
+        if (completedNaturally && shouldContinueHandsFree && handsFreeRef.current) {
+          scheduleAutoResumeListening();
+        }
+      } else if (shouldContinueHandsFree && handsFreeRef.current) {
+        scheduleAutoResumeListening();
       }
     } catch (err) {
       setThinking(false);
+      endHandsFreeSession();
       setAssistantError(err instanceof Error ? err.message : "Une erreur est survenue.");
     }
   };
 
-  const startRecording = async () => {
-    if (recording || transcribing || thinking) return;
-    stopAudioPlayback();
-    unlockAudioContext(true);
-    setAssistantError(null);
-    setShowSettingsCta(false);
-    setMicCanRePrompt(false);
-    setShowManualAndroidGuide(false);
-    setNeedsPlayStoreUpdate(false);
+  const ensureMicrophoneStream = async (): Promise<MediaStream | null> => {
+    const existing = mediaStreamRef.current;
+    if (existing && existing.getAudioTracks().some((t) => t.readyState === "live")) {
+      return existing;
+    }
+    cleanupMediaStream();
 
     if (isAndroidNativeWithoutMicManifest()) {
+      setHandsFreeState(false);
       setNeedsPlayStoreUpdate(true);
       setAssistantError(
         "Mettez à jour l'application Winelio sur Google Play pour activer le microphone, ou écrivez votre message ci-dessous.",
       );
-      return;
+      return null;
     }
 
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      setHandsFreeState(false);
       setAssistantError("Votre appareil ne permet pas l'accès au microphone sur cette page.");
-      return;
+      return null;
     }
 
     const platform = getWinelioNativePlatform();
@@ -762,6 +889,7 @@ export function AiRecommendationAssistant({
           promptSettings: false,
         });
         if (!perm || perm.microphone !== "granted") {
+          setHandsFreeState(false);
           const canRePrompt = Boolean(perm && perm.blockedInSettings === false);
           setMicCanRePrompt(canRePrompt);
           setShowSettingsCta(true);
@@ -770,13 +898,18 @@ export function AiRecommendationAssistant({
               ? "Accès au microphone non accordé. Touchez « Autoriser le micro » ou écrivez votre message ci-dessous."
               : "Autorisez l'accès au microphone et au répertoire dans les réglages de Winelio, ou écrivez votre message ci-dessous.",
           );
-          return;
+          return null;
         }
       }
 
+      const audioConstraints: MediaTrackConstraints = {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true,
+      };
       // Sur iOS : appel direct dans le geste utilisateur (sans await intermédiaire)
       // Sur Android builds < 20 : garde-fou de 2,8 s si RNCWebChromeClient ne rejette pas un refus micro
-      const rawMediaPromise = navigator.mediaDevices.getUserMedia({ audio: true });
+      const rawMediaPromise = navigator.mediaDevices.getUserMedia({ audio: audioConstraints });
       const stream =
         platform === "android" && androidBuild < 20
           ? await new Promise<MediaStream>((resolve, reject) => {
@@ -811,65 +944,9 @@ export function AiRecommendationAssistant({
         void prepareAssistantNativePermissions({ includeContacts: true, promptSettings: false });
       }
       mediaStreamRef.current = stream;
-      chunksRef.current = [];
-      discardRecordingRef.current = false;
-
-      const mimeType = pickSupportedAudioMime();
-      const recorder = mimeType
-        ? new MediaRecorder(stream, { mimeType })
-        : new MediaRecorder(stream);
-
-      recorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) chunksRef.current.push(e.data);
-      };
-
-      recorder.onstop = async () => {
-        const actualMime = recorder.mimeType || mimeType || "audio/webm";
-        const recordedChunks = [...chunksRef.current];
-        const discarded = discardRecordingRef.current;
-        cleanupMediaStream();
-        setRecording(false);
-        setRecordingSec(0);
-
-        if (discarded || recordedChunks.length === 0) return;
-
-        const audioBlob = new Blob(recordedChunks, { type: actualMime });
-        if (audioBlob.size < 400) return;
-
-        setTranscribing(true);
-        try {
-          const fd = new FormData();
-          fd.append("audio", audioBlob);
-          const res = await fetch("/api/recommendations/ai/transcribe", {
-            method: "POST",
-            body: fd,
-          });
-          const data = await res.json().catch(() => ({}));
-          setTranscribing(false);
-          if (!res.ok) {
-            setAssistantError(data.error || "Impossible de transcrire l'audio.");
-            return;
-          }
-          const transcript = typeof data.text === "string" ? data.text.trim() : "";
-          if (!transcript) {
-            setAssistantError("Je n'ai pas entendu de voix distincte. Réessayez en parlant près du micro.");
-            return;
-          }
-          await sendUserMessage(transcript);
-        } catch {
-          setTranscribing(false);
-          setAssistantError("Erreur réseau pendant la transcription vocale.");
-        }
-      };
-
-      mediaRecorderRef.current = recorder;
-      recorder.start();
-      setRecording(true);
-      setRecordingSec(0);
-      timerRef.current = setInterval(() => {
-        setRecordingSec((s) => s + 1);
-      }, 1000);
+      return stream;
     } catch {
+      setHandsFreeState(false);
       cleanupMediaStream();
       if (canOpenWinelioAppSettings()) {
         if (platform === "ios") {
@@ -884,7 +961,233 @@ export function AiRecommendationAssistant({
           "Accès au microphone refusé. Autorisez le micro dans votre navigateur ou écrivez votre message ci-dessous.",
         );
       }
+      return null;
     }
+  };
+
+  const startListeningTurn = async () => {
+    if (
+      mediaRecorderRef.current?.state === "recording" ||
+      document.visibilityState !== "visible"
+    ) {
+      return;
+    }
+    clearAutoResumeTimer();
+    clearTurnTimers();
+    stopAudioPlayback(false);
+
+    const stream = await ensureMicrophoneStream();
+    if (!stream) return;
+
+    muteMicTracks(false);
+    const ctx = unlockAudioContext(true);
+    if (ctx && !analyserNodeRef.current) {
+      try {
+        const source = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 1024;
+        analyser.smoothingTimeConstant = 0.25;
+        source.connect(analyser);
+        micSourceNodeRef.current = source;
+        analyserNodeRef.current = analyser;
+      } catch {
+        // Si Web Audio Analyser est indisponible, le bouton Envoyer manuel reste opérationnel
+      }
+    }
+
+    chunksRef.current = [];
+    discardRecordingRef.current = false;
+    setVoiceDetectedInTurn(false);
+
+    const mimeType = pickSupportedAudioMime();
+    let recorder: MediaRecorder;
+    try {
+      recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+    } catch {
+      endHandsFreeSession();
+      setAssistantError("Impossible de démarrer l'enregistrement audio sur cet appareil.");
+      return;
+    }
+
+    recorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) chunksRef.current.push(e.data);
+    };
+
+    recorder.onstop = async () => {
+      const actualMime = recorder.mimeType || mimeType || "audio/webm";
+      const recordedChunks = [...chunksRef.current];
+      const discarded = discardRecordingRef.current;
+      clearTurnTimers();
+      setVoiceDetectedInTurn(false);
+      setRecording(false);
+      setRecordingSec(0);
+      mediaRecorderRef.current = null;
+
+      if (handsFreeRef.current) {
+        muteMicTracks(true);
+      } else {
+        cleanupMediaStream();
+      }
+
+      if (discarded || recordedChunks.length === 0) return;
+
+      const audioBlob = new Blob(recordedChunks, { type: actualMime });
+      if (audioBlob.size < 400) {
+        if (handsFreeRef.current) endHandsFreeSession();
+        return;
+      }
+
+      setTranscribing(true);
+      try {
+        const fd = new FormData();
+        fd.append("audio", audioBlob);
+        const res = await fetch("/api/recommendations/ai/transcribe", {
+          method: "POST",
+          body: fd,
+        });
+        const data = await res.json().catch(() => ({}));
+        setTranscribing(false);
+        if (!res.ok) {
+          endHandsFreeSession();
+          setAssistantError(data.error || "Impossible de transcrire l'audio.");
+          return;
+        }
+        const transcript = typeof data.text === "string" ? data.text.trim() : "";
+        if (!transcript) {
+          if (handsFreeRef.current && emptyTranscriptStreakRef.current < 1) {
+            emptyTranscriptStreakRef.current += 1;
+            scheduleAutoResumeListening(180);
+            return;
+          }
+          const wasFirstManualAttempt =
+            stateSnapRef.current.messages.length <= 1 && emptyTranscriptStreakRef.current === 0;
+          endHandsFreeSession();
+          if (wasFirstManualAttempt) {
+            setAssistantError(
+              "Je n'ai pas entendu de voix distincte. Réessayez en parlant près du micro.",
+            );
+          }
+          return;
+        }
+        emptyTranscriptStreakRef.current = 0;
+        await sendUserMessage(transcript);
+      } catch {
+        setTranscribing(false);
+        endHandsFreeSession();
+        setAssistantError("Erreur réseau pendant la transcription vocale.");
+      }
+    };
+
+    mediaRecorderRef.current = recorder;
+    recorder.start(200);
+    setRecording(true);
+    setRecordingSec(0);
+    timerRef.current = setInterval(() => {
+      setRecordingSec((s) => s + 1);
+    }, 1000);
+
+    // Détection automatique de prise de parole et de blanc (VAD) pour couper et envoyer sans toucher l'écran
+    const analyser = analyserNodeRef.current;
+    if (analyser) {
+      const pcmBuf = new Uint8Array(analyser.fftSize);
+      const snap = stateSnapRef.current;
+      const curStage = computeConversationStage({
+        selectedProId: snap.selectedProId,
+        selectedProCategory: snap.selectedProMeta?.category_name ?? null,
+        description: snap.description,
+        selectedContactId: snap.selectedContactId,
+        contactForm: snap.contactForm,
+      }).stage;
+      // Pause plus tolérante (2,0 s) lors de la dictée d'un téléphone, e-mail épelé ou adresse postale
+      const silenceThresholdMs =
+        curStage === "contact_reach" || curStage === "contact_address" ? 2000 : 1400;
+      const noSpeechIdleLimitMs = 9500;
+      const maxTurnDurationMs = 45000;
+
+      const turnStartedAt = Date.now();
+      let noiseFloor = 0.008;
+      let aboveFrames = 0;
+      let speechStarted = false;
+      let firstVoiceAt = 0;
+      let lastVoiceAt = 0;
+
+      vadIntervalRef.current = setInterval(() => {
+        if (!mediaRecorderRef.current || mediaRecorderRef.current.state !== "recording") {
+          clearTurnTimers();
+          return;
+        }
+        const now = Date.now();
+        const elapsed = now - turnStartedAt;
+        if (elapsed < 180) return;
+
+        analyser.getByteTimeDomainData(pcmBuf);
+        let sumSq = 0;
+        for (let i = 0; i < pcmBuf.length; i++) {
+          const v = (pcmBuf[i] - 128) / 128;
+          sumSq += v * v;
+        }
+        const rms = Math.sqrt(sumSq / pcmBuf.length);
+
+        if (!speechStarted) {
+          if (rms < noiseFloor) {
+            noiseFloor = noiseFloor * 0.8 + rms * 0.2;
+          } else {
+            noiseFloor = noiseFloor * 0.985 + rms * 0.015;
+          }
+          const startThreshold = Math.max(0.022, Math.min(0.085, noiseFloor * 2.8 + 0.01));
+          if (rms >= startThreshold) {
+            aboveFrames += 1;
+            if (aboveFrames >= 3) {
+              speechStarted = true;
+              firstVoiceAt = now;
+              lastVoiceAt = now;
+              setVoiceDetectedInTurn(true);
+            }
+          } else {
+            aboveFrames = Math.max(0, aboveFrames - 1);
+          }
+
+          if (!speechStarted && elapsed >= noSpeechIdleLimitMs) {
+            // Aucune parole après 9,5 s : mise en veille propre sans erreur
+            endHandsFreeSession();
+          }
+        } else {
+          const keepThreshold = Math.max(
+            0.014,
+            Math.min(0.055, (noiseFloor * 2.8 + 0.01) * 0.65),
+          );
+          if (rms >= keepThreshold) {
+            lastVoiceAt = now;
+          } else if (now - lastVoiceAt >= silenceThresholdMs && now - firstVoiceAt >= 750) {
+            finishRecording();
+          } else if (elapsed >= maxTurnDurationMs) {
+            finishRecording();
+          }
+        }
+      }, 80);
+    }
+  };
+
+  function scheduleAutoResumeListening(delayMs = 280) {
+    clearAutoResumeTimer();
+    autoResumeTimerRef.current = setTimeout(() => {
+      autoResumeTimerRef.current = null;
+      if (!handsFreeRef.current || document.visibilityState !== "visible") return;
+      void startListeningTurn();
+    }, delayMs);
+  }
+
+  const startRecording = async () => {
+    if (recording || transcribing || thinking) return;
+    unlockAudioContext(true);
+    setAssistantError(null);
+    setShowSettingsCta(false);
+    setMicCanRePrompt(false);
+    setShowManualAndroidGuide(false);
+    setNeedsPlayStoreUpdate(false);
+    emptyTranscriptStreakRef.current = 0;
+    setHandsFreeState(true);
+    await startListeningTurn();
   };
 
   const handleAuthorizeMicOrOpenSettings = async () => {
@@ -910,6 +1213,7 @@ export function AiRecommendationAssistant({
   };
 
   const finishRecording = () => {
+    clearTurnTimers();
     if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
       discardRecordingRef.current = false;
       mediaRecorderRef.current.stop();
@@ -917,13 +1221,8 @@ export function AiRecommendationAssistant({
   };
 
   const cancelRecording = () => {
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
-      discardRecordingRef.current = true;
-      mediaRecorderRef.current.stop();
-    } else {
-      cleanupMediaStream();
-      setRecording(false);
-    }
+    stopAudioPlayback(false);
+    endHandsFreeSession();
   };
 
   const shareGeo = () => {
@@ -939,7 +1238,9 @@ export function AiRecommendationAssistant({
   };
 
   const handleSelectProFromChat = (pro: Professional) => {
-    stopAudioPlayback();
+    const keepHandsFree = handsFreeRef.current;
+    pauseCurrentTurnRecording();
+    stopAudioPlayback(false);
     setAssistantError(null);
     onSelectPro(pro.id, pro);
     setExpandedProMsgIds({});
@@ -970,13 +1271,28 @@ export function AiRecommendationAssistant({
       { id: `u-${now}`, role: "user", content: `Je choisis ${proLabel}.` },
       { id: `a-${now + 1}`, role: "assistant", content: nextReply },
     ]);
-    if (snap.voiceEnabled) {
-      void speakText(nextReply);
+
+    const shouldResumeAfter = keepHandsFree && nextStage.stage !== "complete";
+    if (!shouldResumeAfter && keepHandsFree) {
+      endHandsFreeSession();
     }
+
+    void (async () => {
+      if (snap.voiceEnabled) {
+        const completed = await speakText(nextReply);
+        if (completed && shouldResumeAfter && handsFreeRef.current) {
+          scheduleAutoResumeListening();
+        }
+      } else if (shouldResumeAfter && handsFreeRef.current) {
+        scheduleAutoResumeListening();
+      }
+    })();
   };
 
   const handleSelectContactFromChat = (c: Contact) => {
-    stopAudioPlayback();
+    const keepHandsFree = handsFreeRef.current;
+    pauseCurrentTurnRecording();
+    stopAudioPlayback(false);
     setAssistantError(null);
     setSelectedContactId(c.id);
     setCreateContact(false);
@@ -1003,9 +1319,22 @@ export function AiRecommendationAssistant({
       { id: `u-${now}`, role: "user", content: `C'est bien pour ${c.first_name} ${c.last_name}.` },
       { id: `a-${now + 1}`, role: "assistant", content: nextReply },
     ]);
-    if (snap.voiceEnabled) {
-      void speakText(nextReply);
+
+    const shouldResumeAfter = keepHandsFree && nextStage.stage !== "complete";
+    if (!shouldResumeAfter && keepHandsFree) {
+      endHandsFreeSession();
     }
+
+    void (async () => {
+      if (snap.voiceEnabled) {
+        const completed = await speakText(nextReply);
+        if (completed && shouldResumeAfter && handsFreeRef.current) {
+          scheduleAutoResumeListening();
+        }
+      } else if (shouldResumeAfter && handsFreeRef.current) {
+        scheduleAutoResumeListening();
+      }
+    })();
   };
 
   const applyImportedPhoneContact = async (raw: ImportedPhoneContact, announceInChat: boolean) => {
@@ -1049,6 +1378,7 @@ export function AiRecommendationAssistant({
   };
 
   const handleImportFromPhone = async () => {
+    pauseCurrentTurnRecording();
     setAssistantError(null);
     const res = await pickPhoneContactInteractive();
     if (res.status === "selected") {
@@ -1205,7 +1535,7 @@ export function AiRecommendationAssistant({
               onClick={() => {
                 const next = !voiceEnabled;
                 setVoiceEnabled(next);
-                if (!next) stopAudioPlayback();
+                if (!next) stopAudioPlayback(true);
               }}
               className={`inline-flex items-center justify-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer min-h-8 ${
                 voiceEnabled
@@ -1465,23 +1795,38 @@ export function AiRecommendationAssistant({
         {/* Zone de capture vocale + saisie texte */}
         <div className="border-t border-winelio-gray/10 bg-winelio-light/50 p-3 sm:p-3.5">
           {recording ? (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 rounded-2xl border-2 border-winelio-orange bg-winelio-orange/8 px-3.5 py-3">
-              <div className="flex items-center justify-center sm:justify-start gap-2.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 rounded-2xl border-2 border-winelio-orange bg-winelio-orange/8 px-3.5 py-2.5">
+              <div className="flex items-center justify-center sm:justify-start gap-2.5 min-w-0">
                 <span className="relative flex h-3 w-3 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-winelio-orange opacity-75" />
-                  <span className="relative inline-flex h-3 w-3 rounded-full bg-winelio-orange" />
+                  <span
+                    className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${
+                      voiceDetectedInTurn ? "bg-emerald-500" : "bg-winelio-orange"
+                    }`}
+                  />
+                  <span
+                    className={`relative inline-flex h-3 w-3 rounded-full ${
+                      voiceDetectedInTurn ? "bg-emerald-500" : "bg-winelio-orange"
+                    }`}
+                  />
                 </span>
-                <span className="text-sm font-bold text-winelio-dark whitespace-nowrap">
-                  Écoute en cours · {formatDuration(recordingSec)}
-                </span>
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-bold text-winelio-dark truncate">
+                    {voiceDetectedInTurn
+                      ? `Parole détectée · ${formatDuration(recordingSec)}`
+                      : `À vous de parler… · ${formatDuration(recordingSec)}`}
+                  </div>
+                  <div className="text-[11px] text-winelio-gray truncate">
+                    Envoi auto dès que vous marquez une pause
+                  </div>
+                </div>
               </div>
-              <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+              <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
                 <button
                   type="button"
                   onClick={cancelRecording}
                   className="inline-flex items-center justify-center rounded-xl border border-winelio-gray/25 bg-white px-3 py-2 text-xs font-semibold text-winelio-gray hover:text-winelio-dark cursor-pointer min-h-10"
                 >
-                  Annuler
+                  Stop
                 </button>
                 <button
                   type="button"
@@ -1491,6 +1836,41 @@ export function AiRecommendationAssistant({
                   Envoyer
                 </button>
               </div>
+            </div>
+          ) : handsFreeActive && (transcribing || thinking || speaking) ? (
+            <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-winelio-orange/30 bg-white px-3.5 py-2.5">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span aria-hidden="true" className="inline-flex items-end gap-0.5 h-3.5 w-4 shrink-0 justify-center">
+                  <span className="w-0.5 h-2.5 rounded-full bg-winelio-orange mic-eq-bar-live" />
+                  <span
+                    style={{ animationDelay: "150ms" }}
+                    className="w-0.5 h-3.5 rounded-full bg-winelio-orange mic-eq-bar-live"
+                  />
+                  <span
+                    style={{ animationDelay: "300ms" }}
+                    className="w-0.5 h-2 rounded-full bg-winelio-amber mic-eq-bar-live"
+                  />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-semibold text-winelio-dark truncate">
+                    {transcribing
+                      ? "Transcription en cours…"
+                      : thinking
+                        ? "L'assistant prépare sa réponse…"
+                        : "L'assistant vous répond…"}
+                  </div>
+                  <div className="text-[11px] text-winelio-gray truncate">
+                    Micro coupé — reprise automatique dès la fin de sa réponse
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={cancelRecording}
+                className="shrink-0 inline-flex items-center justify-center rounded-xl border border-winelio-gray/25 bg-winelio-light px-3 py-2 text-xs font-semibold text-winelio-dark hover:border-winelio-orange/40 cursor-pointer min-h-9"
+              >
+                Stop
+              </button>
             </div>
           ) : (
             <div>
@@ -1578,7 +1958,10 @@ export function AiRecommendationAssistant({
                     type="text"
                     name="message"
                     value={inputText}
-                    onChange={(e) => setInputText(e.target.value)}
+                    onChange={(e) => {
+                      if (recording) pauseCurrentTurnRecording();
+                      setInputText(e.target.value);
+                    }}
                     placeholder="Écrire un message…"
                     enterKeyHint="send"
                     className="h-12 w-full rounded-2xl border border-winelio-gray/20 bg-white px-4 text-sm text-winelio-dark focus:border-winelio-orange focus:outline-none focus:ring-2 focus:ring-winelio-orange/15"
