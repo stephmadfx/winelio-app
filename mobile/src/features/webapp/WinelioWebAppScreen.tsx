@@ -291,7 +291,8 @@ export const WinelioWebAppScreen = () => {
             originWhitelist={["https://*", "http://*", "about:*", "blob:*", "data:*"]}
             pullToRefreshEnabled
             setSupportMultipleWindows={false}
-            sharedCookiesEnabled
+            // Pas de sharedCookiesEnabled : sur iOS, la copie NSHTTPCookieStorage garde les cookies
+            // supprimés et réinjecte au démarrage un vieux cookie de session mort (déconnexions répétées).
             source={{ uri: pushEntryOverride ?? referral.entryUrl }}
             startInLoadingState={false}
             style={styles.webView}
