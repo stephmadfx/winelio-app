@@ -27,6 +27,30 @@ export function normalizePhoneNumber(value: unknown): string | null {
   return isFrench || isBelgian ? `+${digits}` : null;
 }
 
+/**
+ * Numéro au format international compact (+33681234567), quel que soit le format reçu :
+ * "06 81 23 45 67", "681234567" (indicatif rangé à part), "0033…" ou déjà "+33…".
+ * Les numéros sans indicatif prennent `countryCode` (France par défaut).
+ */
+export function toInternationalPhone(value: string | null | undefined, countryCode = "+33"): string {
+  const raw = (value ?? "").replace(/[^\d+]/g, "");
+  if (!raw) return "";
+  if (raw.startsWith("+")) return `+${raw.slice(1).replace(/\D/g, "")}`;
+  if (raw.startsWith("00")) return `+${raw.slice(2)}`;
+  const code = `+${countryCode.replace(/\D/g, "") || "33"}`;
+  return `${code}${raw.replace(/^0+/, "")}`;
+}
+
+/** Affichage lisible avec indicatif : "+33 6 81 23 45 67" (France/Belgique groupées, autres pays compacts). */
+export function formatPhoneForDisplay(value: string | null | undefined, countryCode = "+33"): string {
+  const intl = toInternationalPhone(value, countryCode);
+  const fr = intl.match(/^\+33(\d)(\d{8})$/);
+  if (fr) return `+33 ${fr[1]} ${fr[2].replace(/(\d{2})(?=\d)/g, "$1 ")}`;
+  const be = intl.match(/^\+32(\d{2,3})(\d{6})$/);
+  if (be) return `+32 ${be[1]} ${be[2].replace(/(\d{2})(?=\d)/g, "$1 ")}`;
+  return intl;
+}
+
 export function isPhoneUniqueViolation(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
   const candidate = error as { code?: unknown; message?: unknown; details?: unknown };

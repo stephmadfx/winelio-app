@@ -6,6 +6,7 @@ import { ProfileAvatar } from "@/components/profile-avatar";
 import { PendingReferralBadge } from "@/components/pending-referral-badge";
 import { isPendingReferral } from "@/lib/pending-referral";
 import { formatDisplayName } from "@/lib/utils";
+import { formatPhoneForDisplay, toInternationalPhone } from "@/lib/phone";
 
 type ReferralDetails = {
   id: string;
@@ -101,7 +102,7 @@ export function DirectReferralProfileCard({
                 <h3 className="mb-2 text-[11px] font-bold uppercase tracking-widest text-winelio-gray">Coordonnées</h3>
                 <div className="grid gap-2">
                   {details.email ? <a href={`mailto:${details.email}`} className="flex min-w-0 items-center gap-3 rounded-xl border border-gray-100 bg-winelio-light p-3 transition hover:border-winelio-orange/40"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-winelio-orange">✉</span><span className="min-w-0"><small className="block text-[10px] uppercase text-winelio-gray">E-mail</small><strong className="block truncate text-sm text-winelio-dark">{details.email}</strong></span></a> : null}
-                  {details.phone ? <a href={`tel:${details.phone}`} className="flex items-center gap-3 rounded-xl border border-gray-100 bg-winelio-light p-3 transition hover:border-winelio-orange/40"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-winelio-orange">☎</span><span><small className="block text-[10px] uppercase text-winelio-gray">Téléphone</small><strong className="block text-sm text-winelio-dark">{details.phone}</strong></span><span className="ml-auto rounded-lg bg-winelio-orange px-3 py-1.5 text-xs font-bold text-white">Appeler</span></a> : null}
+                  {details.phone ? <a href={`tel:${toInternationalPhone(details.phone)}`} className="flex items-center gap-3 rounded-xl border border-gray-100 bg-winelio-light p-3 transition hover:border-winelio-orange/40"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-winelio-orange">☎</span><span><small className="block text-[10px] uppercase text-winelio-gray">Téléphone</small><strong className="block text-sm text-winelio-dark">{formatPhoneForDisplay(details.phone)}</strong></span><span className="ml-auto rounded-lg bg-winelio-orange px-3 py-1.5 text-xs font-bold text-white">Appeler</span></a> : null}
                   {(details.address || location) && <div className="flex items-center gap-3 rounded-xl border border-gray-100 bg-winelio-light p-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-winelio-orange">⌖</span><span><small className="block text-[10px] uppercase text-winelio-gray">Adresse</small><strong className="block text-sm text-winelio-dark">{[details.address, location].filter(Boolean).join(", ")}</strong></span></div>}
                 </div>
               </section>

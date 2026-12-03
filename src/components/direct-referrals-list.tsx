@@ -7,6 +7,7 @@ import { DirectReferralProfileCard } from "@/components/direct-referral-profile-
 import { PendingReferralBadge } from "@/components/pending-referral-badge";
 import { isPendingReferral } from "@/lib/pending-referral";
 import { formatDisplayName } from "@/lib/utils";
+import { formatPhoneForDisplay, toInternationalPhone } from "@/lib/phone";
 
 export type DirectReferralListItem = {
   id: string;
@@ -74,7 +75,7 @@ export const DirectReferralsList = ({ referrals }: { referrals: DirectReferralLi
                   </p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
                     {referral.email && <a href={`mailto:${referral.email}`} onClick={(event) => event.stopPropagation()} className="max-w-56 truncate font-medium text-winelio-orange hover:underline">{referral.email}</a>}
-                    {referral.phone && <a href={`tel:${referral.phone}`} onClick={(event) => event.stopPropagation()} className="inline-flex items-center gap-1 font-medium text-winelio-dark hover:text-winelio-orange"><span aria-hidden="true">☎</span> Appeler · {referral.phone}</a>}
+                    {referral.phone && <a href={`tel:${toInternationalPhone(referral.phone)}`} onClick={(event) => event.stopPropagation()} className="inline-flex items-center gap-1 font-medium text-winelio-dark hover:text-winelio-orange"><span aria-hidden="true">☎</span> Appeler · {formatPhoneForDisplay(referral.phone)}</a>}
                   </div>
                 </div>
               </div>

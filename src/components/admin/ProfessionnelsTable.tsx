@@ -3,6 +3,7 @@
 import { useState, useMemo, useCallback, useTransition } from "react";
 import { formatRelativeTime } from "@/lib/fake-last-active";
 import { formatDisplayName } from "@/lib/utils";
+import { formatPhoneForDisplay } from "@/lib/phone";
 
 type OwnerRow = { id: string; first_name: string | null; last_name: string | null; email: string | null };
 type CategoryRow = { name: string };
@@ -282,7 +283,7 @@ export function ProfessionnelsTable({
                     </td>
                     {/* Contact + Ville */}
                     <td className="px-4 py-3">
-                      {c.phone && <p className="text-gray-300 text-xs">{c.phone}</p>}
+                      {c.phone && <p className="text-gray-300 text-xs">{formatPhoneForDisplay(c.phone)}</p>}
                       {c.email && <p className="text-gray-500 text-xs truncate max-w-[150px]">{c.email}</p>}
                       {c.city && (
                         <p className="text-gray-400 text-xs mt-0.5">
@@ -411,7 +412,7 @@ export function ProfessionnelsTable({
                   {c.phone && (
                     <div>
                       <p className="text-gray-600 uppercase text-[10px] tracking-wide">Téléphone</p>
-                      <p className="text-gray-300">{c.phone}</p>
+                      <p className="text-gray-300">{formatPhoneForDisplay(c.phone)}</p>
                     </div>
                   )}
                   {c.email && (

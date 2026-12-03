@@ -8,6 +8,7 @@ import { SavePaymentMethodDialog } from "@/components/save-payment-method-dialog
 import { ReviewForm } from "@/components/review-form";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { formatPhoneForDisplay, toInternationalPhone } from "@/lib/phone";
 
 interface RecommendationDetail {
   id: string;
@@ -435,7 +436,7 @@ export default function RecommendationDetailPage() {
                   return (
                     <p className={`mt-0.5 text-sm truncate ${cfg.heroText}`}>
                       {recommendation.contact?.email}
-                      {recommendation.contact?.phone ? ` · ${recommendation.contact.phone}` : ""}
+                      {recommendation.contact?.phone ? ` · ${formatPhoneForDisplay(recommendation.contact.phone)}` : ""}
                     </p>
                   );
                 })()}
@@ -502,8 +503,8 @@ export default function RecommendationDetailPage() {
                   {recommendation.contact.phone && (
                     <p className={`text-sm ${cfg.heroText} flex items-center gap-2`}>
                       <span className="opacity-70 shrink-0">📞</span>
-                      <a href={`tel:${recommendation.contact.phone}`} className="hover:underline">
-                        {recommendation.contact.phone}
+                      <a href={`tel:${toInternationalPhone(recommendation.contact.phone)}`} className="hover:underline">
+                        {formatPhoneForDisplay(recommendation.contact.phone)}
                       </a>
                     </p>
                   )}

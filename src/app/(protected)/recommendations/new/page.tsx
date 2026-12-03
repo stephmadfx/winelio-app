@@ -9,6 +9,7 @@ import { StepContact } from "./StepContact";
 import { StepProfessional } from "./StepProfessional";
 import { StepProject } from "./StepProject";
 import { AiRecommendationAssistant } from "./AiRecommendationAssistant";
+import { toInternationalPhone } from "@/lib/phone";
 
 type EntryMode = "classic" | "ai";
 
@@ -140,7 +141,9 @@ export default function NewRecommendationPage() {
           urgency,
           createContact,
           thirdPartyConsent,
-          contactForm: createContact ? contactFormClean : null,
+          contactForm: createContact
+            ? { ...contactFormClean, phone: toInternationalPhone(contactFormClean.phone, country_code) }
+            : null,
         }),
       });
 

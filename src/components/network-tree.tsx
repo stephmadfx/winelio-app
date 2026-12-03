@@ -9,6 +9,7 @@ import { formatDisplayName, formatNetworkMemberName } from "@/lib/utils";
 import { PendingReferralBadge } from "@/components/pending-referral-badge";
 import { isPendingReferral } from "@/lib/pending-referral";
 import { DirectReferralProfileCard } from "@/components/direct-referral-profile-card";
+import { formatPhoneForDisplay, toInternationalPhone } from "@/lib/phone";
 
 interface TreeNode {
   id: string;
@@ -388,7 +389,7 @@ function TreeNodeRow({
             {level === 1 && (node.email || node.phone) && (
               <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[10px]">
                 {node.email && <a href={`mailto:${node.email}`} onClick={(event) => event.stopPropagation()} className="max-w-48 truncate font-semibold text-winelio-orange hover:underline">{node.email}</a>}
-                {node.phone && <a href={`tel:${node.phone}`} onClick={(event) => event.stopPropagation()} className="font-semibold text-winelio-dark hover:text-winelio-orange">☎ Appeler · {node.phone}</a>}
+                {node.phone && <a href={`tel:${toInternationalPhone(node.phone)}`} onClick={(event) => event.stopPropagation()} className="font-semibold text-winelio-dark hover:text-winelio-orange">☎ Appeler · {formatPhoneForDisplay(node.phone)}</a>}
               </div>
             )}
           </div>

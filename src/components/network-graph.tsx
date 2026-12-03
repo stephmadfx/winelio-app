@@ -6,6 +6,7 @@ import { formatDisplayName, formatNetworkMemberName } from "@/lib/utils";
 import { PendingReferralBadge } from "@/components/pending-referral-badge";
 import { isPendingReferral } from "@/lib/pending-referral";
 import { DirectReferralProfileCard } from "@/components/direct-referral-profile-card";
+import { formatPhoneForDisplay, toInternationalPhone } from "@/lib/phone";
 interface GraphNode {
   id: string;
   first_name: string | null;
@@ -603,7 +604,7 @@ function NodeView({
                 {node.level === 1 && (node.email || node.phone) && (
                   <div className="mt-1.5 flex flex-col gap-1 text-[9px]">
                     {node.email && <a href={`mailto:${node.email}`} className="truncate font-semibold text-winelio-orange hover:underline">{node.email}</a>}
-                    {node.phone && <a href={`tel:${node.phone}`} className="font-semibold text-winelio-dark hover:text-winelio-orange">☎ Appeler · {node.phone}</a>}
+                    {node.phone && <a href={`tel:${toInternationalPhone(node.phone)}`} className="font-semibold text-winelio-dark hover:text-winelio-orange">☎ Appeler · {formatPhoneForDisplay(node.phone)}</a>}
                   </div>
                 )}
               </div>

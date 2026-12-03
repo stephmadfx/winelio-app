@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { parseVcardText, splitPhoneAndCountryCode } from "../src/app/(protected)/recommendations/new/phone-contacts.ts";
 import { isAiAssistantAllowed } from "../src/lib/ai-assistant-access.ts";
+import { formatPhoneForDisplay, toInternationalPhone } from "../src/lib/phone.ts";
 import {
   auditSpokenEmail,
   buildSectorNeedQuestion,
@@ -292,5 +293,16 @@ assert.match(
   computeConversationStage({ contactForm: { first_name: "Paul", last_name: "Martin" } }).suggestedQuestion,
   /Paul ! Quel type de professionnel lui faut-il/,
 );
+
+// Téléphones : toujours avec l'indicatif (cas Christophe : 06 81… importé du répertoire sans le 0)
+assert.equal(toInternationalPhone("681234567", "+33"), "+33681234567");
+assert.equal(toInternationalPhone("06 81 23 45 67"), "+33681234567");
+assert.equal(toInternationalPhone("0033 6 81 23 45 67"), "+33681234567");
+assert.equal(toInternationalPhone("+33 6 81 23 45 67"), "+33681234567");
+assert.equal(toInternationalPhone("471123456", "+32"), "+32471123456");
+assert.equal(toInternationalPhone(""), "");
+assert.equal(formatPhoneForDisplay("681234567", "+33"), "+33 6 81 23 45 67");
+assert.equal(formatPhoneForDisplay("0681234567"), "+33 6 81 23 45 67");
+assert.equal(formatPhoneForDisplay("+32471123456"), "+32 471 12 34 56");
 
 console.log("check-ai-recommendation: OK");

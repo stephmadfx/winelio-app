@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getUser } from "@/lib/supabase/get-user";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { notifyNewRecommendation } from "@/lib/notify-new-recommendation";
+import { toInternationalPhone } from "@/lib/phone";
 
 const SCHEMA = "winelio";
 
@@ -89,7 +90,7 @@ export async function POST(req: Request) {
         first_name: body.contactForm.first_name,
         last_name: body.contactForm.last_name,
         email: body.contactForm.email.trim(),
-        phone: body.contactForm.phone,
+        phone: toInternationalPhone(body.contactForm.phone),
         address: body.contactForm.address,
         city: body.contactForm.city,
         postal_code: body.contactForm.postal_code,

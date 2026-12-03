@@ -18,6 +18,7 @@ import {
   searchDeviceContactsByName,
 } from "./phone-contacts";
 import { Contact, ContactFormData, Professional, SelfProfile, Urgency, inputCls } from "./types";
+import { formatPhoneForDisplay } from "@/lib/phone";
 
 interface AiRecommendationAssistantProps {
   contacts: Contact[];
@@ -1762,7 +1763,7 @@ export function AiRecommendationAssistant({
                     >
                       <span>
                         Choisir {dc.full_name}
-                        {dc.city ? ` (${dc.city})` : dc.phone ? ` (${dc.phone})` : ""}
+                        {dc.city ? ` (${dc.city})` : dc.phone ? ` (${formatPhoneForDisplay(dc.phone, dc.country_code)})` : ""}
                       </span>
                     </button>
                   ))}
@@ -2231,7 +2232,7 @@ export function AiRecommendationAssistant({
                   </p>
                 )}
                 {contactForm.email && <p className="text-winelio-gray">{contactForm.email}</p>}
-                {contactForm.phone && <p className="text-winelio-gray">{contactForm.phone}</p>}
+                {contactForm.phone && <p className="text-winelio-gray">{formatPhoneForDisplay(contactForm.phone, contactForm.country_code)}</p>}
                 {(contactForm.address || contactForm.postal_code || contactForm.city) && (
                   <p className="text-winelio-gray">
                     {[contactForm.address, `${contactForm.postal_code} ${contactForm.city}`.trim()]
