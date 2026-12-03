@@ -5,6 +5,8 @@ import {
   auditSpokenEmail,
   computeConversationStage,
   detectCriticalEmergency,
+  detectOpeningIntent,
+  OPENING_ORIENTATION_QUESTION,
   detectRawSpokenDomainMismatch,
   detectSelfRecommendationIntent,
   enforceStepByStepReply,
@@ -537,6 +539,32 @@ export async function POST(req: Request) {
     }
   }
 
+  // Aiguillage du premier message : professionnel, contact du répertoire, les deux, ou demande floue
+  const isOpening =
+    !preSelectedPro &&
+    !draft?.selectedProId &&
+    !draft?.selectedContactId &&
+    !(draft?.recentProfessionals?.length) &&
+    !draft?.description?.trim() &&
+    !draft?.contactForm?.first_name?.trim() &&
+    !draft?.contactForm?.last_name?.trim();
+  const openingIntent = isOpening ? detectOpeningIntent(latestUserMessage, categoryNames) : null;
+  const orientationAlreadyAsked = incomingMessages.some(
+    (m) => m.role === "assistant" && m.content === OPENING_ORIENTATION_QUESTION,
+  );
+  if (
+    openingIntent === "unclear" &&
+    !orientationAlreadyAsked &&
+    !isUserMetaOrBypassQuestion(latestUserMessage)
+  ) {
+    return NextResponse.json(
+      { reply: OPENING_ORIENTATION_QUESTION },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  }
+  const contactFirst = openingIntent === "contact_lookup";
+  let contactLookupName: string | undefined;
+
   const initialStatus = computeMissingState(draft, patch);
 
   const effectiveSelectedProId = patch.selectedProId ?? draft?.selectedProId ?? null;
@@ -584,6 +612,11 @@ Respecte impérativement cet ordre naturel, en ne posant QU'UNE SEULE question c
 - Étape 4 (Coordonnées restantes du proche, petit à petit) : demande ensuite seulement son téléphone et son e-mail, PUIS dans un dernier échange son adresse postale (numéro, rue et ville).
 INTERDICTION ABSOLUE d'inviter à cocher le consentement RGPD ou de cliquer sur "Envoyer la recommandation" tant que tous les champs (pro, besoin, prénom, nom, téléphone, e-mail, rue, ville, code postal) ne sont pas remplis.
 STYLE VOCAL FLUIDE ET COURT : réponds en 1 ou 2 phrases naturelles (maximum 28 mots) et pose UNIQUEMENT la question correspondant à l'étape en cours.
+ANALYSE DU PREMIER MESSAGE : distingue toujours si le membre cherche un PROFESSIONNEL (métier, travaux, projet) ou veut d'abord retrouver une PERSONNE de ses contacts / de son répertoire (la personne à recommander). S'il cite une personne à retrouver, appelle find_existing_contacts avec son prénom et/ou nom, sans chercher de professionnel. S'il cite les deux, traite les deux.${
+    contactFirst
+      ? `\nORIENTATION DÉTECTÉE : le membre veut retrouver une personne dans ses contacts. Appelle find_existing_contacts avec le prénom et/ou le nom cité (et update_draft pour prénom/nom). N'appelle PAS search_professionals. Si aucun nom n'est cité, demande-lui simplement le prénom et le nom de la personne à retrouver.`
+      : ""
+  }
 Catégories : ${categoryNames.join(", ")}.
 Brouillon : ${draftSummary}`;
 
@@ -669,10 +702,14 @@ Brouillon : ${draftSummary}`;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const apiMessages: any[] = [{ role: "system", content: systemPrompt }, ...incomingMessages];
 
+  const activeTools = contactFirst
+    ? tools.filter((t) => t.function.name !== "search_professionals")
+    : tools;
+
   for (let round = 0; round < 5; round++) {
     const res = await callLlmWithFallback(
       apiMessages,
-      tools,
+      activeTools,
       round,
       requireFirstRoundTool,
       geminiKey,
@@ -957,6 +994,7 @@ Brouillon : ${draftSummary}`;
         }
       } else if (fnName === "find_existing_contacts") {
         const q = fold(typeof args.name === "string" ? args.name : "");
+        if (q.length >= 2) contactLookupName = (args.name as string).trim();
         if (q.length < 2) {
           toolResult = { matches: [] };
         } else {
@@ -1202,6 +1240,37 @@ Brouillon : ${draftSummary}`;
           {
             reply: searchReply,
             professionals: surfacedPros,
+            matchedContacts: surfacedContacts,
+            deviceContactSearchQuery,
+            patch: Object.keys(patch).length > 0 ? patch : undefined,
+          },
+          { headers: { "Cache-Control": "no-store" } },
+        );
+      }
+
+      // Demande orientée "contact d'abord" : annoncer le résultat de la recherche dans les contacts, puis demander le professionnel
+      if (contactFirst && contactLookupName) {
+        let contactReply: string;
+        if (surfacedContacts?.length === 1) {
+          const c = surfacedContacts[0];
+          patch.selectedContactId = c.id;
+          patch.createContact = false;
+          contactReply = `J'ai retrouvé ${`${c.first_name} ${c.last_name}`.trim()} dans vos contacts ! Quel type de professionnel lui faut-il, et autour de quelle ville ?`;
+        } else if (surfacedContacts && surfacedContacts.length > 1) {
+          contactReply = `J'ai trouvé ${surfacedContacts.length} contacts correspondant à « ${contactLookupName} » : touchez celui qui convient.`;
+        } else {
+          // Pré-remplir prénom / nom pour ne pas les redemander plus tard
+          if (!patch.contactForm?.first_name && !patch.contactForm?.last_name) {
+            const [first, ...rest] = contactLookupName.split(/\s+/);
+            patch.contactForm = { ...(patch.contactForm ?? {}), first_name: first, ...(rest.length ? { last_name: rest.join(" ") } : {}) };
+            patch.createContact = true;
+            patch.selectedContactId = null;
+          }
+          contactReply = `Je ne trouve pas ${contactLookupName} dans vos contacts Winelio, on complétera sa fiche ensuite. Quel type de professionnel lui faut-il, et autour de quelle ville ?`;
+        }
+        return NextResponse.json(
+          {
+            reply: contactReply,
             matchedContacts: surfacedContacts,
             deviceContactSearchQuery,
             patch: Object.keys(patch).length > 0 ? patch : undefined,

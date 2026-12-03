@@ -54,8 +54,11 @@ type UiMessage = {
   deviceContacts?: ImportedPhoneContact[];
 };
 
-const INITIAL_GREETING =
-  "Bonjour ! Touchez « Parler » une seule fois : je vous écoute, j'envoie dès que vous marquez une pause et le micro se rallume tout seul après chacune de mes réponses.";
+const capitalizeName = (s: string) =>
+  s.trim().toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
+
+const buildGreeting = (firstName?: string | null) =>
+  `Bonjour${firstName?.trim() ? ` ${capitalizeName(firstName)}` : ""} ! Vous recherchez un professionnel dans quel domaine, et autour de quelle ville ? Je peux aussi retrouver d'abord la personne à recommander dans vos contacts. Touchez « Parler » pour me répondre.`;
 
 const QUICK_PROMPTS = [
   "Mon voisin cherche un plombier rapidement",
@@ -170,8 +173,18 @@ export function AiRecommendationAssistant({
   onSwitchToClassicStep,
 }: AiRecommendationAssistantProps) {
   const [messages, setMessages] = useState<UiMessage[]>([
-    { id: "welcome", role: "assistant", content: INITIAL_GREETING },
+    { id: "welcome", role: "assistant", content: buildGreeting(selfProfile?.first_name) },
   ]);
+  // Le profil peut arriver après l'ouverture : mettre le prénom dans l'accueil tant que la conversation n'a pas commencé
+  useEffect(() => {
+    const name = selfProfile?.first_name;
+    if (!name) return;
+    setMessages((prev) =>
+      prev.length === 1 && prev[0].id === "welcome"
+        ? [{ ...prev[0], content: buildGreeting(name) }]
+        : prev,
+    );
+  }, [selfProfile?.first_name]);
   const [inputText, setInputText] = useState("");
   const [recording, setRecording] = useState(false);
   const [recordingSec, setRecordingSec] = useState(0);

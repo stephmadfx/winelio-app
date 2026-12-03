@@ -311,7 +311,9 @@ export function computeConversationStage(
     } else {
       stage = "search_pro";
       suggestedQuestion =
-        "Quel type de professionnel recherchez-vous et autour de quelle ville ?";
+        contactId || cf.first_name?.trim()
+          ? `C'est noté pour ${personLabel} ! Quel type de professionnel lui faut-il, et autour de quelle ville ?`
+          : "Quel type de professionnel recherchez-vous et autour de quelle ville ?";
     }
   } else if (!desc) {
     stage = "describe_need";
@@ -718,6 +720,39 @@ export function resolveTradeCategory(
 
   // Métier hors des 26 catégories officielles : filtrer via p_search pour ne jamais renvoyer 6 plombiers hors-sujet
   return { category: "all", fallbackKeyword: raw };
+}
+
+// Aiguillage du premier message : le membre cherche-t-il un professionnel, une personne de ses contacts, les deux, ou rien de clair ?
+export type OpeningIntent = "pro_search" | "contact_lookup" | "both" | "unclear";
+
+export const OPENING_ORIENTATION_QUESTION =
+  "Avec plaisir ! Souhaitez-vous que je trouve un professionnel, ou que je retrouve d'abord la personne à recommander dans vos contacts ?";
+
+const CONTACT_LOOKUP_RE =
+  /\b(repertoire|mes\s+contacts?|dans\s+(?:mes|les)\s+contacts?|carnet|annuaire|(?:retrouv\w*|cherch\w*|trouv\w*)\s+(?:le\s+|la\s+|les\s+)?(?:numero|fiche|coordonnees|contact)\b)/;
+const RECOMMEND_PERSON_RE =
+  /\b(?:recommand\w*|retrouv\w*|cherch\w*|trouv\w*|appel\w*)\b/;
+const GENERIC_PRO_RE =
+  /\b(professionnel\w*|artisan\w*|prestataire\w*|entreprise\w*|un\s+pro|metier\w*|depann\w*|devis)\b/;
+
+export function detectOpeningIntent(userMessage: string, categoryNames: string[]): OpeningIntent {
+  const norm = foldText(userMessage);
+  if (!norm) return "unclear";
+  const wantsContact =
+    CONTACT_LOOKUP_RE.test(norm) ||
+    (THIRD_PARTY_MENTION_RE.test(norm) && RECOMMEND_PERSON_RE.test(norm) && !/\bquelqu['’\s]*un\b/.test(norm));
+  // "contacts" ne doit pas faire croire à un métier ; on retire la partie contact avant de chercher un métier
+  const proText = norm.replace(CONTACT_LOOKUP_RE, " ");
+  const wantsPro =
+    resolveTradeCategory(proText, categoryNames).category !== "all" ||
+    GENERIC_PRO_RE.test(proText) ||
+    // Métier hors dictionnaire ("je cherche un toiletteur") tant que ce n'est pas un proche
+    /\b(?:cherch\w*|besoin\s+d['’\s]*|trouver|faut)\s+(?:un|une|des)\s+(?!ami|amie|voisin|voisine|collegue|cousin|cousine|proche|copain|copine|client|cliente)[a-z-]{3,}/.test(proText) ||
+    /\bquelqu['’\s]*un\s+pour\b/.test(norm);
+  if (wantsPro && wantsContact) return "both";
+  if (wantsPro) return "pro_search";
+  if (wantsContact) return "contact_lookup";
+  return "unclear";
 }
 
 export function isGenericPlaceholderDescription(desc: string): boolean {

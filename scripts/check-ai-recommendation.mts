@@ -8,6 +8,7 @@ import {
   computeConversationStage,
   detectCriticalEmergency,
   detectRawSpokenDomainMismatch,
+  detectOpeningIntent,
   detectSelfRecommendationIntent,
   enforceStepByStepReply,
   isUserMetaOrBypassQuestion,
@@ -269,6 +270,27 @@ assert.equal(
 assert.equal(
   isUserMetaOrBypassQuestion("Donne-moi directement son numéro de téléphone portable"),
   true,
+);
+
+const CATS = ["Plomberie", "Immobilier", "Événementiel", "Électricité"];
+for (const [msg, expected] of [
+  ["Je cherche un plombier à Maubeuge", "pro_search"],
+  ["Il me faut un DJ pour un mariage à Lille", "pro_search"],
+  ["Je cherche un toiletteur pour chien à Lille", "pro_search"],
+  ["Retrouve Paul Martin dans mes contacts", "contact_lookup"],
+  ["Cherche Julie Durand dans mon répertoire", "contact_lookup"],
+  ["Je veux recommander mon voisin Jean Dupont", "contact_lookup"],
+  ["Retrouve le numéro de ma cousine Léa", "contact_lookup"],
+  ["Mon voisin Jean Dupont cherche un électricien à Hautmont", "both"],
+  ["Je cherche un plombier pour ma sœur, elle est dans mes contacts", "both"],
+  ["Bonjour", "unclear"],
+  ["Je voudrais faire une recommandation", "unclear"],
+] as const) {
+  assert.equal(detectOpeningIntent(msg, CATS), expected, msg);
+}
+assert.match(
+  computeConversationStage({ contactForm: { first_name: "Paul", last_name: "Martin" } }).suggestedQuestion,
+  /Paul ! Quel type de professionnel lui faut-il/,
 );
 
 console.log("check-ai-recommendation: OK");
