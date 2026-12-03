@@ -4,6 +4,8 @@ Version publiee - 2026-06-04
 
 Ajout préparé le 30 octobre 2026 : fil national d’actualité (section 7.1).
 
+Ajout du 3 décembre 2026 : membres en ligne de la communauté (section 7.2).
+
 Certaines informations administratives et certains prestataires sont en attente de validation et seront completes apres confirmation definitive.
 
 ## 1. Objet
@@ -120,6 +122,14 @@ Le lien « Gérer ma visibilité » dans le fil conduit aux paramètres. Le masq
 Les rappels sont des résumés visibles dans l’application, sans email ni notification push. Ils sont désactivés par défaut et plafonnés au choix à un ou deux par jour, selon le jour civil en heure de Paris. Ils ne sont générés qu’en présence de nouvelles actualités ; la reprise d’un historique ne déclenche pas de rappel. Un résumé peut être fermé ; ce choix est conservé sur les autres appareils. Les reçus sont conservés 30 jours.
 
 Les choix, leur date et la version de la notice sont enregistrés pour respecter la visibilité demandée et prouver un éventuel consentement de publication des gains, jusqu’à la suppression du compte. Les données propres au fil et à ces choix sont supprimées avec le compte. Les droits et modalités de contact sont décrits à la section 11. Les éléments administratifs signalés comme restant à valider dans cette politique demeurent à compléter ; cette mise à jour n’est pas une certification juridique globale.
+
+### 7.2. Membres en ligne de la communauté — mise à jour du 3 décembre 2026
+
+Lorsque vous êtes connecté, les autres membres de la communauté peuvent voir votre prénom et l’initiale de votre nom dans la liste des membres en ligne. Vous pouvez désactiver cet affichage à tout moment dans vos préférences (« Apparaître en ligne »).
+
+Pour établir cette liste, Winelio enregistre uniquement la date et l’heure de votre dernière activité dans l’application ; cette valeur est remplacée à chaque nouvelle activité, aucun historique de connexion n’est constitué. Un membre est considéré en ligne pendant quelques minutes après sa dernière activité. La liste n’est accessible qu’aux membres authentifiés de la messagerie communautaire ; aucun nom de famille complet, photo, coordonnée ni heure de connexion n’y est affiché.
+
+Ce traitement repose sur l’intérêt légitime de Winelio à animer la communauté de ses membres. L’option « Apparaître en ligne », dans **Paramètres → Notifications téléphone & e-mail → Confidentialité**, est activée par défaut ; la décocher vous retire immédiatement de la liste, sans justification ni conséquence sur l’accès au service. Les données de présence sont supprimées avec le compte.
 
 ## 8. Destinataires
 
