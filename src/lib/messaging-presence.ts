@@ -1,5 +1,5 @@
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { SYSTEM_USER_ID } from "@/lib/messaging";
+import { sanitizeAuthorAvatar, SYSTEM_USER_ID } from "@/lib/messaging";
 
 /**
  * Présence « en ligne » côté serveur : un membre est en ligne s'il a appelé la synthèse
@@ -8,9 +8,9 @@ import { SYSTEM_USER_ID } from "@/lib/messaging";
  */
 export const ONLINE_WINDOW_MS = 150_000;
 
-export type OnlineMember = { id: string; label: string };
+export type OnlineMember = { id: string; label: string; avatar: string | null };
 
-/** « Prénom N. » : jamais le nom complet, l'e-mail ni la photo (minimisation RGPD). */
+/** « Prénom N. » : jamais le nom complet ni l'e-mail (minimisation RGPD). */
 export function shortMemberLabel(firstName?: string | null, lastName?: string | null): string {
   const first = (firstName ?? "").trim();
   const initial = (lastName ?? "").trim().charAt(0).toUpperCase();
@@ -43,7 +43,7 @@ export async function getOnlineMembers(): Promise<OnlineMember[]> {
   const [{ data: profiles }, { data: hidden }] = await Promise.all([
     supabaseAdmin
       .from("profiles")
-      .select("id, first_name, last_name")
+      .select("id, first_name, last_name, avatar, avatar_visible_to_network")
       .in("id", ids)
       .eq("is_active", true)
       .neq("is_demo", true)
@@ -54,5 +54,10 @@ export async function getOnlineMembers(): Promise<OnlineMember[]> {
   const hiddenIds = new Set((hidden ?? []).map((h) => h.user_id as string));
   return (profiles ?? [])
     .filter((p) => !hiddenIds.has(p.id))
-    .map((p) => ({ id: p.id as string, label: shortMemberLabel(p.first_name, p.last_name) }));
+    .map((p) => ({
+      id: p.id as string,
+      label: shortMemberLabel(p.first_name, p.last_name),
+      // Photo seulement si le membre l'a laissée visible par le réseau (même règle que le fil).
+      avatar: sanitizeAuthorAvatar(p.avatar, p.avatar_visible_to_network),
+    }));
 }

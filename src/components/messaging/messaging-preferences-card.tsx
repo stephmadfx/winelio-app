@@ -333,8 +333,8 @@ export function MessagingPreferencesCard() {
                     🟢 Apparaître en ligne
                   </strong>
                   <span className="text-xs text-winelio-gray">
-                    Les membres connectés de la communauté voient votre prénom et l’initiale de votre nom
-                    lorsque vous êtes en ligne. Décochez pour rester invisible.
+                    Les membres connectés de la communauté voient votre prénom, l’initiale de votre nom et votre photo
+                    (si elle est visible par le réseau) lorsque vous êtes en ligne. Décochez pour rester invisible.
                   </span>
                 </span>
               </label>

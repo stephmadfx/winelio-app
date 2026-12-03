@@ -10,9 +10,9 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 
-type OnlineMember = { id: string; label: string; isMe: boolean };
+type OnlineMember = { id: string; label: string; avatar: string | null; isMe: boolean };
 
-/** Panneau « Membres en ligne » : uniquement « Prénom N. », résolu côté serveur. */
+/** Panneau « Membres en ligne » : « Prénom N. » et photo si le membre l’a rendue visible au réseau. */
 export function OnlineMembersSheet({
   open,
   onOpenChange,
@@ -95,6 +95,7 @@ export function OnlineMembersSheet({
                   <span className="relative shrink-0">
                     <ProfileAvatar
                       name={m.label}
+                      avatar={m.avatar}
                       className="h-10 w-10 ring-2 ring-white dark:ring-transparent transition-transform duration-200 group-hover:scale-105"
                       initialsClassName="text-white font-bold text-sm"
                     />
@@ -116,7 +117,7 @@ export function OnlineMembersSheet({
         </div>
 
         <p className="px-5 py-3 border-t border-gray-100 dark:border-white/10 text-[11px] leading-relaxed text-winelio-gray">
-          Seuls le prénom et l’initiale du nom sont affichés. Vous pouvez masquer votre présence dans
+          Seuls le prénom, l’initiale du nom et la photo (si elle est visible par le réseau) sont affichés. Vous pouvez masquer votre présence dans
           vos préférences (« Apparaître en ligne »).
         </p>
       </SheetContent>

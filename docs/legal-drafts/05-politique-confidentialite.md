@@ -125,9 +125,9 @@ Les choix, leur date et la version de la notice sont enregistrés pour respecter
 
 ### 7.2. Membres en ligne de la communauté — mise à jour du 3 décembre 2026
 
-Lorsque vous êtes connecté, les autres membres de la communauté peuvent voir votre prénom et l’initiale de votre nom dans la liste des membres en ligne. Vous pouvez désactiver cet affichage à tout moment dans vos préférences (« Apparaître en ligne »).
+Lorsque vous êtes connecté, les autres membres de la communauté peuvent voir votre prénom, l’initiale de votre nom et, si vous l’avez laissée visible par le réseau dans vos réglages de profil, votre photo de profil dans la liste des membres en ligne. Vous pouvez désactiver cet affichage à tout moment dans vos préférences (« Apparaître en ligne »).
 
-Pour établir cette liste, Winelio enregistre uniquement la date et l’heure de votre dernière activité dans l’application ; cette valeur est remplacée à chaque nouvelle activité, aucun historique de connexion n’est constitué. Un membre est considéré en ligne pendant quelques minutes après sa dernière activité. La liste n’est accessible qu’aux membres authentifiés de la messagerie communautaire ; aucun nom de famille complet, photo, coordonnée ni heure de connexion n’y est affiché.
+Pour établir cette liste, Winelio enregistre uniquement la date et l’heure de votre dernière activité dans l’application ; cette valeur est remplacée à chaque nouvelle activité, aucun historique de connexion n’est constitué. Un membre est considéré en ligne pendant quelques minutes après sa dernière activité. La liste n’est accessible qu’aux membres authentifiés de la messagerie communautaire ; aucun nom de famille complet, coordonnée ni heure de connexion n’y est affiché, et la photo n’apparaît jamais si vous en avez désactivé la visibilité.
 
 Ce traitement repose sur l’intérêt légitime de Winelio à animer la communauté de ses membres. L’option « Apparaître en ligne », dans **Paramètres → Notifications téléphone & e-mail → Confidentialité**, est activée par défaut ; la décocher vous retire immédiatement de la liste, sans justification ni conséquence sur l’accès au service. Les données de présence sont supprimées avec le compte.
 
