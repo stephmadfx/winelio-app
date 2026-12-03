@@ -24,10 +24,10 @@ import {
   type UploadedMessagingAttachment,
 } from "./image-upload-client";
 import {
-  ensureCommunityPresence,
   notifyMessagingSync,
   useCommunityOnlineCount,
 } from "./use-messaging-unread";
+import { OnlineMembersSheet } from "./online-members-sheet";
 
 const MESSENGER_EMOJIS = ["👍", "❤️", "😂", "😮", "👏", "🔥"] as const;
 
@@ -352,6 +352,7 @@ export function MessagingWorkspace({
 
   const isDashboard = variant === "dashboard";
   const onlineCount = useCommunityOnlineCount();
+  const [onlineListOpen, setOnlineListOpen] = useState(false);
 
   const [loadingChannels, setLoadingChannels] = useState(true);
   const [eligible, setEligible] = useState(true);
@@ -497,9 +498,6 @@ export function MessagingWorkspace({
         preferences: PreferencesState | null;
       };
       setEligible(data.eligible);
-      if (data.eligible && data.currentUserId) {
-        ensureCommunityPresence(data.currentUserId);
-      }
       setGroupsEnabled(Boolean(data.groupsEnabled));
       const superAdminFlag = Boolean(data.isSuperAdmin);
       setIsSuperAdmin(superAdminFlag);
@@ -1631,9 +1629,13 @@ export function MessagingWorkspace({
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-winelio-gray">
                       {activeChannel.kind === "announcements" && onlineCount > 0 && (
-                        <span
-                          aria-live="polite"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/85 text-emerald-700 dark:bg-emerald-950/45 dark:border-emerald-800/80 dark:text-emerald-300 text-[11px] font-semibold shrink-0"
+                        <button
+                          type="button"
+                          aria-haspopup="dialog"
+                          aria-expanded={onlineListOpen}
+                          onClick={() => setOnlineListOpen(true)}
+                          title="Voir les membres en ligne"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/85 text-emerald-700 dark:bg-emerald-950/45 dark:border-emerald-800/80 dark:text-emerald-300 text-[11px] font-semibold shrink-0 cursor-pointer transition hover:bg-emerald-100 hover:border-emerald-300 hover:shadow-sm active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60 dark:hover:bg-emerald-900/50"
                         >
                           <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                             <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -1642,7 +1644,10 @@ export function MessagingWorkspace({
                           <span className="tabular-nums">
                             {onlineCount} {onlineCount > 1 ? "personnes en ligne" : "personne en ligne"}
                           </span>
-                        </span>
+                          <svg className="h-3 w-3 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fillRule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clipRule="evenodd" />
+                          </svg>
+                        </button>
                       )}
                       <span>
                         {activeChannel.memberCount} membre{activeChannel.memberCount > 1 ? "s" : ""}
@@ -2240,6 +2245,8 @@ export function MessagingWorkspace({
           )}
         </section>
       </div>
+
+      <OnlineMembersSheet open={onlineListOpen} onOpenChange={setOnlineListOpen} />
 
       {/* ── Sheet latéral : Réponses & commentaires regroupés ── */}
       <Sheet

@@ -2,9 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { getChannelAccess, getMessagingActor } from "@/lib/messaging";
 import { normalizeNotificationPreferences } from "@/lib/push-notifications";
+import { clearPresence } from "@/lib/messaging-presence";
 
 const PREFS_SELECT =
-  "in_app_badges, email_major_announcements, notify_official_announcements, notify_community_messages, notify_message_replies, notify_new_referral, charter_accepted_at";
+  "in_app_badges, email_major_announcements, notify_official_announcements, notify_community_messages, notify_message_replies, notify_new_referral, charter_accepted_at, show_online";
 
 export async function GET() {
   try {
@@ -23,6 +24,7 @@ export async function GET() {
 
     return NextResponse.json({
       ...normalized,
+      show_online: data?.show_online !== false,
       charter_accepted_at: data?.charter_accepted_at ?? null,
     });
   } catch (err) {
@@ -45,6 +47,7 @@ export async function PUT(req: NextRequest) {
       notify_community_messages?: boolean;
       notify_message_replies?: boolean;
       notify_new_referral?: boolean;
+      show_online?: boolean;
       acceptCharter?: boolean;
       channelId?: string;
       mute?: "off" | "1h" | "24h" | "forever";
@@ -147,6 +150,8 @@ export async function PUT(req: NextRequest) {
         typeof body.notify_new_referral === "boolean"
           ? body.notify_new_referral
           : current.notify_new_referral,
+      show_online:
+        typeof body.show_online === "boolean" ? body.show_online : existing?.show_online !== false,
       charter_accepted_at: nextCharter,
       updated_at: new Date().toISOString(),
     };
@@ -159,6 +164,10 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json({ error: "Enregistrement impossible" }, { status: 500 });
     }
 
+    if (!payload.show_online) {
+      await clearPresence(actor.userId).catch(() => undefined);
+    }
+
     return NextResponse.json({
       success: true,
       in_app_badges: payload.in_app_badges,
@@ -167,6 +176,7 @@ export async function PUT(req: NextRequest) {
       notify_community_messages: payload.notify_community_messages,
       notify_message_replies: payload.notify_message_replies,
       notify_new_referral: payload.notify_new_referral,
+      show_online: payload.show_online,
       charter_accepted_at: payload.charter_accepted_at,
     });
   } catch (err) {

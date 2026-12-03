@@ -7,6 +7,7 @@ import {
   type ChannelKind,
   type MembershipRole,
 } from "@/lib/messaging";
+import { getOnlineMembers, touchPresence } from "@/lib/messaging-presence";
 
 const KIND_ORDER: Record<ChannelKind, number> = {
   announcements: 0,
@@ -41,7 +42,7 @@ export async function GET(req: NextRequest) {
     const [{ data: prefRow }, { data: userMemberships }] = await Promise.all([
       supabaseAdmin
         .from("messaging_preferences")
-        .select("in_app_badges, email_major_announcements, charter_accepted_at")
+        .select("in_app_badges, email_major_announcements, charter_accepted_at, show_online")
         .eq("user_id", actor.userId)
         .maybeSingle(),
       supabaseAdmin
@@ -104,11 +105,15 @@ export async function GET(req: NextRequest) {
     }
 
     if (summaryOnly) {
+      if (prefRow?.show_online !== false) {
+        await touchPresence(actor.userId).catch(() => undefined);
+      }
+      const onlineCount = (await getOnlineMembers().catch(() => [])).length;
       return NextResponse.json({
         eligible: true,
-        currentUserId: actor.userId,
         unreadCount,
         inAppBadges: preferences.inAppBadges,
+        onlineCount,
       });
     }
 

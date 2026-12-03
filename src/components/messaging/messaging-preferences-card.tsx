@@ -17,6 +17,7 @@ type PrefState = {
   notify_message_replies: boolean;
   notify_new_referral: boolean;
   in_app_badges: boolean;
+  show_online: boolean;
 };
 
 const PREFS_UPDATED_EVENT = "winelio:notification-prefs-updated";
@@ -54,6 +55,7 @@ export function MessagingPreferencesCard() {
         notify_message_replies: data.notify_message_replies !== false,
         notify_new_referral: data.notify_new_referral !== false,
         in_app_badges: data.in_app_badges !== false,
+        show_online: data.show_online !== false,
       });
     } catch {
       setFailed(true);
@@ -92,7 +94,7 @@ export function MessagingPreferencesCard() {
       if (!res.ok) throw new Error();
       notifyMessagingSync();
       window.dispatchEvent(new CustomEvent(PREFS_UPDATED_EVENT));
-      setFeedback("Vos préférences de notifications ont été enregistrées.");
+      setFeedback("Vos préférences ont été enregistrées.");
     } catch {
       setFeedback("Enregistrement impossible. Réessayez dans un instant.");
     } finally {
@@ -311,6 +313,33 @@ export function MessagingPreferencesCard() {
               </span>
             </label>
 
+            <div className="pt-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-winelio-gray pb-1">
+                Confidentialité
+              </p>
+              <label htmlFor={`${baseId}-online`} className="winelio-checkbox-label py-2.5 text-sm">
+                <input
+                  id={`${baseId}-online`}
+                  type="checkbox"
+                  checked={prefs.show_online}
+                  onChange={(e) => {
+                    setFeedback("");
+                    setPrefs({ ...prefs, show_online: e.target.checked });
+                  }}
+                  className="winelio-checkbox"
+                />
+                <span>
+                  <strong className="font-semibold text-winelio-dark block">
+                    🟢 Apparaître en ligne
+                  </strong>
+                  <span className="text-xs text-winelio-gray">
+                    Les membres connectés de la communauté voient votre prénom et l’initiale de votre nom
+                    lorsque vous êtes en ligne. Décochez pour rester invisible.
+                  </span>
+                </span>
+              </label>
+            </div>
+
             <div className="pt-3 flex flex-wrap items-center gap-3">
               <button
                 type="button"
@@ -318,7 +347,7 @@ export function MessagingPreferencesCard() {
                 disabled={busy}
                 className="rounded-xl bg-gradient-to-r from-winelio-orange to-winelio-amber text-white px-4 py-2.5 text-sm font-semibold shadow-sm hover:opacity-95 transition cursor-pointer disabled:opacity-50"
               >
-                {busy ? "Enregistrement…" : "Enregistrer mes notifications"}
+                {busy ? "Enregistrement…" : "Enregistrer mes préférences"}
               </button>
               {feedback && (
                 <p role="status" className="text-sm font-medium text-emerald-700 dark:text-emerald-400">

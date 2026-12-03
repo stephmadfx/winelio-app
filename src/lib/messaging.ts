@@ -67,7 +67,7 @@ export interface ChannelAccess {
 }
 
 const EXCLUDED_EMAIL_RE = /@(winelio-demo\.internal|winelio-scraped\.local|winelio-e2e\.local|mailsac\.com)$/i;
-const SYSTEM_USER_ID = "00000000-0000-0000-0000-000000000001";
+export const SYSTEM_USER_ID = "00000000-0000-0000-0000-000000000001";
 
 // ponytail: compteur anti-flood en mémoire par process (12 écritures / 30s / user), migrer vers Redis au-delà de 2500 membres simultanés
 const writeFloodMap = new Map<string, { count: number; resetAt: number }>();
