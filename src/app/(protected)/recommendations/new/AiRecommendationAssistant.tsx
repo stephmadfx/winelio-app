@@ -316,6 +316,14 @@ export function AiRecommendationAssistant({
   };
 
   const muteMicTracks = (muted: boolean) => {
+    // Hors enregistrement, libérer complètement le micro : un flux micro ouvert (même muet) bascule
+    // iOS/Android en mode « appel » et divise le volume de la voix de l'assistant par deux.
+    // Il est rouvert par ensureMicrophoneStream() au tour d'écoute suivant.
+    if (muted && mediaRecorderRef.current?.state !== "recording") {
+      if (mediaStreamRef.current) cleanupMediaStream();
+      else setAudioSessionMode("auto");
+      return;
+    }
     if (mediaStreamRef.current) {
       mediaStreamRef.current.getAudioTracks().forEach((t) => {
         t.enabled = !muted;
@@ -926,6 +934,12 @@ export function AiRecommendationAssistant({
           );
           return null;
         }
+      }
+
+      // Sur iOS, un AudioContext actif pendant getUserMedia verrouille AVAudioSession : le suspendre le temps d'ouvrir le micro
+      // (unlockAudioContext(true) le relance juste après dans startListeningTurn)
+      if (audioCtxRef.current?.state === "running") {
+        await audioCtxRef.current.suspend().catch(() => undefined);
       }
 
       // Positionne explicitement "play-and-record" juste avant getUserMedia (indispensable sur iOS WebKit)
