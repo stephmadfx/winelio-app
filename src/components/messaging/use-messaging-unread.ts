@@ -18,6 +18,16 @@ function publishOnlineCount(next: number) {
   for (const fn of onlineListeners) fn(next);
 }
 
+// Recommandations en cours : même synthèse, même rythme (60 s) que la présence.
+let cachedActiveRecoCount = 0;
+const activeRecoListeners = new Set<(count: number) => void>();
+
+function publishActiveRecoCount(next: number) {
+  if (next === cachedActiveRecoCount) return;
+  cachedActiveRecoCount = next;
+  for (const fn of activeRecoListeners) fn(next);
+}
+
 async function fetchUnreadSummary(force = false): Promise<number> {
   const now = Date.now();
   if (!force && now - lastFetchedAt < 8_000) {
@@ -28,7 +38,10 @@ async function fetchUnreadSummary(force = false): Promise<number> {
   inflight = fetch("/api/messaging/channels?summary=1", { cache: "no-store" })
     .then(async (res) => {
       if (!res.ok) {
-        if (res.status === 401) publishOnlineCount(0);
+        if (res.status === 401) {
+          publishOnlineCount(0);
+          publishActiveRecoCount(0);
+        }
         return cachedCount;
       }
       const data = (await res.json()) as {
@@ -36,8 +49,10 @@ async function fetchUnreadSummary(force = false): Promise<number> {
         unreadCount?: number;
         inAppBadges?: boolean;
         onlineCount?: number;
+        activeRecoCount?: number;
       };
       publishOnlineCount(data.eligible ? Number(data.onlineCount ?? 0) : 0);
+      publishActiveRecoCount(data.eligible ? Number(data.activeRecoCount ?? 0) : 0);
       const next = data.inAppBadges === false ? 0 : Number(data.unreadCount ?? 0);
       cachedCount = next;
       lastFetchedAt = Date.now();
@@ -110,4 +125,21 @@ export function useCommunityOnlineCount(): number {
   }, []);
 
   return onlineCount;
+}
+
+/** Nombre de recommandations en cours dans la communauté (rafraîchi avec la synthèse messagerie). */
+export function useCommunityActiveRecoCount(): number {
+  const [count, setCount] = useState(cachedActiveRecoCount);
+
+  useEffect(() => {
+    activeRecoListeners.add(setCount);
+    setCount(cachedActiveRecoCount);
+    void fetchUnreadSummary(false);
+
+    return () => {
+      activeRecoListeners.delete(setCount);
+    };
+  }, []);
+
+  return count;
 }

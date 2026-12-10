@@ -7,7 +7,7 @@ import {
   type ChannelKind,
   type MembershipRole,
 } from "@/lib/messaging";
-import { getOnlineMembers, touchPresence } from "@/lib/messaging-presence";
+import { countActiveRecommendations, getOnlineMembers, touchPresence } from "@/lib/messaging-presence";
 
 const KIND_ORDER: Record<ChannelKind, number> = {
   announcements: 0,
@@ -108,12 +108,16 @@ export async function GET(req: NextRequest) {
       if (prefRow?.show_online !== false) {
         await touchPresence(actor.userId).catch(() => undefined);
       }
-      const onlineCount = (await getOnlineMembers().catch(() => [])).length;
+      const [onlineMembers, activeRecoCount] = await Promise.all([
+        getOnlineMembers().catch(() => []),
+        countActiveRecommendations().catch(() => 0),
+      ]);
       return NextResponse.json({
         eligible: true,
         unreadCount,
         inAppBadges: preferences.inAppBadges,
-        onlineCount,
+        onlineCount: onlineMembers.length,
+        activeRecoCount,
       });
     }
 

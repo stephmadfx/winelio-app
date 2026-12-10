@@ -25,9 +25,11 @@ import {
 } from "./image-upload-client";
 import {
   notifyMessagingSync,
+  useCommunityActiveRecoCount,
   useCommunityOnlineCount,
 } from "./use-messaging-unread";
 import { OnlineMembersSheet } from "./online-members-sheet";
+import { ActiveRecommendationsSheet } from "./active-recommendations-sheet";
 
 const MESSENGER_EMOJIS = ["👍", "❤️", "😂", "😮", "👏", "🔥"] as const;
 
@@ -353,6 +355,8 @@ export function MessagingWorkspace({
   const isDashboard = variant === "dashboard";
   const onlineCount = useCommunityOnlineCount();
   const [onlineListOpen, setOnlineListOpen] = useState(false);
+  const activeRecoCount = useCommunityActiveRecoCount();
+  const [activeRecoListOpen, setActiveRecoListOpen] = useState(false);
 
   const [loadingChannels, setLoadingChannels] = useState(true);
   const [eligible, setEligible] = useState(true);
@@ -1649,6 +1653,24 @@ export function MessagingWorkspace({
                           </svg>
                         </button>
                       )}
+                      {activeChannel.kind === "announcements" && activeRecoCount > 0 && (
+                        <button
+                          type="button"
+                          aria-haspopup="dialog"
+                          aria-expanded={activeRecoListOpen}
+                          onClick={() => setActiveRecoListOpen(true)}
+                          title="Voir les recommandations en cours"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200/85 text-winelio-orange dark:bg-orange-950/45 dark:border-orange-800/80 dark:text-orange-300 text-[11px] font-semibold shrink-0 cursor-pointer transition hover:bg-orange-100 hover:border-orange-300 hover:shadow-sm active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/60 dark:hover:bg-orange-900/50"
+                        >
+                          <span aria-hidden="true">🔥</span>
+                          <span className="tabular-nums">
+                            {activeRecoCount} {activeRecoCount > 1 ? "recommandations en cours" : "recommandation en cours"}
+                          </span>
+                          <svg className="h-3 w-3 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fillRule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clipRule="evenodd" />
+                          </svg>
+                        </button>
+                      )}
                       <span>
                         {activeChannel.memberCount} membre{activeChannel.memberCount > 1 ? "s" : ""}
                         <span className="hidden sm:inline">
@@ -2247,6 +2269,7 @@ export function MessagingWorkspace({
       </div>
 
       <OnlineMembersSheet open={onlineListOpen} onOpenChange={setOnlineListOpen} />
+      <ActiveRecommendationsSheet open={activeRecoListOpen} onOpenChange={setActiveRecoListOpen} />
 
       {/* ── Sheet latéral : Réponses & commentaires regroupés ── */}
       <Sheet
