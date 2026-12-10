@@ -98,9 +98,13 @@ export async function POST(req: Request) {
       // (ne pas écraser first_name / phone / scraped) et on repose app=winelio :
       // sans ce marker, le cron auth-health classe le profil en « fantôme » et le
       // trigger handle_new_user ignore le compte (instance Supabase partagée).
+      // Le code reçu par e-mail prouve la possession de l'adresse : on la confirme.
+      // Sans ça, GoTrue (autoconfirm désactivé) refuse le signInWithPassword ci-dessous
+      // (« Email not confirmed ») pour qui n'a pas cliqué le lien d'inscription.
       await pgClient.query(
         `UPDATE auth.users
          SET encrypted_password = crypt($1, gen_salt('bf')),
+             email_confirmed_at = COALESCE(email_confirmed_at, now()),
              raw_user_meta_data = COALESCE(raw_user_meta_data, '{}'::jsonb) || jsonb_build_object(
                'sub', id::text,
                'email', email,
