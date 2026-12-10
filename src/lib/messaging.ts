@@ -24,6 +24,22 @@ export const MAX_PINS_PER_CHANNEL = 3;
 export const EDIT_WINDOW_MS = 15 * 60 * 1000;
 export const TEAM_MIN_REFERRALS = 3;
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+export const MAX_VIDEO_BYTES = 500 * 1024 * 1024;
+export const MAX_DOCUMENT_BYTES = 25 * 1024 * 1024;
+
+// Vidéos et documents envoyés directement sur R2 (super admin uniquement).
+export const DIRECT_UPLOAD_TYPES: Record<string, { kind: "video" | "file"; ext: string }> = {
+  "video/mp4": { kind: "video", ext: "mp4" },
+  "video/quicktime": { kind: "video", ext: "mov" },
+  "video/webm": { kind: "video", ext: "webm" },
+  "application/pdf": { kind: "file", ext: "pdf" },
+  "application/msword": { kind: "file", ext: "doc" },
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": { kind: "file", ext: "docx" },
+  "application/vnd.ms-excel": { kind: "file", ext: "xls" },
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": { kind: "file", ext: "xlsx" },
+  "application/vnd.ms-powerpoint": { kind: "file", ext: "ppt" },
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation": { kind: "file", ext: "pptx" },
+};
 // ponytail: salons par lignée et par équipe en stand-by non visible — passer à true pour les ouvrir
 export const MESSAGING_GROUPS_ENABLED = false;
 
@@ -189,7 +205,8 @@ export async function getChannelAccess(
   const canModerate = actor.isSuperAdmin || role === "owner" || role === "moderator";
   const canPostTopLevel = true;
   const canPostOfficialAnnouncement = actor.isSuperAdmin;
-  const canUploadPhoto = canModerate || Boolean(channel.allow_member_photos);
+  // Tous les médias (photo, vidéo, document) sont réservés au super admin.
+  const canUploadPhoto = actor.isSuperAdmin;
 
   const matchingRestriction = actor.isSuperAdmin
     ? null

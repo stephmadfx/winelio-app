@@ -59,10 +59,9 @@ Sous reserve de validation commerciale et comptable, la commission d'intermédia
 - sponsor de niveau 3 : 3 % ;
 - sponsor de niveau 4 : 3 % ;
 - sponsor de niveau 5 : 3 % ;
-- bonus sponsor du professionnel : 1 % ;
-- cagnotte / plateforme Winelio : 24 %.
+- bonus sponsor du professionnel : 1 %.
 
-Cette repartition totalise 100 % de la commission d'intermédiation Winelio. Elle correspond au plan standard actif applicable au 2026-10-22.
+Cette repartition correspond au plan standard actif applicable au 2026-10-22.
 
 Les pourcentages peuvent varier selon les plans de compensation, categories, operations, offres promotionnelles ou modifications du programme, sous reserve d'information des utilisateurs.
 

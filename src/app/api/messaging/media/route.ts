@@ -56,7 +56,7 @@ export async function POST(req: Request) {
     }
     if (!access.canUploadPhoto) {
       return NextResponse.json(
-        { error: "Le partage de photos est réservé aux animateurs dans ce salon." },
+        { error: "L'envoi de médias est réservé au super admin." },
         { status: 403 },
       );
     }

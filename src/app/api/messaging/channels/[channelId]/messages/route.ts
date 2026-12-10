@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import {
+  DIRECT_UPLOAD_TYPES,
   ALLOWED_EMOJIS,
   broadcastChannelUpdate,
   checkWriteFlood,
@@ -16,6 +17,7 @@ import {
   type ModerationState,
 } from "@/lib/messaging";
 import { dispatchCommunityMessagePush } from "@/lib/push-notifications";
+import { headObject } from "@/lib/r2-avatars";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -24,6 +26,17 @@ type RawAttachment = {
   mime?: unknown;
   width?: unknown;
   height?: unknown;
+  name?: unknown;
+};
+
+type StoredAttachment = {
+  key: string;
+  mime: string;
+  kind?: "image" | "video" | "file";
+  name?: string;
+  size?: number;
+  width?: number;
+  height?: number;
 };
 
 type RawMessageRow = {
@@ -226,12 +239,15 @@ async function enrichMessages(
     const safeAttachments =
       isHidden || !Array.isArray(row.attachments)
         ? []
-        : (row.attachments as { key?: string; mime?: string; width?: number; height?: number }[])
+        : (row.attachments as StoredAttachment[])
             .filter((a) => typeof a?.key === "string" && a.key.startsWith("messaging/"))
             .map((a) => ({
               key: a.key as string,
               url: `/api/messaging/media/${a.key}`,
               mime: a.mime || "image/webp",
+              kind: a.kind ?? "image",
+              name: a.name,
+              size: a.size,
               width: typeof a.width === "number" ? a.width : undefined,
               height: typeof a.height === "number" ? a.height : undefined,
             }));
@@ -550,7 +566,7 @@ export async function POST(
 
     const rawAttachments = Array.isArray(body.attachments) ? body.attachments.slice(0, 3) : [];
     const safePrefix = `messaging/${channelId}/`;
-    const validAttachments: { key: string; mime: string; width?: number; height?: number }[] = [];
+    const validAttachments: StoredAttachment[] = [];
 
     for (const att of rawAttachments) {
       if (typeof att?.key !== "string" || !att.key.startsWith(safePrefix) || att.key.includes("..")) {
@@ -558,22 +574,39 @@ export async function POST(
       }
       if (!access.canUploadPhoto) {
         return NextResponse.json(
-          { error: "Le partage de photos n'est pas autorisé pour votre rôle dans ce salon." },
+          { error: "L'envoi de médias est réservé au super admin." },
           { status: 403 },
         );
       }
+      if (/\.(jpe?g|png|webp|gif)$/i.test(att.key)) {
+        validAttachments.push({
+          key: att.key,
+          kind: "image",
+          mime: typeof att.mime === "string" ? att.mime : "image/webp",
+          width: typeof att.width === "number" && att.width > 0 ? Math.round(att.width) : undefined,
+          height:
+            typeof att.height === "number" && att.height > 0 ? Math.round(att.height) : undefined,
+        });
+        continue;
+      }
+      // Vidéo / document envoyé en direct : on vérifie qu'il est bien arrivé sur R2.
+      const head = await headObject(att.key);
+      const type = head ? DIRECT_UPLOAD_TYPES[head.contentType] : undefined;
+      if (!head || !type) {
+        return NextResponse.json({ error: "Fichier joint introuvable ou invalide." }, { status: 400 });
+      }
       validAttachments.push({
         key: att.key,
-        mime: typeof att.mime === "string" ? att.mime : "image/webp",
-        width: typeof att.width === "number" && att.width > 0 ? Math.round(att.width) : undefined,
-        height:
-          typeof att.height === "number" && att.height > 0 ? Math.round(att.height) : undefined,
+        kind: type.kind,
+        mime: head.contentType,
+        size: head.size,
+        name: typeof att.name === "string" ? att.name.slice(0, 120) : undefined,
       });
     }
 
     if (!content && validAttachments.length === 0) {
       return NextResponse.json(
-        { error: "Veuillez saisir un message ou joindre une photo." },
+        { error: "Veuillez saisir un message ou joindre un fichier." },
         { status: 400 },
       );
     }
@@ -692,7 +725,11 @@ export async function POST(
     }
 
     if (!effectiveParentId) {
-      const previewSource = insertPayload.title || content || "📷 Photo partagée";
+      const firstKind = validAttachments[0]?.kind;
+      const previewSource =
+        insertPayload.title ||
+        content ||
+        (firstKind === "video" ? "🎬 Vidéo partagée" : firstKind === "file" ? "📄 Document partagé" : "📷 Photo partagée");
       await supabaseAdmin
         .from("messaging_channels")
         .update({
@@ -735,6 +772,7 @@ export async function POST(
       title: insertPayload.title,
       content,
       hasPhoto: validAttachments.length > 0,
+      attachmentKind: validAttachments[0]?.kind,
       parentMessageId: effectiveParentId,
       parentAuthorId,
     }).catch((err) => {

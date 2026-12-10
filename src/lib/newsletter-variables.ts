@@ -12,16 +12,19 @@ type NewsletterVariables = {
 
 const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://winelio.app").replace(/\/$/, "");
 
-const titleCase = (value: string) => {
-  const clean = value.trim();
-  if (!clean) return "";
-  return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
-};
+const formatPersonFirstName = (value: string) =>
+  value
+    .trim()
+    .split(/(\s+|-)/)
+    .map((part) => (/^(\s+|-)$/.test(part) || !part
+      ? part
+      : part.charAt(0).toLocaleUpperCase("fr-FR") + part.slice(1).toLocaleLowerCase("fr-FR")))
+    .join("");
 
 const fallbackFirstName = (email: string) => {
   const localPart = email.split("@")[0] || "";
   const firstToken = localPart.split(/[._+-]/)[0] || "";
-  return titleCase(firstToken) || "Membre";
+  return formatPersonFirstName(firstToken) || "Membre";
 };
 
 export const fetchNewsletterVariablesForEmail = async (email: string): Promise<NewsletterVariables> => {
@@ -49,7 +52,7 @@ export const fetchNewsletterVariablesForEmail = async (email: string): Promise<N
     : { data: null };
 
   return {
-    firstName: profile?.first_name?.trim() || fallbackFirstName(normalizedEmail),
+    firstName: (profile?.first_name?.trim() ? formatPersonFirstName(profile.first_name) : "") || fallbackFirstName(normalizedEmail),
     lastName: profile?.last_name?.trim() || "",
     companyName: company?.name?.trim() || company?.legal_name?.trim() || "Winelio",
     unsubscribeUrl: `${SITE_URL}/newsletter/unsubscribe?email=${encodeURIComponent(normalizedEmail)}`,

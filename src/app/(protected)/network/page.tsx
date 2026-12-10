@@ -142,8 +142,8 @@ export default async function NetworkPage() {
 
           {/* Vignette vidéo + actions de partage */}
           <div className="flex flex-col md:flex-row gap-6 items-stretch">
-            <div className="flex-1 min-w-[200px]">
-              <PromoVideoPreview />
+            <div className="flex-1 min-w-[220px]">
+              <PromoVideoPreview sponsorCode={sponsorCode} />
             </div>
             
             <div className="flex-[2] grid grid-cols-1 gap-4">

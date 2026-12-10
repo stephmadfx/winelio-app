@@ -612,6 +612,7 @@ export async function dispatchCommunityMessagePush(params: {
   title?: string | null;
   content: string;
   hasPhoto?: boolean;
+  attachmentKind?: "image" | "video" | "file";
   parentMessageId?: string | null;
   parentAuthorId?: string | null;
 }): Promise<{ sent: number }> {
@@ -623,7 +624,13 @@ export async function dispatchCommunityMessagePush(params: {
   const nowIso = new Date().toISOString();
   const snippet =
     truncatePushSnippet(params.content) ||
-    (params.hasPhoto ? "📷 A partagé une photo avec la communauté." : "Nouveau message sur Winelio");
+    (params.attachmentKind === "video"
+      ? "🎬 A partagé une vidéo avec la communauté."
+      : params.attachmentKind === "file"
+        ? "📄 A partagé un document avec la communauté."
+        : params.hasPhoto
+          ? "📷 A partagé une photo avec la communauté."
+          : "Nouveau message sur Winelio");
 
   // Cas 1 : Réponse / commentaire sous un message existant
   if (params.parentMessageId) {

@@ -1,0 +1,28 @@
+STYLE VISUEL PERSONNALISÉ
+
+Présentation 16:9 premium, moderne et chaleureuse, pensée pour être projetée devant un large public. Identité Winelio stricte : orange #FF6B35, amber #F7931E, anthracite #2D3436, gris #636E72 et blanc cassé #F8F9FA. Alterner des écrans clairs lumineux et des écrans anthracite élégants. Grande typographie sans serif, très lisible à distance, peu de texte, compositions aérées, transitions fluides et discrètes. Utiliser le logo officiel fourni sans jamais le redessiner, le déformer, le recolorer ou en générer une imitation. Employer logo-color.png sur fond clair et logo-on-dark.png sur fond sombre. Illustrer avec des scènes humaines crédibles de bouche-à-oreille, de particuliers et de professionnels locaux, ainsi qu'avec de fines lignes de connexion évoquant un réseau. Éviter l'esthétique crypto, les liasses de billets, le luxe ostentatoire, les interfaces fictives, les foules artificielles et les visuels MLM agressifs.
+
+
+STEERING PROMPT
+
+Crée en français une Video Overview de type Explainer, structurée en exactement 11 slides ou séquences visuelles, à partir du conducteur numéroté de la source « Winelio — Source officielle pour une présentation vidéo en 11 slides ». Respecte l'ordre, le titre, le message, la narration et l'intention visuelle de chacune des 11 slides. Ne fusionne pas deux slides et n'en ajoute aucune.
+
+Public visé : grand public, professionnels de proximité, partenaires et futurs membres qui découvrent Winelio. Objectif : leur faire comprendre en quelques minutes que Winelio transforme le bouche-à-oreille professionnel en recommandations suivies, utiles et rémunérées, puis leur donner envie de demander une invitation.
+
+Adopte une narration française chaleureuse, claire, confiante et accessible, avec un rythme vivant mais posé. Durée cible : environ 4 min 30 à 5 min 30. Une idée forte par slide. Les titres doivent être courts et lisibles à distance. Le ton doit rester crédible : pas de superlatifs, pas de discours de richesse rapide, pas de « revenu passif », pas de promesse de gains et pas de jargon technique.
+
+Règles impératives :
+- Utiliser exclusivement les informations de la source officielle en 11 slides.
+- Ne pas inventer de statistiques, de témoignages, de clients, de partenaires, de résultats ou de projections financières.
+- Présenter les commissions comme liées à des affaires réelles et validées, jamais au simple recrutement.
+- Ne montrer aucun pourcentage et aucune répartition interne de la commission entre le recommandeur, le réseau, le professionnel et la plateforme.
+- Sur la slide 10, utiliser uniquement le cas immobilier fourni : un membre recommande un agent immobilier à un propriétaire, la vente se réalise, les honoraires de l'agent s'élèvent à 6 000 € et le recommandeur reçoit 360 € selon le plan standard actuel.
+- Afficher seulement « 6 000 € d'honoraires » puis « 360 € pour le recommandeur ». Ne pas afficher le calcul intermédiaire, le prix de la maison ou la répartition du reste de la commission.
+- Préciser oralement que le versement intervient après validation de l'affaire et que cet exemple illustratif n'est pas une promesse de gain.
+- Montrer les 8 étapes du suivi dans le bon ordre et sans en supprimer.
+- Ne jamais présenter une inscription libre : terminer par une invitation ou un code parrain valide.
+- Utiliser les logos officiels fournis. Placer le logo bien visible sur les slides 1 et 11, et discret sur les autres.
+- Utiliser les images promotionnelles fournies seulement comme références visuelles ; ne pas reprendre leur ancien petit logo si le logo officiel séparé peut être utilisé.
+- Ne pas fabriquer de fausse capture de l'application. Si aucune capture réelle n'est disponible, préférer des pictogrammes, une frise, un schéma simple ou une scène humaine.
+
+La dernière image doit rester quelques secondes à l'écran avec le logo officiel, la signature « Recommandez. Connectez. Gagnez. » et l'appel à l'action « Demandez votre invitation Winelio ».

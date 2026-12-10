@@ -188,7 +188,7 @@ export async function GET(req: NextRequest) {
           canPostOfficialAnnouncement: actor.isSuperAdmin,
           canModerate,
           canPin: canModerate,
-          canUploadPhoto: canModerate || Boolean(ch.allow_member_photos),
+          canUploadPhoto: actor.isSuperAdmin,
           lastMessageAt: ch.last_message_at,
           lastMessagePreview: ch.last_message_preview,
           lastReadAt: m?.last_read_at ?? null,

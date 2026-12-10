@@ -20,6 +20,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import {
+  uploadMessagingFile,
   uploadMessagingPhoto,
   type UploadedMessagingAttachment,
 } from "./image-upload-client";
@@ -140,9 +141,19 @@ type MessageAttachment = {
   key: string;
   url: string;
   mime: string;
+  kind?: "image" | "video" | "file";
+  name?: string;
+  size?: number;
   width?: number;
   height?: number;
 };
+
+function formatFileSize(bytes?: number) {
+  if (!bytes) return "";
+  return bytes >= 1024 * 1024
+    ? `${(bytes / 1024 / 1024).toFixed(1).replace(".", ",")} Mo`
+    : `${Math.max(1, Math.round(bytes / 1024))} Ko`;
+}
 
 type MessageItem = {
   id: string;
@@ -386,6 +397,7 @@ export function MessagingWorkspace({
   const [composerCommentsEnabled, setComposerCommentsEnabled] = useState(true);
   const [composerPhotos, setComposerPhotos] = useState<UploadedMessagingAttachment[]>([]);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
   const [sending, setSending] = useState(false);
   const [composerError, setComposerError] = useState("");
 
@@ -789,19 +801,22 @@ export function MessagingWorkspace({
     e.target.value = "";
     if (!file || !activeChannel) return;
     if (composerPhotos.length >= 3) {
-      setComposerError("Maximum 3 photos par message.");
+      setComposerError("Maximum 3 fichiers par message.");
       return;
     }
 
     setUploadingPhoto(true);
     setComposerError("");
     try {
-      const uploaded = await uploadMessagingPhoto(activeChannel.id, file);
+      const uploaded = file.type.startsWith("image/")
+        ? await uploadMessagingPhoto(activeChannel.id, file)
+        : await uploadMessagingFile(activeChannel.id, file, setUploadProgress);
       setComposerPhotos((prev) => [...prev, uploaded]);
     } catch (err) {
-      setComposerError(err instanceof Error ? err.message : "Impossible d’ajouter cette photo.");
+      setComposerError(err instanceof Error ? err.message : "Impossible d’ajouter ce fichier.");
     } finally {
       setUploadingPhoto(false);
+      setUploadProgress(null);
     }
   }
 
@@ -811,7 +826,7 @@ export function MessagingWorkspace({
 
     const trimmed = composerText.trim();
     if (!trimmed && composerPhotos.length === 0) {
-      setComposerError("Veuillez écrire votre message ou ajouter une photo.");
+      setComposerError("Veuillez écrire votre message ou ajouter un fichier.");
       return;
     }
 
@@ -829,6 +844,7 @@ export function MessagingWorkspace({
           attachments: composerPhotos.map((p) => ({
             key: p.key,
             mime: p.mime,
+            name: p.name,
             width: p.width,
             height: p.height,
           })),
@@ -1943,14 +1959,23 @@ export function MessagingWorkspace({
                     <div className="flex flex-wrap gap-2">
                       {composerPhotos.map((att) => (
                         <div key={att.key} className="relative">
-                          <img
-                            src={att.url}
-                            alt="Aperçu de la photo jointe"
-                            className="h-16 w-24 object-cover rounded-xl border border-gray-200"
-                          />
+                          {att.kind === "video" || att.kind === "file" ? (
+                            <div className="h-16 max-w-48 px-3 flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 text-xs text-winelio-dark">
+                              <span aria-hidden="true" className="text-lg">
+                                {att.kind === "video" ? "🎬" : "📄"}
+                              </span>
+                              <span className="truncate">{att.name}</span>
+                            </div>
+                          ) : (
+                            <img
+                              src={att.url}
+                              alt="Aperçu de la photo jointe"
+                              className="h-16 w-24 object-cover rounded-xl border border-gray-200"
+                            />
+                          )}
                           <button
                             type="button"
-                            aria-label="Retirer cette photo"
+                            aria-label="Retirer ce fichier"
                             onClick={() =>
                               setComposerPhotos((prev) => prev.filter((x) => x.key !== att.key))
                             }
@@ -2004,7 +2029,11 @@ export function MessagingWorkspace({
                           disabled={uploadingPhoto}
                           className="min-h-9 px-3 py-1.5 rounded-xl border border-gray-200 bg-white text-xs font-medium text-winelio-dark hover:bg-gray-50 disabled:opacity-50"
                         >
-                          {uploadingPhoto ? "Compression…" : "📷 Joindre une photo"}
+                          {uploadingPhoto
+                            ? uploadProgress !== null
+                              ? `Envoi ${uploadProgress} %`
+                              : "Compression…"
+                            : "📎 Photo, vidéo ou document"}
                         </button>
                       )}
                       {isSuperAdmin && composerIsOfficial && (
@@ -2174,7 +2203,35 @@ export function MessagingWorkspace({
 
                           {msg.attachments.length > 0 && (
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                              {msg.attachments.map((att) => (
+                              {msg.attachments.map((att) =>
+                                att.kind === "video" ? (
+                                  <video
+                                    key={att.key}
+                                    src={`${att.url}#t=0.1`}
+                                    controls
+                                    playsInline
+                                    preload="metadata"
+                                    className="w-full max-h-80 rounded-2xl border border-gray-100 bg-black"
+                                  />
+                                ) : att.kind === "file" ? (
+                                  <a
+                                    key={att.key}
+                                    href={`${att.url}?name=${encodeURIComponent(att.name || "document")}`}
+                                    target="_blank"
+                                    rel="noopener"
+                                    className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 hover:bg-orange-50"
+                                  >
+                                    <span aria-hidden="true" className="text-2xl">📄</span>
+                                    <span className="min-w-0">
+                                      <span className="block truncate text-sm font-semibold text-winelio-dark">
+                                        {att.name || "Document"}
+                                      </span>
+                                      <span className="block text-xs text-winelio-gray">
+                                        {formatFileSize(att.size)} · Ouvrir
+                                      </span>
+                                    </span>
+                                  </a>
+                                ) : (
                                 <button
                                   key={att.key}
                                   type="button"
@@ -2195,7 +2252,8 @@ export function MessagingWorkspace({
                                     className="w-full object-cover max-h-80"
                                   />
                                 </button>
-                              ))}
+                                ),
+                              )}
                             </div>
                           )}
 
@@ -2243,7 +2301,7 @@ export function MessagingWorkspace({
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
+                accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm,application/pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
                 onChange={(e) => void handleSelectPhoto(e)}
                 className="hidden"
               />

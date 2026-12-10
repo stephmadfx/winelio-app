@@ -1,4 +1,5 @@
-import { S3Client, PutObjectCommand, DeleteObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand, DeleteObjectCommand, GetObjectCommand, HeadObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 // Bucket privé dédié aux photos de profil Winelio. Pas d'URL publique.
 // Lecture exclusivement via signed URLs générées côté serveur après auth check.
@@ -52,6 +53,47 @@ export async function getAvatarStream(key: string): Promise<{
     };
   } catch (err) {
     const code = (err as { name?: string; $metadata?: { httpStatusCode?: number } })?.$metadata?.httpStatusCode;
+    if (code === 404) return null;
+    throw err;
+  }
+}
+
+// Envoi direct navigateur → R2 (vidéos, documents) : le serveur ne voit pas passer les octets.
+export async function getUploadUrl(key: string, contentType: string, contentLength: number): Promise<string> {
+  return getSignedUrl(
+    getClient(),
+    new PutObjectCommand({
+      Bucket: BUCKET,
+      Key: key,
+      ContentType: contentType,
+      ContentLength: contentLength,
+      CacheControl: "private, max-age=86400",
+    }),
+    { expiresIn: 15 * 60 },
+  );
+}
+
+// Lecture directe depuis R2 (gère les requêtes Range, indispensables aux vidéos sur iOS).
+export async function getDownloadUrl(key: string, downloadName?: string): Promise<string> {
+  return getSignedUrl(
+    getClient(),
+    new GetObjectCommand({
+      Bucket: BUCKET,
+      Key: key,
+      ResponseContentDisposition: downloadName
+        ? `inline; filename*=UTF-8''${encodeURIComponent(downloadName)}`
+        : undefined,
+    }),
+    { expiresIn: 60 * 60 },
+  );
+}
+
+export async function headObject(key: string): Promise<{ contentType: string; size: number } | null> {
+  try {
+    const res = await getClient().send(new HeadObjectCommand({ Bucket: BUCKET, Key: key }));
+    return { contentType: res.ContentType || "", size: res.ContentLength ?? 0 };
+  } catch (err) {
+    const code = (err as { $metadata?: { httpStatusCode?: number } })?.$metadata?.httpStatusCode;
     if (code === 404) return null;
     throw err;
   }

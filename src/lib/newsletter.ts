@@ -37,9 +37,10 @@ type ProfileNewsletterRow = {
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PLATFORM_SYSTEM_USER_ID = "00000000-0000-0000-0000-000000000001";
 const DEMO_EMAIL_RE = /(@winelio-demo\.internal|@kiparlo-demo\.fr|@demo-winelio\.fr)$/i;
 const DEMO_EMAIL_PREFIX_RE = /^(demo[._-]|demo\.kiparlo)/i;
-const TECHNICAL_PRO_EMAIL_RE = /(@winelio-scraped\.local|@kiparlo-pro\.fr|@winelio-pro\.fr|@winko)/i;
+const TECHNICAL_PRO_EMAIL_RE = /(@winelio-scraped\.local|@winelio-e2e\.local|@kiparlo-pro\.fr|@winelio-pro\.fr|@winko|^system@winelio\.app$|^apple-review@)/i;
 const NEWSLETTER_LOGO_HTML =
   '<img src="https://pub-e56c979d6a904d1ea7337ebd66a974a5.r2.dev/winelio/logo-color.png" alt="Winelio" width="160" height="44" style="display:block;margin:0 auto;border:0;max-width:160px;" />';
 
@@ -115,6 +116,7 @@ export const resolveNewsletterRecipients = async (
   let query = supabaseAdmin
     .from("profiles")
     .select("id, email, first_name, last_name, is_professional, is_active, companies!owner_id(source, deleted_at)")
+    .neq("id", PLATFORM_SYSTEM_USER_ID)
     .not("email", "is", null)
     .eq("is_demo", false)
     .not("email", "ilike", "%@winelio-demo.internal")

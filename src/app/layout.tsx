@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { createElement } from "react";
 import { Montserrat, Geist, Poppins } from "next/font/google";
 import "./globals.css";
 import { KeyboardScrollProvider } from "@/components/KeyboardScrollProvider";
@@ -48,13 +49,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr" className={cn("font-sans", geist.variable, poppins.variable)} suppressHydrationWarning>
-      <body className={`${montserrat.variable} font-sans antialiased`}>
-        <ThemeProvider>
-          <KeyboardScrollProvider />
-          {children}
-          <CookieConsentBanner />
-          <Toaster richColors position="top-right" />
-        </ThemeProvider>
+      <body className={`${montserrat.variable} font-sans antialiased`} suppressHydrationWarning>
+        {createElement(
+          "winelio-root",
+          { style: { display: "contents" } },
+          <ThemeProvider>
+            <KeyboardScrollProvider />
+            {children}
+            <CookieConsentBanner />
+            <Toaster richColors position="top-right" />
+          </ThemeProvider>,
+        )}
       </body>
     </html>
   );

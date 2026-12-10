@@ -73,14 +73,19 @@ const first = <T>(value: T | T[] | null | undefined) =>
 
 const normalize = (value?: string | null) => value?.trim().toLowerCase() ?? "";
 
+const PLATFORM_SYSTEM_USER_ID = "00000000-0000-0000-0000-000000000001";
+
 const isTechnicalNewsletterEmail = (email?: string | null) => {
   const value = normalize(email);
   if (!value) return true;
 
   return (
     value.startsWith("removed-user-")
+    || value.startsWith("apple-review@")
+    || value === "system@winelio.app"
     || value.endsWith("@deleted.winelio.local")
     || value.endsWith("@winelio-demo.internal")
+    || value.endsWith("@winelio-e2e.local")
     || value.endsWith("@demo-winelio.fr")
     || value.endsWith("@kiparlo-demo.fr")
     || value.endsWith("@winelio-scraped.local")
@@ -312,10 +317,14 @@ const queryNewsletterAudience = async (filters: NewsletterAudienceFilters) => {
         category:categories!category_id(name)
       )
     `)
+    .neq("id", PLATFORM_SYSTEM_USER_ID)
     .not("email", "is", null)
     .not("email", "ilike", "removed-user-%")
+    .not("email", "ilike", "system@winelio.app")
+    .not("email", "ilike", "apple-review@%")
     .not("email", "ilike", "%@deleted.winelio.local")
     .not("email", "ilike", "%@winelio-demo.internal")
+    .not("email", "ilike", "%@winelio-e2e.local")
     .not("email", "ilike", "%@demo-winelio.fr")
     .not("email", "ilike", "%@kiparlo-demo.fr")
     .not("email", "ilike", "%@winelio-scraped.local")
@@ -361,6 +370,7 @@ const queryNewsletterAudience = async (filters: NewsletterAudienceFilters) => {
 
   const recipients = profiles
     .filter((profile) => {
+      if (profile.id === PLATFORM_SYSTEM_USER_ID) return false;
       if (!profile.email) return false;
       if (isTechnicalNewsletterEmail(profile.email)) return false;
       if (filters.audienceType === "members" && profile.is_professional === true) return false;

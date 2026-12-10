@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAvatarStream } from "@/lib/r2-avatars";
+import { getAvatarStream, getDownloadUrl } from "@/lib/r2-avatars";
 import { getChannelAccess, getMessagingActor } from "@/lib/messaging";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -41,6 +41,12 @@ export async function GET(
     }
 
     const r2Key = `messaging/${channelId}/${filename}`;
+
+    // Vidéos et documents : redirection vers une URL R2 signée (Range natif, aucun octet via Next).
+    if (!/\.(jpe?g|png|webp|gif)$/i.test(filename)) {
+      const name = _req.nextUrl.searchParams.get("name")?.slice(0, 120) || undefined;
+      return NextResponse.redirect(await getDownloadUrl(r2Key, name), 302);
+    }
     const stream = await getAvatarStream(r2Key);
     if (!stream) {
       return NextResponse.json({ error: "Image introuvable" }, { status: 404 });
