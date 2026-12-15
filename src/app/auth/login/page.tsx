@@ -54,6 +54,7 @@ function LoginForm() {
   const [lastName, setLastName] = useState("");
   const [phone, setPhone] = useState("");
   const [sponsorId, setSponsorId] = useState<string | null>(null);
+  const [sponsorNotFound, setSponsorNotFound] = useState(false);
   const [signUpSuccess, setSignUpSuccess] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -150,6 +151,7 @@ function LoginForm() {
   useEffect(() => {
     setSponsorId(null);
     setSponsorName(null);
+    setSponsorNotFound(false);
     if (!refCode) return;
     let cancelled = false;
     import("@/lib/supabase/client").then(async ({ createClient }) => {
@@ -159,7 +161,8 @@ function LoginForm() {
         .eq("sponsor_code", refCode)
         .eq("is_active", true)
         .maybeSingle();
-      if (cancelled || !data) return;
+      if (cancelled) return;
+      if (!data) { setSponsorNotFound(true); return; }
       setSponsorId(data.id);
       setSponsorName(formatDisplayName(data.first_name, data.last_name, ""));
     }).catch(() => {});
@@ -213,7 +216,10 @@ function LoginForm() {
     e.preventDefault();
     setError("");
     if (!refCode || !sponsorId) {
-      setError("Un code de parrainage valide est obligatoire pour vous inscrire.");
+      setError(refCode && sponsorNotFound
+        ? `Le code de parrainage « ${refCode} » est inconnu. Vérifiez-le auprès de votre parrain.`
+        : "Un code de parrainage valide est obligatoire pour vous inscrire.");
+      document.getElementById("sponsor-code")?.focus();
       return;
     }
     if (!firstName.trim() || !lastName.trim() || !phone.trim() || !email.trim() || !password) {
@@ -342,7 +348,10 @@ function LoginForm() {
     e.preventDefault();
     setBirthDateError("");
     if (!refCode || !sponsorId) {
-      setError("Un code de parrainage valide est obligatoire pour vous inscrire.");
+      setError(refCode && sponsorNotFound
+        ? `Le code de parrainage « ${refCode} » est inconnu. Vérifiez-le auprès de votre parrain.`
+        : "Un code de parrainage valide est obligatoire pour vous inscrire.");
+      document.getElementById("sponsor-code")?.focus();
       return;
     }
     const bdErr = validateBirthDate();
@@ -678,7 +687,7 @@ function LoginForm() {
                   type="text"
                   value={refCode ?? ""}
                   onChange={(e) => {
-                    const value = e.target.value.trim().toUpperCase();
+                    const value = e.target.value.replace(/\s+/g, "").toUpperCase();
                     setSponsorId(null);
                     setSponsorName(null);
                     setRefCode(value);
@@ -697,6 +706,8 @@ function LoginForm() {
                 <p id="sponsor-code-help" className="text-sm text-winelio-gray" aria-live="polite">
                   {sponsorId
                     ? `Parrain validé : ${sponsorName || refCode}`
+                    : sponsorNotFound
+                    ? "Code inconnu : vérifiez-le auprès de votre parrain."
                     : "Un code de parrainage valide est obligatoire. Demandez-le à votre parrain."}
                 </p>
               </div>
