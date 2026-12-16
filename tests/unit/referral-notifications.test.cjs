@@ -34,13 +34,15 @@ function fixture() {
     id: p.id, email: `${p.id}@example.com`, email_confirmed_at: "2026-10-28T10:01:00Z", user_metadata: {},
   }]));
   const queue = [];
+  const tables = { profiles, email_queue: queue };
   const state = { member, profiles, users, queue, failInsert: false, failRead: false };
   const db = {
     schema() { return this; },
     auth: { admin: { async getUserById(id) { return { data: { user: users[id] }, error: null }; } } },
     from(table) {
+      const records = tables[table] ??= [];
       const filters = [];
-      let insert;
+      let insert, patch;
       let limit = Infinity;
       const builder = {
         select() { return this; },
@@ -49,6 +51,7 @@ function fixture() {
         in(key, values) { filters.push(row => values.includes(row[key])); return this; },
         like(key, value) { filters.push(row => (row[key] ?? "").includes(value.slice(1, -1))); return this; },
         limit(value) { limit = value; return this; },
+        update(value) { patch = value; return this; },
         insert(value) { insert = value; return this; },
         single() { return this.result(true); },
         maybeSingle() { return this.result(true); },
@@ -57,20 +60,22 @@ function fixture() {
           if (state.failRead && !insert) return { data: null, error: new Error("read failed") };
           if (insert) {
             if (state.failInsert) return { data: null, error: new Error("queue unavailable") };
-            if (queue.some(row => row.dedupe_key && row.dedupe_key === insert.dedupe_key)) {
+            if (records.some(row => row.dedupe_key && row.dedupe_key === insert.dedupe_key)) {
               return { data: null, error: { code: "23505" } };
             }
-            const row = { id: String(queue.length + 1), created_at: new Date().toISOString(), ...insert };
-            queue.push(row);
+            const row = { id: String(records.length + 1), created_at: new Date().toISOString(), ...insert };
+            records.push(row);
             return { data: { id: row.id }, error: null };
           }
-          const rows = (table === "profiles" ? profiles : queue).filter(row => filters.every(f => f(row))).slice(0, limit);
+          const rows = records.filter(row => filters.every(f => f(row))).slice(0, limit);
+          if (patch) rows.forEach(row => Object.assign(row, patch));
           return { data: single ? rows[0] ?? null : rows, error: null };
         },
       };
       return builder;
     },
   };
+  state.db = db;
   state.notify = load("src/lib/notify-new-referral.ts", {
     "@/lib/supabase/admin": { supabaseAdmin: db },
   }).notifyNewReferral;
@@ -143,6 +148,8 @@ test("confirmation : session vérifiée, parrain rattaché puis notification att
   };
   const route = load("src/app/api/auth/confirm-referral/route.ts", {
     "@/lib/supabase/server": { createClient: async () => ({ auth }) },
+    "@/lib/notify-welcome": { sendWelcomeEmail: async id => calls.push(["welcome", id]) },
+    "@/lib/notify-admin-new-signup": { notifyAdminNewSignup: async () => {} },
     "@/lib/assign-sponsor": { assignSponsorIfNeeded: async (...args) => calls.push(["assign", ...args]) },
     "@/lib/notify-new-referral": { notifyNewReferral: async id => calls.push(["notify", id]) },
   });
@@ -150,9 +157,66 @@ test("confirmation : session vérifiée, parrain rattaché puis notification att
     method: "POST", body: JSON.stringify({ tokenHash: "fake-test-token", type: "signup" }),
   });
   assert.equal((await route.POST(request())).status, 200);
-  assert.deepEqual(calls, [["assign", "member", "PARENT"], ["notify", "member"]]);
+  assert.deepEqual(calls, [["assign", "member", "PARENT"], ["welcome", "member"], ["notify", "member"]]);
+  calls.length = 0;
+  user.user_metadata.requires_password_setup = true;
+  assert.equal((await route.POST(request())).status, 200);
+  assert.equal(calls.some(([kind]) => kind === "welcome"), false);
   calls.length = 0;
   auth.verifyOtp = async () => ({ data: {}, error: { message: "expired" } });
   assert.equal((await route.POST(request())).status, 400);
   assert.equal(calls.length, 0);
+});
+
+test("bienvenue et relances : uniquement après activation complète, une seule fois", async () => {
+  const s = fixture();
+  s.member.sponsor_code = "MEMBER";
+  const { sendWelcomeEmail } = load("src/lib/notify-welcome.ts", {
+    "@/lib/supabase/admin": { supabaseAdmin: s.db },
+  });
+  const welcome = () => sendWelcomeEmail("member");
+  for (const [object, key, value] of [
+    [s.member, "terms_accepted", false], [s.member, "onboarding_status", "pending_confirmation"],
+    [s.users.member, "email_confirmed_at", null], [s.users.member.user_metadata, "requires_password_setup", true],
+  ]) {
+    const saved = object[key];
+    object[key] = value;
+    await welcome();
+    assert.equal(s.queue.length, 0);
+    object[key] = saved;
+  }
+  await Promise.all([welcome(), welcome()]);
+  assert.deepEqual(s.queue.map(row => row.dedupe_key), ["welcome-member", "cta-invite-member", "cta-pro-member"]);
+});
+
+test("mot de passe : refus, échec partiel, reprise, doublon et changement ordinaire", async () => {
+  const s = fixture();
+  const user = s.users.member;
+  user.user_metadata.requires_password_setup = true;
+  Object.assign(s.member, { terms_accepted: false, onboarding_status: "pending_confirmation", sponsor_code: "MEMBER" });
+  let fail = true;
+  s.db.auth.admin.updateUserById = async (_, patch) => {
+    if (patch.user_metadata && fail) return { error: new Error("metadata") };
+    if (patch.user_metadata) user.user_metadata = patch.user_metadata;
+    return { error: null };
+  };
+  const route = load("src/app/api/auth/set-password/route.ts", {
+    "@/lib/supabase/server": { createClient: async () => ({ auth: { getUser: async () => ({ data: { user } }) } }) },
+    "@/lib/supabase/admin": { supabaseAdmin: s.db },
+    "@/lib/notify-new-referral": { notifyNewReferral: async () => {} },
+  });
+  const submit = async patch => (await route.POST({ json: async () => ({
+    activation: true, termsAccepted: true, password: crypto.randomUUID(), ...patch,
+  }) })).status;
+  assert.equal(await submit({ password: "" }), 400);
+  assert.equal(await submit({ termsAccepted: false }), 400);
+  assert.equal(await submit(), 500);
+  assert.equal(s.queue.length, 0);
+  fail = false;
+  assert.equal(await submit(), 200);
+  assert.equal(s.queue.length, 3);
+  assert.equal(await submit(), 409);
+  s.queue.length = 0;
+  assert.equal(await submit({ activation: false }), 200);
+  assert.equal(s.queue.length, 0);
 });

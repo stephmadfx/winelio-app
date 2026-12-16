@@ -1,3 +1,4 @@
+import { sendWelcomeEmail } from "@/lib/notify-welcome";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -6,7 +7,7 @@ export async function POST(req: Request) {
   try {
     const { password, termsAccepted, activation = false } = await req.json();
 
-    if (!password || password.length < 8) {
+    if (typeof password !== "string" || password.length < 8) {
       return NextResponse.json(
         { error: "Le mot de passe doit contenir au moins 8 caractères." },
         { status: 400 }
@@ -23,6 +24,9 @@ export async function POST(req: Request) {
     const requiresPasswordSetup = user.user_metadata?.requires_password_setup === true;
     if (activation === true && !requiresPasswordSetup) {
       return NextResponse.json({ error: "Ce compte n’est pas en attente d’activation." }, { status: 409 });
+    }
+    if (requiresPasswordSetup && !user.email_confirmed_at) {
+      return NextResponse.json({ error: "Confirmez votre adresse e-mail avant de continuer." }, { status: 403 });
     }
     if (requiresPasswordSetup && termsAccepted !== true) {
       return NextResponse.json(
@@ -42,12 +46,12 @@ export async function POST(req: Request) {
 
 
     if (requiresPasswordSetup) {
-      const { error: profileError } = await supabaseAdmin.from("profiles").update({
+      const { data: activated, error: profileError } = await supabaseAdmin.from("profiles").update({
         onboarding_status: "active",
         terms_accepted: true,
         terms_accepted_at: new Date().toISOString(),
-      }).eq("id", user.id);
-      if (profileError) {
+      }).eq("id", user.id).select("id").single();
+      if (profileError || !activated) {
         console.error("set-password profile activation error:", profileError);
         return NextResponse.json({ error: "Le mot de passe est enregistré, mais l’activation du profil a échoué. Veuillez réessayer." }, { status: 500 });
       }
@@ -59,6 +63,10 @@ export async function POST(req: Request) {
         console.error("set-password metadata activation error:", metadataError);
         return NextResponse.json({ error: "Le profil est activé, mais la finalisation de la session a échoué. Veuillez réessayer." }, { status: 500 });
       }
+
+      await sendWelcomeEmail(user.id).catch((err) =>
+        console.error("[auth/set-password] mail de bienvenue:", err)
+      );
 
       const { error: reminderError } = await supabaseAdmin.schema("winelio")
         .from("pending_account_reminders")

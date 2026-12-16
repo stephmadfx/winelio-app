@@ -63,9 +63,11 @@ export async function POST(request: Request) {
     }
 
     await assignSponsorIfNeeded(data.user.id, data.user.user_metadata?.sponsor_code);
-    await sendWelcomeEmail(data.user.id).catch((error) => {
-      console.error("[auth/confirm-referral] mail de bienvenue:", error);
-    });
+    if (data.user.user_metadata?.requires_password_setup !== true) {
+      await sendWelcomeEmail(data.user.id).catch((error) => {
+        console.error("[auth/confirm-referral] mail de bienvenue:", error);
+      });
+    }
     await notifyNewReferral(data.user.id).catch((error) => {
       console.error("[auth/confirm-referral] notification parrain:", error);
     });

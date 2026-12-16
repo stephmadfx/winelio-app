@@ -1,7 +1,4 @@
-/**
- * Mail de bienvenue envoyé une seule fois, à la confirmation de l'inscription
- * (le lien de confirmation est à usage unique, donc pas de doublon possible).
- */
+// Inscription terminée uniquement. La clé unique protège aussi les confirmations concurrentes.
 import { he } from "@/lib/html-escape";
 import { LOGO_IMG_HTML } from "@/lib/email-logo";
 import { queueEmail } from "@/lib/email-queue";
@@ -247,18 +244,23 @@ export async function sendWelcomeEmail(userId: string): Promise<void> {
   const { data: profile } = await supabaseAdmin
     .schema("winelio")
     .from("profiles")
-    .select("first_name, last_name, sponsor_code")
+    .select("first_name, last_name, sponsor_code, onboarding_status, terms_accepted")
     .eq("id", userId)
     .single();
   const { data: authUser } = await supabaseAdmin.auth.admin.getUserById(userId);
   const to = authUser.user?.email;
-  if (!to || !profile?.sponsor_code) return;
+  if (!to || !authUser.user?.email_confirmed_at ||
+      authUser.user.user_metadata?.requires_password_setup === true ||
+      !profile?.sponsor_code || profile.onboarding_status !== "active" ||
+      profile.terms_accepted !== true) return;
   const firstName = profile.first_name || profile.last_name || "Nouveau membre";
   await queueEmail({
     to,
     subject: `Bienvenue sur Winelio, ${firstName} !`,
     html: buildWelcomeEmail(firstName, profile.sponsor_code),
     priority: 5,
+    dedupeKey: `welcome-${userId}`,
+    throwOnError: true,
   });
   await scheduleFollowupCtaEmails(userId, to, firstName, profile.sponsor_code);
 }
