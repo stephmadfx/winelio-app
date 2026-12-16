@@ -28,6 +28,7 @@ export type StepRow = {
 export type RecoSummary = {
   id: string;
   status: string;
+  rejection_reason: string | null;
   amount: number | null;
   commission_rate: number | null;
   high_amount_threshold?: number | null;
@@ -246,10 +247,10 @@ export function RecoJourneyView({
     : "—";
 
   return (
-    <div className="max-w-2xl">
+    <div className="min-w-0 max-w-2xl">
 
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 mb-5 text-sm text-muted-foreground">
+      <div className="flex flex-wrap items-center gap-2 mb-5 text-sm text-muted-foreground">
         <a href="/gestion-reseau/recommandations" className="hover:text-winelio-orange transition-colors">
           ← Recommandations
         </a>
@@ -263,20 +264,29 @@ export function RecoJourneyView({
       <div className="bg-card border border-border rounded-2xl">
 
         {/* ── Entête : infos synthèse ─────────────────────────────────── */}
-        <div className="p-5 border-b border-border">
-          <div className="grid grid-cols-4 gap-3 mb-4">
+        <div className="@container p-5 border-b border-border">
+          <div className="grid grid-cols-2 gap-3 mb-4 @min-[34rem]:grid-cols-4">
             {[
               { label: "Referrer",      value: referrerName,      className: "text-foreground" },
               { label: "Professionnel", value: professionalName,  className: "text-foreground" },
               { label: "Montant deal",  value: currentAmount ? `${Number(currentAmount).toLocaleString("fr-FR")} €` : "—", className: "text-green-400 font-bold" },
               { label: "Commission",    value: commissionAmount ? `${commissionAmount.toLocaleString("fr-FR")} €` : "—", className: "text-winelio-orange font-bold" },
             ].map(({ label, value, className }) => (
-              <div key={label} className="bg-background/50 border border-border rounded-xl p-3">
+              <div key={label} className="min-w-0 [overflow-wrap:anywhere] bg-background/50 border border-border rounded-xl p-3">
                 <p className="text-xs text-muted-foreground mb-1">{label}</p>
                 <p className={`text-sm ${className}`}>{value}</p>
               </div>
             ))}
           </div>
+
+          {reco.rejection_reason && (
+            <section className="mb-4 rounded-xl border border-red-500/25 bg-red-500/5 p-4">
+              <h2 className="text-sm font-semibold text-foreground">Motif du refus</h2>
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-foreground [overflow-wrap:anywhere]">
+                {reco.rejection_reason}
+              </p>
+            </section>
+          )}
 
           <div className="mb-4 bg-background/30 border border-border rounded-xl p-3">
             <label className="mb-2 block text-xs font-semibold text-muted-foreground">

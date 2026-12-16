@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { advanceRecommendationStep, toggleRecommendationStatus } from "../../actions";
 import { addRecoAnnotation, deleteRecoAnnotation } from "./actions";
 import { RecoJourneyView, type AnnotationRow, type StepRow } from "@/components/admin/RecoJourneyView";
-import { FollowupTimeline } from "@/components/admin/FollowupTimeline";
 
 export default async function AdminRecoDetail({
   params,
@@ -15,7 +14,7 @@ export default async function AdminRecoDetail({
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) notFound();
+  if (!user || user.app_metadata?.role !== "super_admin") notFound();
 
   const { data: realRecommendation } = await supabaseAdmin
     .from("recommendations_real")
@@ -28,7 +27,7 @@ export default async function AdminRecoDetail({
     supabaseAdmin
       .from("recommendations")
       .select(`
-        id, status, amount, compensation_plan_id,
+        id, status, rejection_reason, amount, compensation_plan_id,
         referrer:profiles!referrer_id(first_name, last_name, email),
         professional:profiles!professional_id(first_name, last_name, email),
         recommendation_steps(id, completed_at, step:steps(order_index, name))
@@ -80,6 +79,7 @@ export default async function AdminRecoDetail({
       reco={{
         id: reco.id,
         status: reco.status,
+        rejection_reason: reco.status === "CANCELLED" ? reco.rejection_reason?.trim() || null : null,
         amount: reco.amount,
         commission_rate: commissionPlan?.commission_rate ?? null,
         high_amount_threshold: commissionPlan?.high_amount_threshold ?? null,

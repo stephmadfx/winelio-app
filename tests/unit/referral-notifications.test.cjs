@@ -10,7 +10,7 @@ function load(relative, mocks = {}) {
   const filename = path.resolve(relative);
   const module = { exports: {} };
   const code = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+    compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   }).outputText;
   vm.runInThisContext(`(function(require,module,exports){${code}\n})`, { filename })(
     (name) => name in mocks ? mocks[name] : name.startsWith("@/")
@@ -327,4 +327,40 @@ test("fiche : après refus, seul le recommandeur retrouve le motif à chaque lec
   rec.rejection_reason = reason;
   rec.status = "PENDING";
   assert.equal((await read("member")).recommendation.rejection_reason, null);
+});
+
+test("fiche administration : motif du refus réservé au super_admin et aux dossiers réels annulés", async () => {
+  const { renderToStaticMarkup } = require("react-dom/server");
+  const { s, rec, post } = refusalFixture("[id]/refuse");
+  const reason = "Secteur <hors zone>\nMerci.";
+  assert.equal((await post({ reason })).status, 200);
+  let user = null;
+  const { default: page } = load("src/app/gestion-reseau/recommandations/[id]/page.tsx", {
+    "@/lib/supabase/admin": { supabaseAdmin: s.db },
+    "@/lib/supabase/server": { createClient: async () => ({
+      auth: { getUser: async () => ({ data: { user } }) },
+    }) },
+    "next/navigation": { notFound() { throw new Error("notFound"); } },
+    "../../actions": {}, "./actions": {},
+    "@/components/admin/RecoJourneyView": load("src/components/admin/RecoJourneyView.tsx"),
+  });
+  const render = async () => renderToStaticMarkup(await page({ params: Promise.resolve({ id: rec.id }) }));
+  s.tables.recommendations_real = [{ id: rec.id }];
+  await assert.rejects(render, /notFound/);
+  user = { id: "member", app_metadata: {} };
+  await assert.rejects(render, /notFound/);
+  user = { id: "admin", app_metadata: { role: "super_admin" } };
+  const html = await render();
+  assert.match(html, /Motif du refus/);
+  assert.match(html, /Secteur &lt;hors zone&gt;\nMerci\./);
+  assert.ok(html.indexOf("Motif du refus") < html.indexOf("Modifier le devis final"));
+  rec.status = "PENDING";
+  assert.doesNotMatch(await render(), /Motif du refus|Secteur/);
+  rec.status = "CANCELLED";
+  for (const empty of [null, "", "  "]) {
+    rec.rejection_reason = empty;
+    assert.doesNotMatch(await render(), /Motif du refus/);
+  }
+  s.tables.recommendations_real = [];
+  await assert.rejects(render, /notFound/);
 });
