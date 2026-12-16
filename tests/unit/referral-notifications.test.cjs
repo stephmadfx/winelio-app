@@ -51,6 +51,7 @@ function fixture() {
         gte(key, value) { filters.push(row => row[key] >= value); return this; },
         in(key, values) { filters.push(row => values.includes(row[key])); return this; },
         like(key, value) { filters.push(row => (row[key] ?? "").includes(value.slice(1, -1))); return this; },
+        order() { return this; },
         limit(value) { limit = value; return this; },
         update(value) { patch = value; return this; },
         insert(value) { insert = value; return this; },
@@ -292,4 +293,38 @@ test("une relance obsolète ne peut pas annuler un dossier terminé", async () =
   assert.equal((await post({ action: "abandon", reason: "test" })).status, 409);
   assert.equal(rec.status, "COMPLETED");
   assert.equal(s.queue.length, 0);
+});
+
+test("fiche : après refus, seul le recommandeur retrouve le motif à chaque lecture", async () => {
+  const { s, rec, post } = refusalFixture("[id]/refuse");
+  rec.referrer_id = "member";
+  const reason = "Hors secteur.\nMerci quand même.";
+  assert.equal((await post({ reason })).status, 200);
+  let actor;
+  const { GET } = load("src/app/api/recommendations/[id]/route.ts", {
+    "@/lib/supabase/admin": { supabaseAdmin: s.db },
+    "@/lib/supabase/get-user": { getUser: async () => actor },
+    "@/lib/professional-lead-access": {
+      getProfessionalLeadAccessBlock: async () => null, isFutureLeadBlocked: () => false,
+    },
+    "@/lib/recommendation-review": { hasPaidProfessionalCommission: async () => false },
+  });
+  async function read(id, role) {
+    actor = { id, app_metadata: { role } };
+    const response = await GET(null, { params: Promise.resolve({ id: rec.id }) });
+    return { status: response.status, ...await response.json() };
+  }
+  for (let i = 0; i < 2; i++) {
+    const { recommendation } = await read("member");
+    assert.equal(recommendation.rejection_reason, reason);
+    assert.equal(recommendation.professional.first_name, "Professionnel Winelio");
+  }
+  assert.equal((await read("other")).status, 403);
+  assert.equal((await read("admin", "super_admin")).recommendation.rejection_reason, null);
+  assert.equal((await read("pro")).recommendation.rejection_reason, null);
+  rec.rejection_reason = "  ";
+  assert.equal((await read("member")).recommendation.rejection_reason, null);
+  rec.rejection_reason = reason;
+  rec.status = "PENDING";
+  assert.equal((await read("member")).recommendation.rejection_reason, null);
 });

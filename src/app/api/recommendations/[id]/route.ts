@@ -36,7 +36,7 @@ export async function GET(
     .schema("winelio")
     .from("recommendations")
     .select(
-      `id, status, amount, project_description, urgency_level, created_at, referrer_id, professional_id, abandoned_by_pro_at,
+      `id, status, rejection_reason, amount, project_description, urgency_level, created_at, referrer_id, professional_id, abandoned_by_pro_at,
        expected_completion_at, client_quote_status, client_quote_note, client_completion_status, client_completion_note,
        contact:contacts(first_name, last_name, email, phone, address, city, postal_code),
        professional:profiles!recommendations_professional_id_fkey(first_name, last_name, company:companies(name)),
@@ -159,7 +159,12 @@ export async function GET(
   ]);
 
   return NextResponse.json({
-    recommendation: rec,
+    recommendation: {
+      ...rec,
+      rejection_reason: isReferrer && rec.status === "CANCELLED"
+        ? rec.rejection_reason?.trim() || null
+        : null,
+    },
     steps: (recSteps ?? []).map(row => {
       const step = (Array.isArray(row.step) ? row.step[0] : row.step) as { name: string; description: string | null; order_index: number; completion_role: string | null } | null;
       return { ...row, step: step ? { ...step, completion_role: recommendationStepRole(step.order_index), ...(step.order_index === 6 ? { description: "Confirmez auprès de votre contact que le devis est accepté." } : step.order_index === 8 ? { name: "Affaire terminée", description: "Confirmez auprès de votre contact que la prestation est terminée et que tout s’est bien passé." } : {}) } : null };

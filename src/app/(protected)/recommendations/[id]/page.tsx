@@ -14,6 +14,7 @@ import { formatPhoneForDisplay, toInternationalPhone } from "@/lib/phone";
 interface RecommendationDetail {
   id: string;
   status: string;
+  rejection_reason: string | null;
   amount: number | null;
   project_description: string | null;
   urgency_level: string | null;
@@ -69,6 +70,7 @@ const STATUS_LABELS: Record<string, string> = {
   PAYMENT_RECEIVED: "Paiement reçu",
   COMPLETED:        "Terminée",
   REJECTED:         "Refusée",
+  CANCELLED:        "Refusée",
   EXPIRED:          "Expirée",
   TRANSFERRED:      "Transférée",
 };
@@ -86,6 +88,7 @@ const STATUS_CONFIG: Record<string, {
   PAYMENT_RECEIVED: { pill: "bg-teal-50 text-teal-700 ring-teal-200",            dot: "bg-teal-500",        heroBg: "from-teal-600 to-teal-700",          heroText: "text-teal-100" },
   COMPLETED:        { pill: "bg-green-50 text-green-700 ring-green-200",         dot: "bg-green-500",       heroBg: "from-green-600 to-emerald-700",      heroText: "text-green-100" },
   REJECTED:         { pill: "bg-red-50 text-red-600 ring-red-200",               dot: "bg-red-400",         heroBg: "from-red-500 to-red-600",            heroText: "text-red-100" },
+  CANCELLED:        { pill: "bg-red-50 text-red-600 ring-red-200",               dot: "bg-red-400",         heroBg: "from-red-500 to-red-600",            heroText: "text-red-100" },
   EXPIRED:          { pill: "bg-gray-50 text-gray-500 ring-gray-200",            dot: "bg-gray-300",        heroBg: "from-gray-500 to-gray-600",          heroText: "text-gray-100" },
   TRANSFERRED:      { pill: "bg-blue-50 text-blue-600 ring-blue-200",            dot: "bg-blue-400",        heroBg: "from-blue-500 to-blue-600",          heroText: "text-blue-100" },
 };
@@ -201,7 +204,8 @@ export default function RecommendationDetailPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  const currentStep = steps.find((s) => !s.completed_at);
+  const refused = recommendation?.status === "CANCELLED";
+  const currentStep = refused ? undefined : steps.find((s) => !s.completed_at);
   const currentStepIndex = currentStep?.step?.order_index ?? (steps.length > 0 ? (steps[steps.length - 1].step?.order_index ?? 0) + 1 : 1);
 
   const canComplete = () => {
@@ -661,6 +665,42 @@ export default function RecommendationDetailPage() {
         </div>
       </div>
 
+      {/* Refusée par le pro — visible pour le referrer */}
+      {refused && isReferrer && (
+        <div className="mb-4 overflow-hidden rounded-2xl border border-red-100 bg-red-50">
+          <div className="px-6 py-5 flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-100">
+              <svg className="h-5 w-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="font-bold text-red-700 text-sm">Le professionnel a décliné cette recommandation</p>
+              {recommendation.rejection_reason && (
+                <div className="my-3 rounded-xl border border-red-100 bg-white px-4 py-3">
+                  <h3 className="text-sm font-semibold text-winelio-dark">Motif du refus</h3>
+                  <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-winelio-dark [overflow-wrap:anywhere]">{recommendation.rejection_reason}</p>
+                </div>
+              )}
+              <p className="mt-1 text-xs text-red-700">
+                Vous pouvez recommander un autre professionnel pour ce même contact.
+              </p>
+            </div>
+          </div>
+          <div className="px-6 pb-5">
+            <button
+              onClick={() => router.push("/recommendations/new")}
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-winelio-orange to-winelio-amber px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-winelio-orange/20 hover:opacity-90 transition-opacity cursor-pointer"
+            >
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              Recommander un autre pro
+            </button>
+          </div>
+        </div>
+      )}
+
       {shouldShowPayoutReview && (
         <div className="mb-4 overflow-hidden rounded-3xl border border-winelio-orange/15 bg-white shadow-sm">
           <div className="border-b border-winelio-gray/8 px-6 py-5 sm:px-8">
@@ -780,7 +820,7 @@ export default function RecommendationDetailPage() {
               </div>
             </div>
           )}
-          {recommendation.abandoned_by_pro_at && userId === recommendation.referrer_id && (
+          {!refused && recommendation.abandoned_by_pro_at && userId === recommendation.referrer_id && (
             <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
               <div className="flex items-start gap-3">
                 <div className="text-2xl">😞</div>
@@ -795,10 +835,7 @@ export default function RecommendationDetailPage() {
               </div>
             </div>
           )}
-          <RecommendationFollowupCard
-            recommendationId={recommendation.id}
-            isProfessional={userId === recommendation.professional_id}
-          />
+          {!refused && <RecommendationFollowupCard recommendationId={recommendation.id} isProfessional={isProfessional} />}
           <StepTimeline
             steps={steps.map((s) => ({
               id: s.id,
@@ -811,7 +848,7 @@ export default function RecommendationDetailPage() {
               data: s.data,
               completion_role: s.step?.completion_role ?? null,
             }))}
-            currentStepOrder={currentStepIndex}
+            currentStepOrder={refused ? 0 : currentStepIndex}
           />
 
           {/* ── Complete step action ── */}
@@ -1034,38 +1071,8 @@ export default function RecommendationDetailPage() {
             </div>
           )}
 
-          {/* Refusée par le pro — visible pour le referrer */}
-          {recommendation?.status === "CANCELLED" && userId === recommendation.referrer_id && (
-            <div className="mt-8 overflow-hidden rounded-2xl border border-red-100 bg-red-50">
-              <div className="px-6 py-5 flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-100">
-                  <svg className="h-5 w-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </div>
-                <div className="flex-1">
-                  <p className="font-bold text-red-700 text-sm">Le professionnel a décliné cette recommandation</p>
-                  <p className="mt-1 text-xs text-red-500">
-                    Vous pouvez recommander un autre professionnel pour ce même contact.
-                  </p>
-                </div>
-              </div>
-              <div className="px-6 pb-5">
-                <button
-                  onClick={() => router.push("/recommendations/new")}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-winelio-orange to-winelio-amber px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-winelio-orange/20 hover:opacity-90 transition-opacity cursor-pointer"
-                >
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                  </svg>
-                  Recommander un autre pro
-                </button>
-              </div>
-            </div>
-          )}
-
           {/* All done state */}
-          {steps.length > 0 && !currentStep && recommendation?.status !== "CANCELLED" && (
+          {steps.length > 0 && !currentStep && !refused && (
             <div className="mt-8 flex flex-col items-center rounded-2xl bg-green-50 py-8 px-6 text-center ring-1 ring-green-100">
               <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 shadow-lg shadow-green-500/30">
                 <svg className="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>

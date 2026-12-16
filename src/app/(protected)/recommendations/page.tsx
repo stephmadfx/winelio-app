@@ -38,6 +38,7 @@ const STATUS_LABELS: Record<string, string> = {
   PAYMENT_RECEIVED:  "Paiement reçu",
   COMPLETED:         "Terminée",
   REJECTED:          "Refusée",
+  CANCELLED:         "Refusée",
   EXPIRED:           "Expirée",
   TRANSFERRED:       "Transférée",
 };
@@ -54,12 +55,13 @@ const STATUS_CONFIG: Record<string, {
   PAYMENT_RECEIVED:  { text: "text-teal-700",         dot: "bg-teal-500",       pill: "bg-teal-50 text-teal-700 ring-teal-200",           stripe: "bg-teal-500" },
   COMPLETED:         { text: "text-green-700",        dot: "bg-green-500",      pill: "bg-green-50 text-green-700 ring-green-200",        stripe: "bg-green-500" },
   REJECTED:          { text: "text-red-600",          dot: "bg-red-400",        pill: "bg-red-50 text-red-600 ring-red-200",              stripe: "bg-red-400" },
+  CANCELLED:         { text: "text-red-600",          dot: "bg-red-400",        pill: "bg-red-50 text-red-600 ring-red-200",              stripe: "bg-red-400" },
   EXPIRED:           { text: "text-gray-500",         dot: "bg-gray-300",       pill: "bg-gray-50 text-gray-500 ring-gray-200",           stripe: "bg-gray-300" },
   TRANSFERRED:       { text: "text-blue-600",         dot: "bg-blue-400",       pill: "bg-blue-50 text-blue-600 ring-blue-200",           stripe: "bg-blue-400" },
 };
 
 // Status values that match the "Annulées" filter
-const CANCELLED_STATUSES = ["REJECTED", "EXPIRED", "TRANSFERRED"];
+const CANCELLED_STATUSES = ["CANCELLED", "REJECTED", "EXPIRED", "TRANSFERRED"];
 
 function Skeleton() {
   return (
@@ -388,7 +390,7 @@ export default function RecommendationsPage() {
                           <span className={`h-1.5 w-1.5 rounded-full ${cfg.dot}`} />
                           {STATUS_LABELS[rec.status] ?? rec.status}
                         </span>
-                        {rec.abandoned_by_pro_at && (
+                        {rec.status !== "CANCELLED" && rec.abandoned_by_pro_at && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
                             Abandonnée par le pro
                           </span>

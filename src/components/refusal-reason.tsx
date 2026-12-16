@@ -18,7 +18,7 @@ export function RefusalReason({ value, onChange, disabled }: {
           className="mt-2 block w-full resize-y rounded-xl border border-gray-300 bg-white p-3 text-base font-normal focus:border-winelio-orange focus:outline-none focus:ring-2 focus:ring-winelio-orange/30" />
       </label>
       <div className="mt-2 flex gap-2 text-xs leading-relaxed text-winelio-gray">
-        <p id={hint}>Si vous indiquez un motif, le recommandeur le recevra par e-mail. Évitez les informations personnelles sur le client.</p>
+        <p id={hint}>Le recommandeur pourra lire votre motif dans l’application et dans l’e-mail de refus. Évitez les informations personnelles sur le client.</p>
         <span className="shrink-0">{value.length}/{REFUSAL_REASON_LIMIT}</span>
       </div>
     </div>
