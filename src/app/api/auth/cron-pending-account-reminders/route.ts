@@ -96,6 +96,7 @@ export async function POST(request: Request) {
       const confirmLink = `${appUrl}/auth/confirm?token_hash=${encodeURIComponent(tokenHash)}&type=magiclink&setup_password=1`;
       const email = buildPendingAccountReminderEmail({
         reminderNumber,
+        emailConfirmed: Boolean(user.email_confirmed_at),
         firstName: profile.first_name || "",
         sponsorName,
         confirmLink,
