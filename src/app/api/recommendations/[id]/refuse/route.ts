@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { getUser } from "@/lib/supabase/get-user";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { notifyRecoRefused } from "@/lib/notify-reco-refused";
+import { refuseRecommendation } from "@/lib/refuse-recommendation";
 
 export async function POST(
-  _req: Request,
+  req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const user = await getUser();
@@ -23,26 +23,15 @@ export async function POST(
   if (rec.professional_id !== user.id) return NextResponse.json({ error: "Non autorisé" }, { status: 403 });
   if (rec.status !== "PENDING") return NextResponse.json({ error: "Cette recommandation ne peut plus être refusée" }, { status: 400 });
 
-  const { error } = await supabaseAdmin
-    .schema("winelio")
-    .from("recommendations")
-    .update({ status: "CANCELLED" })
-    .eq("id", id);
-
-  if (error) {
-    console.error("[refuse] status update:", error.message);
-    return NextResponse.json({ error: "Erreur lors du refus" }, { status: 500 });
+  // Les anciennes versions envoient une requête sans corps.
+  const raw = await req.text();
+  let reason: unknown;
+  if (raw) {
+    try {
+      reason = JSON.parse(raw).reason;
+    } catch {
+      return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
+    }
   }
-
-  // Annuler les relances pending pour cette reco
-  await supabaseAdmin
-    .schema("winelio")
-    .from("recommendation_followups")
-    .update({ status: "cancelled", cancel_reason: "reco_refused" })
-    .eq("recommendation_id", id)
-    .eq("status", "pending");
-
-  notifyRecoRefused(id).catch((err) => console.error("notify-reco-refused error:", err));
-
-  return NextResponse.json({ success: true });
+  return refuseRecommendation(id, "PENDING", reason, user.id);
 }

@@ -35,7 +35,7 @@ function fixture() {
   }]));
   const queue = [];
   const tables = { profiles, email_queue: queue };
-  const state = { member, profiles, users, queue, failInsert: false, failRead: false };
+  const state = { tables, member, profiles, users, queue, failInsert: false, failRead: false };
   const db = {
     schema() { return this; },
     auth: { admin: { async getUserById(id) { return { data: { user: users[id] }, error: null }; } } },
@@ -47,6 +47,7 @@ function fixture() {
       const builder = {
         select() { return this; },
         eq(key, value) { filters.push(row => row[key] === value); return this; },
+        not(key, op, value) { assert.equal(op, "is"); filters.push(row => row[key] !== value); return this; },
         gte(key, value) { filters.push(row => row[key] >= value); return this; },
         in(key, values) { filters.push(row => values.includes(row[key])); return this; },
         like(key, value) { filters.push(row => (row[key] ?? "").includes(value.slice(1, -1))); return this; },
@@ -218,5 +219,77 @@ test("mot de passe : refus, échec partiel, reprise, doublon et changement ordin
   assert.equal(await submit(), 409);
   s.queue.length = 0;
   assert.equal(await submit({ activation: false }), 200);
+  assert.equal(s.queue.length, 0);
+});
+
+function refusalFixture(path, status = "PENDING") {
+  const s = fixture();
+  const rec = {
+    id: "rec", status, professional_id: "pro", professional: { first_name: "Alice" },
+    contact: { first_name: "Alex" }, referrer: { first_name: "Marie", email: "ref@example.org" },
+  };
+  s.tables.recommendations = [rec];
+  s.tables.recommendation_followups = [
+    { id: "fu", recommendation_id: rec.id, after_step_order: 4, status: "sent" },
+    { id: "next", recommendation_id: rec.id, status: "pending" },
+  ];
+  s.actor = "pro";
+  const { POST } = load("src/app/api/recommendations/" + path + "/route.ts", {
+    "@/lib/supabase/admin": { supabaseAdmin: s.db },
+    "@/lib/supabase/get-user": { getUser: async () => ({ id: s.actor }) },
+    "@/lib/pending-reminder": { verifyReminderToken: () => ({ ok: true, rid: rec.id }) },
+    "@/lib/followup-token": { verifyFollowupToken: () => ({ ok: true, payload: { fid: "fu" } }) },
+    "@/lib/notify-referrer-step": {}, "@/lib/stripe-automatic-commission": {},
+  });
+  const post = body => POST(new Request("https://example.org/", {
+    method: "POST", body: JSON.stringify(body),
+  }), { params: Promise.resolve({ id: rec.id }) });
+  return { s, rec, post };
+}
+
+for (const [path, action, status] of [
+  ["[id]/refuse", undefined, "PENDING"],
+  ["reminder-action", "cancel", "PENDING"],
+  ["followup-action", "abandon", "MEETING_SCHEDULED"],
+]) {
+  test(path + " : motif facultatif, HTML échappé et envoi unique au recommandeur", async () => {
+    const { s, rec, post } = refusalFixture(path, status);
+    const reason = "  Indisponible & absent\n<test>  ";
+    assert.equal((await post({ action, reason })).status, 200);
+    assert.equal(rec.status, "CANCELLED");
+    assert.equal(rec.rejection_reason, reason.trim());
+    assert.equal(s.tables.recommendation_followups[1].status, "cancelled");
+    await post({ action, reason: "autre" });
+    assert.equal(rec.rejection_reason, reason.trim());
+    assert.equal(s.queue.length, 1);
+    assert.equal(s.queue[0].to_email, "ref@example.org");
+    assert.match(s.queue[0].html, /Motif du refus.*Indisponible &amp; absent<br>&lt;test&gt;/);
+    assert.doesNotMatch(s.queue[0].html, /<test>/);
+  });
+  test(path + " : refus sans motif, y compris ancien client", async () => {
+    const { s, rec, post } = refusalFixture(path, status);
+    assert.equal((await post(action ? { action, reason: "  " } : undefined)).status, 200);
+    assert.equal(rec.rejection_reason, null);
+    assert.doesNotMatch(s.queue[0].html, /Motif du refus/);
+  });
+}
+
+test("refus : contrôles avant écriture et concurrence", async () => {
+  const { s, rec, post } = refusalFixture("[id]/refuse");
+  s.actor = "autre";
+  assert.equal((await post({ reason: "test" })).status, 403);
+  s.actor = "pro";
+  for (const reason of ["x".repeat(501), {}, 42]) assert.equal((await post({ reason })).status, 400);
+  assert.equal(rec.status, "PENDING");
+  assert.equal(s.queue.length, 0);
+  const responses = await Promise.all([post({ reason: "x".repeat(500) }), post({ reason: "autre" })]);
+  assert.equal(responses.filter(r => r.ok).length, 1);
+  assert.equal(s.queue.length, 1);
+});
+
+test("une relance obsolète ne peut pas annuler un dossier terminé", async () => {
+  const { s, rec, post } = refusalFixture("followup-action", "COMPLETED");
+  assert.equal((await post({ action: "abandon", reason: "test" })).status, 409);
+  assert.equal(rec.status, "COMPLETED");
   assert.equal(s.queue.length, 0);
 });

@@ -1,6 +1,7 @@
 // src/app/recommendations/followup/[token]/abandon/page.tsx
 "use client";
 
+import { RefusalReason } from "@/components/refusal-reason";
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 
@@ -9,6 +10,7 @@ export default function AbandonPage() {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const handleAbandon = async () => {
@@ -17,9 +19,14 @@ export default function AbandonPage() {
     const res = await fetch("/api/recommendations/followup-action", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token: params.token, action: "abandon" }),
-    });
-    const data = await res.json();
+      body: JSON.stringify({ token: params.token, action: "abandon", reason }),
+    }).catch(() => null);
+    if (!res) {
+      setError("Vérifiez votre connexion et réessayez.");
+      setSubmitting(false);
+      return;
+    }
+    const data = await res.json().catch(() => ({}));
     setSubmitting(false);
     if (!res.ok) {
       setError(data.error || "Erreur");
@@ -34,7 +41,7 @@ export default function AbandonPage() {
         <div className="max-w-md w-full bg-white rounded-2xl p-8 text-center">
           <div className="text-5xl mb-4">👋</div>
           <h1 className="text-xl font-bold text-winelio-dark mb-2">Vu, merci</h1>
-          <p className="text-winelio-gray mb-6">La recommandation a été marquée comme abandonnée. Le client sera prévenu.</p>
+          <p className="text-winelio-gray mb-6">La recommandation a été marquée comme abandonnée. Le recommandeur sera prévenu.</p>
           <button onClick={() => router.push("/")} className="text-winelio-orange underline text-sm">Fermer</button>
         </div>
       </div>
@@ -48,11 +55,12 @@ export default function AbandonPage() {
         <h1 className="text-xl font-bold text-winelio-dark mb-2">Confirmer l&apos;abandon</h1>
         <p className="text-winelio-gray mb-6 text-sm leading-relaxed">
           Vous êtes sur le point d&apos;indiquer que vous ne pouvez pas donner suite à cette recommandation.
-          Cette action est définitive et le client sera prévenu.
+          Cette action est définitive et le recommandeur sera prévenu.
         </p>
 
+        <RefusalReason value={reason} onChange={setReason} disabled={submitting} />
         {error && (
-          <div className="mb-4 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700">
+          <div role="alert" className="mb-4 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700">
             {error}
           </div>
         )}

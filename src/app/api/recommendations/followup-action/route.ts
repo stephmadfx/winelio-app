@@ -4,10 +4,10 @@
 import { NextResponse } from "next/server";
 import { recommendationStepRole } from "@/lib/recommendation-workflow";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { RECOMMENDATION_STATUS, RECOMMENDATION_STATUS_BY_STEP } from "@/lib/constants";
+import { RECOMMENDATION_STATUS_BY_STEP } from "@/lib/constants";
 import { verifyFollowupToken } from "@/lib/followup-token";
 import { notifyReferrerStep } from "@/lib/notify-referrer-step";
-import { notifyRecoRefused } from "@/lib/notify-reco-refused";
+import { refuseRecommendation } from "@/lib/refuse-recommendation";
 import { collectCommissionAutomatically } from "@/lib/stripe-automatic-commission";
 
 const MAX_REPORTS = 5;
@@ -83,7 +83,13 @@ export async function POST(req: Request) {
     return await postJsonPostpone(fu, postponeTo);
   }
   if (action === "abandon") {
-    return await postJsonAbandon(fu);
+    const check = await ensureRecommendationCanStillMove(fu);
+    if (!check.ok) return NextResponse.json({ error: check.message }, { status: check.status ?? 409 });
+    const expected = RECOMMENDATION_STATUS_BY_STEP[fu.after_step_order];
+    if (![2, 4, 6].includes(fu.after_step_order)) {
+      return NextResponse.json({ error: "Étape non prise en charge." }, { status: 409 });
+    }
+    return refuseRecommendation(fu.recommendation_id, expected, body.reason);
   }
   return NextResponse.json({ error: "Action inconnue" }, { status: 400 });
 }
@@ -247,32 +253,6 @@ async function postJsonPostpone(fu: FollowupRow, postponeToParam: string | null)
   const result = await applyPostpone(fu, postponeToParam);
   if (result.error) return NextResponse.json({ error: result.message }, { status: result.status ?? 400 });
   return NextResponse.json({ ok: true, scheduled_at: result.scheduledAt });
-}
-
-async function postJsonAbandon(fu: FollowupRow): Promise<Response> {
-  const { error } = await supabaseAdmin
-    .schema("winelio")
-    .from("recommendations")
-    .update({ status: RECOMMENDATION_STATUS.CANCELLED })
-    .eq("id", fu.recommendation_id);
-
-  if (error) {
-    console.error("[followup-action] abandon status:", error.message);
-    return NextResponse.json({ error: "Impossible d'annuler cette recommandation" }, { status: 500 });
-  }
-
-  await supabaseAdmin
-    .schema("winelio")
-    .from("recommendation_followups")
-    .update({ status: "cancelled", cancel_reason: "reco_refused" })
-    .eq("recommendation_id", fu.recommendation_id)
-    .eq("status", "pending");
-
-  notifyRecoRefused(fu.recommendation_id).catch((err) =>
-    console.error("[followup-action] notify-reco-refused:", err)
-  );
-
-  return NextResponse.json({ ok: true });
 }
 
 interface PostponeResult {

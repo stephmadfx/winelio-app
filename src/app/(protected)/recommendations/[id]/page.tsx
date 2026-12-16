@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/client";
 import { formatDisplayName, formatProspectDisplayName } from "@/lib/utils";
+import { RefusalDialog } from "@/components/refusal-reason";
 import { StepTimeline } from "@/components/step-timeline";
 import { RecommendationFollowupCard } from "@/components/recommendation-followup-card";
 import { SavePaymentMethodDialog } from "@/components/save-payment-method-dialog";
@@ -132,6 +133,7 @@ export default function RecommendationDetailPage() {
   const [payout, setPayout] = useState<PayoutInfo | null>(null);
   const [loading, setLoading] = useState(true);
   const [completing, setCompleting] = useState(false);
+  const [refusalOpen, setRefusalOpen] = useState(false);
   const [refusing, setRefusing] = useState(false);
   const [quoteAmount, setQuoteAmount] = useState("");
   const [amountInput, setAmountInput] = useState("");
@@ -260,16 +262,24 @@ export default function RecommendationDetailPage() {
   };
 
 
-  const handleRefuse = async () => {
+  const handleRefuse = async (reason: string) => {
     if (!recommendation) return;
     setRefusing(true);
     try {
-      await fetch(`/api/recommendations/${recommendation.id}/refuse`, { method: "POST" });
-    } catch (err) {
-      console.error("Erreur refus:", err);
+      const response = await fetch(`/api/recommendations/${recommendation.id}/refuse`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reason }),
+      }).catch(() => null);
+      if (!response?.ok) {
+        const data = await response?.json().catch(() => null);
+        throw new Error(data?.error || "Impossible de confirmer le refus. Vérifiez votre connexion.");
+      }
+      setRefusalOpen(false);
+      await fetchData();
+    } finally {
+      setRefusing(false);
     }
-    await fetchData();
-    setRefusing(false);
   };
 
   const handleUpdateAmount = async () => {
@@ -926,7 +936,7 @@ export default function RecommendationDetailPage() {
                       Transférer
                     </button>
                     <button
-                      onClick={handleRefuse}
+                      onClick={() => setRefusalOpen(true)}
                       disabled={refusing || completing}
                       className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-600 hover:bg-red-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                     >
@@ -939,6 +949,7 @@ export default function RecommendationDetailPage() {
                       )}
                       Refuser
                     </button>
+                    <RefusalDialog open={refusalOpen} onClose={() => setRefusalOpen(false)} onConfirm={handleRefuse} />
                   </>
                 )}
               </div>

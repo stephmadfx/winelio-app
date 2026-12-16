@@ -3,7 +3,7 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { verifyReminderToken } from "@/lib/pending-reminder";
-import { notifyRecoRefused } from "@/lib/notify-reco-refused";
+import { refuseRecommendation } from "@/lib/refuse-recommendation";
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
@@ -32,17 +32,5 @@ export async function POST(req: Request) {
   if (rec.status !== "PENDING") {
     return NextResponse.json({ error: "Cette recommandation ne peut plus être annulée." }, { status: 409 });
   }
-  const { data: updated, error } = await db.from("recommendations")
-    .update({ status: "CANCELLED" }).eq("id", rec.id).eq("status", "PENDING").select("id");
-  if (error) return NextResponse.json({ error: "Impossible d'annuler cette recommandation" }, { status: 500 });
-  if (!updated?.length) {
-    return NextResponse.json({ error: "Cette recommandation ne peut plus être annulée." }, { status: 409 });
-  }
-
-  await db.from("recommendation_followups")
-    .update({ status: "cancelled", cancel_reason: "reco_refused" })
-    .eq("recommendation_id", rec.id).eq("status", "pending");
-  notifyRecoRefused(rec.id).catch((e) => console.error("[reminder-action] notify-reco-refused:", e));
-
-  return NextResponse.json({ ok: true });
+  return refuseRecommendation(rec.id, "PENDING", body.reason, rec.professional_id);
 }
