@@ -12,25 +12,25 @@ export const legalDocuments: LegalDocumentMeta[] = [
   {
     slug: "mentions-legales",
     title: "Mentions légales",
-    description: "Identification de l'éditeur, hébergement, propriété intellectuelle et contact.",
+    description: "Identification de l’éditeur, hébergement, propriété intellectuelle et contact.",
     fileName: "01-mentions-legales.md",
   },
   {
     slug: "conditions-generales-utilisation",
-    title: "Conditions Générales d'Utilisation",
-    description: "Règles d'accès, de compte, de recommandation, de wallet et d'usage de Winelio.",
+    title: "Conditions générales d’utilisation",
+    description: "Règles d’accès, de compte, de recommandation, de wallet et d’usage de Winelio.",
     fileName: "02-cgu-utilisateurs.md",
   },
   {
     slug: "conditions-professionnels",
     title: "Conditions Professionnels / CGV",
-    description: "Commission d'intermédiation, paiement, facturation et obligations des professionnels.",
+    description: "Commission d’intermédiation, paiement, facturation et obligations des professionnels.",
     fileName: "03-conditions-professionnels-cgv.md",
   },
   {
     slug: "programme-affiliation-rewards",
-    title: "Programme d'affiliation",
-    description: "Répartition des commissions d'intermédiation, réseau MLM, bonus du parrain du professionnel, retraits et règles anti-fraude.",
+    title: "Règlement du programme d’affiliation",
+    description: "Répartition des commissions d’intermédiation, réseau MLM, bonus du parrain du professionnel, retraits et règles anti-fraude.",
     fileName: "04-programme-affiliation-et-rewards.md",
   },
   {

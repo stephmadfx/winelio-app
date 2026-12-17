@@ -1,163 +1,163 @@
-# Reglement du programme d'affiliation
+# Règlement du programme d’affiliation
 
-Version publiee - 2026-10-22
+Dernière mise à jour : 17 décembre 2026
 
 ## 1. Objet
 
-Le present reglement definit les conditions dans lesquelles un utilisateur Winelio peut participer au programme d'affiliation et recevoir, sous conditions, des commissions d'intermédiation ou avantages lies a des recommandations ayant abouti a des prestations reelles.
+Le présent règlement définit les conditions dans lesquelles un utilisateur Winelio peut participer au programme d’affiliation et recevoir, sous conditions, des commissions d’intermédiation ou avantages liés à des recommandations ayant abouti à des prestations réelles.
 
-Il complete les CGU et les Conditions Professionnels.
+Il complète les CGU et les Conditions Professionnels de la plateforme Winelio, éditée par la société EXASUD (voir les Mentions légales).
 
 ## 2. Principe fondamental
 
-Le programme Winelio repose exclusivement sur des prestations reelles, fournies par des professionnels, facturees et payees.
+Le programme Winelio repose exclusivement sur des prestations réelles, fournies par des professionnels, facturées et payées.
 
-Aucune commission d'intermédiation, prime, remuneration ou avantage financier n'est verse pour :
+Aucune commission d’intermédiation, prime, rémunération ou avantage financier n’est versé pour :
 
-- la simple inscription d'un utilisateur ;
-- la simple invitation d'une personne ;
-- la constitution d'une equipe ;
-- l'achat d'un droit d'entree ;
-- la progression du nombre de personnes recrutees.
+- la simple inscription d’un utilisateur ;
+- la simple invitation d’une personne ;
+- la constitution d’une équipe ;
+- l’achat d’un droit d’entrée ;
+- la progression du nombre de personnes recrutées.
 
-Les commissions d'intermédiation sont uniquement calculees sur une commission d'intermédiation effectivement due et encaissee par Winelio au titre d'une operation reelle.
+Les commissions d’intermédiation affiliées sont uniquement calculées sur une commission d’intermédiation effectivement due et encaissée par Winelio au titre d’une opération réelle.
 
-Cette clause est essentielle afin d'ecarter tout mecanisme de vente pyramidale prohibe par l'article L121-15 du Code de la consommation.
+Cette clause est essentielle afin d’écarter tout mécanisme de vente pyramidale prohibé par l’article L121-15 du Code de la consommation.
 
-Source : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032227258
+Source : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032227258
 
-## 3. Eligibilite
+## 3. Éligibilité
 
-Pour participer au programme, l'utilisateur doit :
+Pour participer au programme, l’utilisateur doit :
 
-- disposer d'un compte Winelio actif ;
-- etre majeur et capable ;
-- avoir accepte les CGU ;
-- respecter les regles de parrainage et de recommandation ;
-- fournir les informations et justificatifs demandes par Winelio ;
-- etre legalement autorise a percevoir les sommes concernees.
+- disposer d’un compte Winelio actif ;
+- être majeur et capable ;
+- avoir accepté les CGU ;
+- respecter les règles de parrainage et de recommandation ;
+- fournir les informations et justificatifs demandés par Winelio ;
+- être légalement autorisé à percevoir les sommes concernées.
 
-Winelio peut refuser, suspendre ou limiter l'acces au programme en cas de fraude, suspicion de fraude, informations inexactes, non-respect des obligations fiscales/sociales ou risque juridique.
+Winelio peut refuser, suspendre ou limiter l’accès au programme en cas de fraude, de suspicion de fraude, d’informations inexactes, de non-respect des obligations fiscales ou sociales, ou de risque juridique.
 
-## 4. Code parrain et reseau
+## 4. Code parrain et réseau
 
-Chaque utilisateur eligible peut disposer d'un code parrain unique.
+Chaque utilisateur éligible peut disposer d’un code parrain unique.
 
-Le code parrain ne constitue pas un droit de propriete, une clientele personnelle cessible ou une garantie de revenu.
+Le code parrain ne constitue pas un droit de propriété, une clientèle personnelle cessible ou une garantie de revenu.
 
-Winelio peut suspendre, remplacer ou desactiver un code parrain en cas de fraude, erreur technique, suppression de compte, atteinte au service ou obligation legale.
+Winelio peut suspendre, remplacer ou désactiver un code parrain en cas de fraude, d’erreur technique, de suppression de compte, d’atteinte au service ou d’obligation légale.
 
-Les codes de parrainage supprimes peuvent etre reserves definitivement afin d'eviter toute confusion ou reutilisation abusive.
+Les codes de parrainage supprimés peuvent être réservés définitivement afin d’éviter toute confusion ou réutilisation abusive.
 
-## 5. Repartition de travail
+## 5. Répartition de la commission d’intermédiation
 
-Sous reserve de validation commerciale et comptable, la commission d'intermédiation Winelio peut etre repartie selon le schema suivant :
+Sous réserve de validation commerciale et comptable, la commission d’intermédiation Winelio peut être répartie selon le schéma suivant :
 
-- recommandeur direct : 60 % de la commission d'intermédiation Winelio ;
-- sponsor de niveau 1 : 3 % ;
-- sponsor de niveau 2 : 3 % ;
-- sponsor de niveau 3 : 3 % ;
-- sponsor de niveau 4 : 3 % ;
-- sponsor de niveau 5 : 3 % ;
-- bonus sponsor du professionnel : 1 %.
+- recommandeur direct : 60 % de la commission d’intermédiation Winelio ;
+- sponsor de niveau 1 : 3 % ;
+- sponsor de niveau 2 : 3 % ;
+- sponsor de niveau 3 : 3 % ;
+- sponsor de niveau 4 : 3 % ;
+- sponsor de niveau 5 : 3 % ;
+- bonus du sponsor du professionnel : 1 %.
 
-Cette repartition correspond au plan standard actif applicable au 2026-10-22.
+Cette répartition correspond au plan standard actif applicable au 22 octobre 2026.
 
-Les pourcentages peuvent varier selon les plans de compensation, categories, operations, offres promotionnelles ou modifications du programme, sous reserve d'information des utilisateurs.
+Les pourcentages peuvent varier selon les plans de compensation, catégories, opérations, offres promotionnelles ou modifications du programme, sous réserve d’information des utilisateurs.
 
-## 6. Conditions d'acquisition
+## 6. Conditions d’acquisition
 
-Une commission d'intermédiation affiliee n'est acquise que si :
+Une commission d’intermédiation affiliée n’est acquise que si :
 
-- la recommandation est licite et conforme aux CGU ;
-- le professionnel accepte et traite la recommandation ;
-- une prestation reelle est conclue avec le Client final ;
-- le montant facture est declare ou justifie ;
-- la commission d'intermédiation Winelio est due et effectivement encaissee ;
-- aucun remboursement, annulation, litige bloquant, fraude ou contournement n'est constate.
+- la recommandation est licite et conforme aux CGU ;
+- le professionnel accepte et traite la recommandation ;
+- une prestation réelle est conclue avec le Client final ;
+- le montant facturé est déclaré ou justifié ;
+- la commission d’intermédiation Winelio est due et effectivement encaissée ;
+- aucun remboursement, annulation, litige bloquant, fraude ou contournement n’est constaté.
 
-Winelio peut afficher des montants "en attente", "estimes" ou "pending". Ces montants ne constituent pas un droit definitif au paiement.
+Winelio peut afficher des montants « en attente », « estimés » ou « pending ». Ces montants ne constituent pas un droit définitif au paiement.
 
-## 7. Spillover et chaines incompletes
+## 7. Parts non distribuées et chaînes incomplètes
 
-Si un niveau de parrainage n'existe pas, si un compte est suspendu, si un beneficiaire est ineligible ou si une commission d'intermédiation ne peut pas etre distribuee, la part correspondante peut etre :
+Si un niveau de parrainage n’existe pas, si un compte est suspendu, si un bénéficiaire est inéligible ou si une commission d’intermédiation ne peut pas être distribuée, la part correspondante peut être :
 
-- conservee en attente ;
-- affectee a la cagnotte Winelio ;
-- annulee ;
-- redistribuee selon le plan applicable.
+- conservée en attente ;
+- affectée à la cagnotte Winelio ;
+- annulée ;
+- redistribuée selon le plan applicable.
 
-Le traitement depend du plan de compensation en vigueur au moment de l'operation.
+Le traitement dépend du plan de compensation en vigueur au moment de l’opération.
 
-## 8. Bonus d'affiliation professionnel
+## 8. Bonus d’affiliation professionnel
 
-Lorsqu'un professionnel rejoint Winelio grace a un utilisateur et genere ensuite une commission d'intermédiation Winelio, un bonus peut etre attribue au sponsor du professionnel.
+Lorsqu’un professionnel rejoint Winelio grâce à un utilisateur et génère ensuite une commission d’intermédiation Winelio, un bonus peut être attribué au sponsor du professionnel.
 
-Le parrain du professionnel recoit automatiquement 1 % de chaque commission d'intermédiation Winelio effectivement encaissee pour une affaire aboutie de ce professionnel, meme lorsqu'un autre membre est le recommandeur. Ce bonus est credite en euros dans son portefeuille.
+Le parrain du professionnel reçoit automatiquement 1 % de chaque commission d’intermédiation Winelio effectivement encaissée pour une affaire aboutie de ce professionnel, même lorsqu’un autre membre est le recommandeur. Ce bonus est crédité en euros dans son portefeuille.
 
-Ce bonus ne constitue pas une remuneration pour simple recrutement. Il est conditionne a une operation reelle generatrice de commission d'intermédiation.
+Ce bonus ne constitue pas une rémunération pour simple recrutement. Il est conditionné à une opération réelle génératrice de commission d’intermédiation.
 
-## 10. Retraits
+## 9. Retraits
 
-Les commissions d'intermédiation disponibles peuvent faire l'objet d'une demande de retrait selon les moyens proposes par Winelio.
+Les commissions d’intermédiation disponibles peuvent faire l’objet d’une demande de retrait selon les moyens proposés par Winelio.
 
-Les retraits sont soumis :
+Les retraits sont soumis :
 
-- a l'existence d'un solde disponible ;
-- a la verification de l'identite et des informations de paiement ;
-- a la verification du statut fiscal/social si necessaire ;
-- aux controles anti-fraude ;
-- aux delais bancaires et techniques ;
-- aux frais affiches dans l'application.
+- à l’existence d’un solde disponible ;
+- à la vérification de l’identité et des informations de paiement ;
+- à la vérification du statut fiscal ou social si nécessaire ;
+- aux contrôles anti-fraude ;
+- aux délais bancaires et techniques ;
+- aux frais affichés dans l’application.
 
-Sauf modification affichee :
+Sauf modification affichée :
 
-- retrait egal ou superieur a 50 euros : pas de frais fixes Winelio ;
-- retrait inferieur a 50 euros : frais fixes de 0,25 euro.
+- retrait égal ou supérieur à 50 euros : pas de frais fixes Winelio ;
+- retrait inférieur à 50 euros : frais fixes de 0,25 euro.
 
-Winelio peut differer ou refuser un retrait en cas de suspicion de fraude, operation litigieuse, compte incomplet, absence de justificatifs ou obligation legale.
+Winelio peut différer ou refuser un retrait en cas de suspicion de fraude, d’opération litigieuse, de compte incomplet, d’absence de justificatifs ou d’obligation légale.
 
-## 11. Fiscalite et statut de l'affilie
+## 10. Fiscalité et statut de l’affilié
 
-L'affilie est seul responsable de la declaration des sommes percues et du respect de ses obligations fiscales, sociales et comptables.
+L’affilié est seul responsable de la déclaration des sommes perçues et du respect de ses obligations fiscales, sociales et comptables.
 
-Selon la frequence, le montant et la nature de son activite, l'affilie peut devoir disposer d'un statut juridique, fiscal ou social adapte.
+Selon la fréquence, le montant et la nature de son activité, l’affilié peut devoir disposer d’un statut juridique, fiscal ou social adapté.
 
-Winelio peut demander tout justificatif necessaire avant de proceder a un retrait ou a la poursuite des reversements.
+Winelio peut demander tout justificatif nécessaire avant de procéder à un retrait ou à la poursuite des reversements.
 
-## 12. Fraude et abus
+## 11. Fraude et abus
 
-Sont notamment interdits :
+Sont notamment interdits :
 
-- fausses recommandations ;
-- auto-recommandations non autorisees ;
-- creation de comptes fictifs ;
-- manipulation de la chaine de parrainage ;
-- utilisation de donnees de tiers sans autorisation ;
-- operations circulaires sans prestation reelle ;
-- contournement de Winelio ;
-- pression commerciale trompeuse promettant des revenus garantis.
+- les fausses recommandations ;
+- les auto-recommandations non autorisées ;
+- la création de comptes fictifs ;
+- la manipulation de la chaîne de parrainage ;
+- l’utilisation de données de tiers sans autorisation ;
+- les opérations circulaires sans prestation réelle ;
+- le contournement de Winelio ;
+- la pression commerciale trompeuse promettant des revenus garantis.
 
-En cas de fraude ou suspicion serieuse, Winelio peut suspendre le compte, bloquer les retraits, annuler les commissions d'intermédiation, demander le remboursement des sommes indues et engager toute action utile.
+En cas de fraude ou de suspicion sérieuse, Winelio peut suspendre le compte, bloquer les retraits, annuler les commissions d’intermédiation, demander le remboursement des sommes indues et engager toute action utile.
 
-## 13. Absence de lien de subordination
+## 12. Absence de lien de subordination
 
-Les affilies agissent en toute independance.
+Les affiliés agissent en toute indépendance.
 
-Le programme ne cree aucun lien de salariat, mandat social, association, franchise, agence commerciale ou subordination entre Winelio et l'affilie, sauf contrat distinct expressement signe.
+Le programme ne crée aucun lien de salariat, mandat social, association, franchise, agence commerciale ou subordination entre Winelio et l’affilié, sauf contrat distinct expressément signé.
 
-L'affilie ne peut pas engager Winelio, signer au nom de Winelio ou presenter Winelio comme garantissant un revenu.
+L’affilié ne peut pas engager Winelio, signer au nom de Winelio ou présenter Winelio comme garantissant un revenu.
 
-## 14. Communication du programme
+## 13. Communication du programme
 
-Toute communication relative au programme doit etre loyale, exacte et non trompeuse.
+Toute communication relative au programme doit être loyale, exacte et non trompeuse.
 
-Il est interdit de promettre des gains automatiques, garantis ou principalement lies au recrutement.
+Il est interdit de promettre des gains automatiques, garantis ou principalement liés au recrutement.
 
-Toute presentation publique du programme doit rappeler que les commissions d'intermédiation dependent de prestations reelles et du respect des conditions Winelio.
+Toute présentation publique du programme doit rappeler que les commissions d’intermédiation dépendent de prestations réelles et du respect des conditions Winelio.
 
-## 15. Modification du programme
+## 14. Modification du programme
 
-Winelio peut modifier le programme, les taux, les conditions d'eligibilite, les seuils, les frais ou les modalites de retrait.
+Winelio peut modifier le programme, les taux, les conditions d’éligibilité, les seuils, les frais ou les modalités de retrait.
 
-Les utilisateurs seront informes par tout moyen approprie. Les droits definitivement acquis avant modification demeurent reserves, sauf fraude, erreur ou obligation legale contraire.
+Les utilisateurs seront informés par tout moyen approprié. Les droits définitivement acquis avant modification demeurent réservés, sauf fraude, erreur ou obligation légale contraire.

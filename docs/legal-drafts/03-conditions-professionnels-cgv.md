@@ -1,242 +1,242 @@
-# Conditions Professionnels / CGV de commission d'intermédiation - Winelio
+# Conditions Professionnels / CGV
 
-Version publiee - 2026-11-26
+Dernière mise à jour : 17 décembre 2026
 
 ## 1. Objet
 
-Les presentes Conditions Professionnels / Conditions Generales de Vente (ci-apres les "Conditions Professionnels") definissent les conditions dans lesquelles Winelio fournit a des professionnels un service de mise en relation commerciale par recommandation.
+Les présentes Conditions Professionnels / Conditions générales de vente (ci-après les « Conditions Professionnels ») définissent les conditions dans lesquelles Winelio, plateforme éditée par la société EXASUD (voir les Mentions légales), fournit à des professionnels un service de mise en relation commerciale par recommandation.
 
-Elles s'appliquent a tout professionnel qui active un compte professionnel, reference une entreprise, accepte une recommandation, accede aux coordonnees d'un contact ou utilise les fonctionnalites professionnelles de Winelio.
+Elles s’appliquent à tout professionnel qui active un compte professionnel, référence une entreprise, accepte une recommandation, accède aux coordonnées d’un contact ou utilise les fonctionnalités professionnelles de Winelio.
 
-Elles completent les CGU. En cas de contradiction, les presentes Conditions Professionnels prevalent pour les relations entre Winelio et le Professionnel.
+Elles complètent les CGU. En cas de contradiction, les présentes Conditions Professionnels prévalent pour les relations entre Winelio et le Professionnel.
 
-Les CGV entre professionnels doivent notamment comporter les conditions de reglement et les elements de determination du prix lorsqu'elles sont etablies, conformement a l'article L441-1 du Code de commerce.
+Les CGV entre professionnels doivent notamment comporter les conditions de règlement et les éléments de détermination du prix lorsqu’elles sont établies, conformément à l’article L441-1 du Code de commerce.
 
-Source : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038414469
+Source : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038414469
 
 ## 2. Identification du Professionnel
 
-Le Professionnel s'engage a fournir des informations exactes et a jour, notamment :
+Le Professionnel s’engage à fournir des informations exactes et à jour, notamment :
 
-- nom commercial et/ou denomination sociale ;
-- SIRET/SIREN lorsque applicable ;
-- activite exercee ;
-- adresse professionnelle ;
-- zone d'intervention ;
-- assurances obligatoires ou recommandees selon l'activite ;
+- nom commercial et/ou dénomination sociale ;
+- SIRET/SIREN lorsque applicable ;
+- activité exercée ;
+- adresse professionnelle ;
+- zone d’intervention ;
+- assurances obligatoires ou recommandées selon l’activité ;
 - autorisations, qualifications, cartes professionnelles ou garanties requises.
 
-Winelio peut verifier ces informations, notamment via des bases publiques, des justificatifs ou des controles manuels.
+Winelio peut vérifier ces informations, notamment via des bases publiques, des justificatifs ou des contrôles manuels.
 
-Winelio peut refuser, suspendre ou dereferencer un professionnel si les informations fournies sont inexactes, incompletes, non verifiables ou incompatibles avec les obligations legales applicables.
+Winelio peut refuser, suspendre ou déréférencer un professionnel si les informations fournies sont inexactes, incomplètes, non vérifiables ou incompatibles avec les obligations légales applicables.
 
-## 3. Exclusion ou parcours specifique des professions reglementees
+## 3. Exclusion ou parcours spécifique des professions réglementées
 
-Certaines activites reglementees peuvent necessiter des conditions specifiques.
+Certaines activités réglementées peuvent nécessiter des conditions spécifiques.
 
-Les activites soumises a la loi n° 70-9 du 2 janvier 1970, dite loi Hoguet, notamment certaines operations immobilieres, sont exclues du parcours standard tant qu'un cadre juridique specifique n'a pas ete valide par Winelio.
+Les activités soumises à la loi n° 70-9 du 2 janvier 1970, dite loi Hoguet, notamment certaines opérations immobilières, sont exclues du parcours standard tant qu’un cadre juridique spécifique n’a pas été validé par Winelio.
 
-Si Winelio ouvre un parcours dedie aux agents immobiliers ou professions assimilees, celui-ci devra faire l'objet de conditions specifiques, d'une signature adaptee et, le cas echeant, de controles relatifs a la carte professionnelle, aux mandats, a l'assurance et a la garantie financiere.
+Si Winelio ouvre un parcours dédié aux agents immobiliers ou professions assimilées, celui-ci devra faire l’objet de conditions spécifiques, d’une signature adaptée et, le cas échéant, de contrôles relatifs à la carte professionnelle, aux mandats, à l’assurance et à la garantie financière.
 
 ## 4. Nature du service Winelio
 
-Winelio fournit un service d'intermédiation commerciale et technique.
+Winelio fournit un service d’intermédiation commerciale et technique.
 
-Winelio peut notamment :
+Winelio peut notamment :
 
-- recevoir et transmettre des recommandations ;
-- permettre au Professionnel d'accepter, refuser ou transferer une opportunite ;
-- fournir un workflow de suivi ;
-- envoyer des notifications et relances ;
-- calculer la commission d'intermédiation due ;
-- emettre ou faciliter l'emission d'une facture de commission d'intermédiation ;
-- mettre a disposition un lien de paiement via un prestataire tiers.
+- recevoir et transmettre des recommandations ;
+- permettre au Professionnel d’accepter, de refuser ou de transférer une opportunité ;
+- fournir un workflow de suivi ;
+- envoyer des notifications et relances ;
+- calculer la commission d’intermédiation due ;
+- émettre ou faciliter l’émission d’une facture de commission d’intermédiation ;
+- mettre à disposition un lien de paiement via un prestataire tiers.
 
-Winelio n'est pas partie au contrat de prestation conclu entre le Professionnel et le Client final. Le Professionnel reste seul responsable de ses devis, prestations, garanties, assurances, delais, factures, obligations fiscales et obligations envers le Client final.
+Winelio n’est pas partie au contrat de prestation conclu entre le Professionnel et le Client final. Le Professionnel reste seul responsable de ses devis, prestations, garanties, assurances, délais, factures, obligations fiscales et obligations envers le Client final.
 
 ## 5. Mandat de prospection et mise en relation
 
-En utilisant le service professionnel, le Professionnel autorise Winelio a faciliter la recherche et la transmission d'opportunites commerciales correspondant a son activite declaree.
+En utilisant le service professionnel, le Professionnel autorise Winelio à faciliter la recherche et la transmission d’opportunités commerciales correspondant à son activité déclarée.
 
-Cette autorisation est :
+Cette autorisation est :
 
-- non exclusive ;
-- limitee au fonctionnement de la plateforme ;
-- revocable dans les conditions de resiliation ;
-- a titre onereux lorsque la mise en relation aboutit a une operation generant une commission d'intermédiation.
+- non exclusive ;
+- limitée au fonctionnement de la plateforme ;
+- révocable dans les conditions de résiliation ;
+- à titre onéreux lorsque la mise en relation aboutit à une opération générant une commission d’intermédiation.
 
-Cette autorisation ne confere pas a Winelio le pouvoir de conclure un contrat au nom du Professionnel, sauf accord ecrit distinct.
+Cette autorisation ne confère pas à Winelio le pouvoir de conclure un contrat au nom du Professionnel, sauf accord écrit distinct.
 
-## 6. Commission d'intermédiation
+## 6. Commission d’intermédiation
 
 ### 6.1 Principe
 
-Le Professionnel doit a Winelio une commission d'intermédiation lorsqu'une recommandation transmise ou facilitee via Winelio aboutit a une prestation, commande, mission, contrat ou operation payee par le Client final.
+Le Professionnel doit à Winelio une commission d’intermédiation lorsqu’une recommandation transmise ou facilitée via Winelio aboutit à une prestation, commande, mission, contrat ou opération payée par le Client final.
 
 ### 6.2 Base de calcul
 
-Sauf bareme particulier affiche dans la plateforme ou accepte par ecrit, la commission d'intermédiation est calculee sur le montant TTC de la facture emise par le Professionnel au Client final au titre de l'operation issue de la mise en relation Winelio.
+Sauf barème particulier affiché dans la plateforme ou accepté par écrit, la commission d’intermédiation est calculée sur le montant TTC de la facture émise par le Professionnel au Client final au titre de l’opération issue de la mise en relation Winelio.
 
-Si le Professionnel n'est pas assujetti a la TVA, la commission d'intermédiation est calculee sur le montant facture au Client final.
+Si le Professionnel n’est pas assujetti à la TVA, la commission d’intermédiation est calculée sur le montant facturé au Client final.
 
 ### 6.3 Taux
 
-La commission est calculee pour chaque affaire prise individuellement, par tranches successives du montant TTC de l'affaire :
+La commission est calculée pour chaque affaire prise individuellement, par tranches successives du montant TTC de l’affaire :
 
-- 10 % sur la tranche du montant TTC comprise entre 0 et 25 000 euros TTC inclus ;
-- 5 % sur la seule tranche du montant TTC excedant 25 000 euros TTC.
+- 10 % sur la tranche du montant TTC comprise entre 0 et 25 000 euros TTC inclus ;
+- 5 % sur la seule tranche du montant TTC excédant 25 000 euros TTC.
 
-Le taux de 5 % s'applique donc uniquement a la fraction du montant TTC depassant 25 000 euros TTC. La tranche jusqu'a 25 000 euros TTC reste toujours soumise au taux de 10 %.
+Le taux de 5 % s’applique donc uniquement à la fraction du montant TTC dépassant 25 000 euros TTC. La tranche jusqu’à 25 000 euros TTC reste toujours soumise au taux de 10 %.
 
-Exemple : pour une affaire de 30 000 euros TTC, la commission est de 10 % x 25 000 euros, soit 2 500 euros, plus 5 % x 5 000 euros, soit 250 euros, pour un total de 2 750 euros.
+Exemple : pour une affaire de 30 000 euros TTC, la commission est de 10 % × 25 000 euros, soit 2 500 euros, plus 5 % × 5 000 euros, soit 250 euros, pour un total de 2 750 euros.
 
-Ce bareme s'applique a toute commission d'intermediation calculee a compter de l'entree en vigueur de la presente version.
+Ce barème s’applique à toute commission d’intermédiation calculée à compter du 26 novembre 2026, date d’entrée en vigueur de ce barème.
 
-### 6.4 Fait generateur
+### 6.4 Fait générateur
 
-La commission d'intermédiation devient exigible lorsque les conditions suivantes sont reunies :
+La commission d’intermédiation devient exigible lorsque les conditions suivantes sont réunies :
 
-- le Client final a ete mis en relation avec le Professionnel via Winelio ou a la suite d'une recommandation issue de Winelio ;
-- le Client final a accepte une offre, un devis, une commande ou un contrat du Professionnel ;
-- le Professionnel a declare dans Winelio que la prestation est terminee et que le paiement du Client final a ete effectivement encaisse ;
-- le montant necessaire au calcul de la commission d'intermédiation a ete declare ou justifie.
+- le Client final a été mis en relation avec le Professionnel via Winelio ou à la suite d’une recommandation issue de Winelio ;
+- le Client final a accepté une offre, un devis, une commande ou un contrat du Professionnel ;
+- le Professionnel a déclaré dans Winelio que la prestation est terminée et que le paiement du Client final a été effectivement encaissé ;
+- le montant nécessaire au calcul de la commission d’intermédiation a été déclaré ou justifié.
 
-Les droits a reversement affilie ne deviennent definitivement acquis qu'apres encaissement effectif de la commission d'intermédiation Winelio et expiration des controles applicables.
+Les droits à reversement affilié ne deviennent définitivement acquis qu’après encaissement effectif de la commission d’intermédiation Winelio et expiration des contrôles applicables.
 
-### 6.5 Declaration du montant reel
+### 6.5 Déclaration du montant réel
 
-Le Professionnel s'engage a declarer le montant reel facture au Client final et a fournir, sur demande, tout justificatif raisonnable : devis accepte, facture, preuve de paiement, attestation de realisation ou document equivalent.
+Le Professionnel s’engage à déclarer le montant réel facturé au Client final et à fournir, sur demande, tout justificatif raisonnable : devis accepté, facture, preuve de paiement, attestation de réalisation ou document équivalent.
 
-Toute sous-declaration, omission volontaire ou fausse declaration constitue un manquement grave.
+Toute sous-déclaration, omission volontaire ou fausse déclaration constitue un manquement grave.
 
 ## 7. Facturation et paiement
 
-Winelio emet ou fait emettre une facture correspondant a la commission d'intermédiation due.
+Winelio émet ou fait émettre une facture correspondant à la commission d’intermédiation due.
 
-Lorsqu'il enregistre sa carte et coche la case d'autorisation correspondante, le Professionnel autorise expressement Winelio a initier, sans nouvelle validation de sa part, un debit automatique par carte pour chaque commission d'intermediation devenue exigible.
+Lorsqu’il enregistre sa carte et coche la case d’autorisation correspondante, le Professionnel autorise expressément Winelio à initier, sans nouvelle validation de sa part, un débit automatique par carte pour chaque commission d’intermédiation devenue exigible.
 
-Le montant de chaque debit est variable. Il correspond au montant TTC de chaque affaire, calcule selon le bareme par tranches de l'article 6.3 : 10 % sur la tranche jusqu'a 25 000 euros TTC, puis 5 % sur la seule tranche excedant 25 000 euros TTC. Le fait generateur du debit est la declaration par le Professionnel, dans le workflow Winelio, qu'il a effectivement encaisse le paiement de son Client final.
+Le montant de chaque débit est variable. Il est calculé sur le montant TTC de chaque affaire, selon le barème par tranches de l’article 6.3 : 10 % sur la tranche jusqu’à 25 000 euros TTC, puis 5 % sur la seule tranche excédant 25 000 euros TTC. Le fait générateur du débit est la déclaration par le Professionnel, dans le workflow Winelio, qu’il a effectivement encaissé le paiement de son Client final.
 
-Aucun montant n'est debite lors du seul enregistrement de la carte. L'autorisation porte sur des paiements futurs ponctuels, lies aux recommandations effectivement abouties, et non sur un abonnement.
+Aucun montant n’est débité lors du seul enregistrement de la carte. L’autorisation porte sur des paiements futurs ponctuels, liés aux recommandations effectivement abouties, et non sur un abonnement.
 
-L'autorisation est recueillie de maniere explicite avant l'enregistrement de la carte. Winelio conserve la version du texte accepte, la date d'acceptation et les references techniques necessaires a la preuve de cette autorisation. Le Professionnel peut remplacer ou retirer son moyen de paiement pour les operations futures. Cette modification n'eteint pas les commissions deja dues.
+L’autorisation est recueillie de manière explicite avant l’enregistrement de la carte. Winelio conserve la version du texte accepté, la date d’acceptation et les références techniques nécessaires à la preuve de cette autorisation. Le Professionnel peut remplacer ou retirer son moyen de paiement pour les opérations futures. Cette modification n’éteint pas les commissions déjà dues.
 
-Si le debit automatique est refuse, si la carte est expiree ou si la banque exige une authentification forte, Winelio adresse au Professionnel un lien Stripe securise lui permettant d'authentifier le paiement ou de choisir un autre moyen de paiement. Ce lien est egalement accessible depuis le suivi de la recommandation.
+Si le débit automatique est refusé, si la carte est expirée ou si la banque exige une authentification forte, Winelio adresse au Professionnel un lien Stripe sécurisé lui permettant d’authentifier le paiement ou de choisir un autre moyen de paiement. Ce lien est également accessible depuis le suivi de la recommandation.
 
-Une facture ou un justificatif mentionnant le montant de la commission est mis a disposition ou adresse au Professionnel. Aucune commission affiliee n'est rendue disponible au retrait avant l'encaissement effectif et confirme du paiement par Stripe.
+Une facture ou un justificatif mentionnant le montant de la commission est mis à disposition ou adressé au Professionnel. Aucune commission affiliée n’est rendue disponible au retrait avant l’encaissement effectif et confirmé du paiement par Stripe.
 
-Winelio n'agit pas comme prestataire de services de paiement. Les operations de paiement sont executees par des prestataires tiers agrees ou habilites, selon leurs propres conditions.
+Winelio n’agit pas comme prestataire de services de paiement. Les opérations de paiement sont exécutées par des prestataires tiers agréés ou habilités, selon leurs propres conditions.
 
-En cas d'echec du debit automatique, les sommes dues par le Professionnel sont payables dans un delai de 15 jours a compter de l'emission de la facture ou de la demande de regularisation.
+En cas d’échec du débit automatique, les sommes dues par le Professionnel sont payables dans un délai de 15 jours à compter de l’émission de la facture ou de la demande de régularisation.
 
-## 8. Retard ou defaut de paiement
+## 8. Retard ou défaut de paiement
 
-En cas de retard de paiement, des penalites de retard sont exigibles de plein droit le jour suivant la date de reglement figurant sur la facture.
+En cas de retard de paiement, des pénalités de retard sont exigibles de plein droit le jour suivant la date de règlement figurant sur la facture.
 
-Le taux des penalites de retard est en attente de validation finale, sans pouvoir etre inferieur au minimum legal applicable.
+Le taux des pénalités de retard est égal à trois fois le taux d’intérêt légal en vigueur.
 
-Une indemnite forfaitaire pour frais de recouvrement de 40 euros est due par tout professionnel en situation de retard de paiement, sans prejudice d'une indemnisation complementaire si les frais reels de recouvrement sont superieurs.
+Une indemnité forfaitaire pour frais de recouvrement de 40 euros est due par tout professionnel en situation de retard de paiement, sans préjudice d’une indemnisation complémentaire si les frais réels de recouvrement sont supérieurs.
 
-Ces mentions s'appuient sur l'article L441-10 du Code de commerce.
+Ces mentions s’appuient sur l’article L441-10 du Code de commerce.
 
-Source : https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000038414392
+Source : https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000038414392
 
-En cas de defaut de paiement, Winelio peut :
+En cas de défaut de paiement, Winelio peut :
 
-- suspendre l'acces aux recommandations ;
-- suspendre l'acces aux coordonnees de nouveaux contacts ;
-- suspendre ou resilier le compte professionnel ;
-- engager toute action de recouvrement utile ;
-- informer les utilisateurs concernes de facon neutre qu'une operation est en attente de regularisation.
+- suspendre l’accès aux recommandations ;
+- suspendre l’accès aux coordonnées de nouveaux contacts ;
+- suspendre ou résilier le compte professionnel ;
+- engager toute action de recouvrement utile ;
+- informer les utilisateurs concernés, de façon neutre, qu’une opération est en attente de régularisation.
 
 ## 9. Interdiction de contournement
 
-Le Professionnel s'interdit de contourner Winelio apres une mise en relation, notamment :
+Le Professionnel s’interdit de contourner Winelio après une mise en relation, notamment :
 
-- en invitant le Client final a poursuivre hors plateforme afin d'eviter la commission d'intermédiation ;
-- en omettant de declarer une operation issue de Winelio ;
-- en declarant un montant inferieur au montant reel ;
-- en utilisant une autre entite, un sous-traitant ou un compte tiers pour eviter la commission d'intermédiation.
+- en invitant le Client final à poursuivre hors plateforme afin d’éviter la commission d’intermédiation ;
+- en omettant de déclarer une opération issue de Winelio ;
+- en déclarant un montant inférieur au montant réel ;
+- en utilisant une autre entité, un sous-traitant ou un compte tiers pour éviter la commission d’intermédiation.
 
-En cas de contournement, Winelio peut reclamer :
+En cas de contournement, Winelio peut réclamer :
 
-- la commission d'intermédiation qui aurait du etre payee ;
-- les penalites de retard applicables ;
-- les frais de recouvrement ;
-- des dommages et interets en reparation du prejudice subi.
+- la commission d’intermédiation qui aurait dû être payée ;
+- les pénalités de retard applicables ;
+- les frais de recouvrement ;
+- des dommages et intérêts en réparation du préjudice subi.
 
-Winelio peut egalement suspendre ou resilier le compte du Professionnel.
+Winelio peut également suspendre ou résilier le compte du Professionnel.
 
 ## 10. Obligations du Professionnel envers le Client final
 
-Le Professionnel demeure seul responsable :
+Le Professionnel demeure seul responsable :
 
-- de l'information precontractuelle due au Client final ;
-- de ses devis, tarifs, factures et conditions de vente ;
-- de l'execution de ses prestations ;
-- de ses garanties legales et contractuelles ;
-- de ses assurances ;
-- de ses obligations fiscales, sociales, comptables et reglementaires ;
+- de l’information précontractuelle due au Client final ;
+- de ses devis, tarifs, factures et conditions de vente ;
+- de l’exécution de ses prestations ;
+- de ses garanties légales et contractuelles ;
+- de ses assurances ;
+- de ses obligations fiscales, sociales, comptables et réglementaires ;
 - du respect du droit de la consommation lorsque le Client final est un consommateur.
 
-Lorsque le Client final est un consommateur et que le contrat est conclu a distance ou hors etablissement, le Professionnel doit notamment verifier ses obligations relatives au droit de retractation prevu aux articles L221-18 a L221-28 du Code de la consommation.
+Lorsque le Client final est un consommateur et que le contrat est conclu à distance ou hors établissement, le Professionnel doit notamment vérifier ses obligations relatives au droit de rétractation prévu aux articles L221-18 à L221-28 du Code de la consommation.
 
-Source : https://www.legifrance.gouv.fr/codes/id/LEGISCTA000032226844
+Source : https://www.legifrance.gouv.fr/codes/id/LEGISCTA000032226844
 
-## 11. Classement, referencement et transparence
+## 11. Classement, référencement et transparence
 
-Winelio peut classer ou afficher les professionnels selon des criteres tels que :
+Winelio peut classer ou afficher les professionnels selon des critères tels que :
 
-- categorie d'activite ;
-- localisation ou zone d'intervention ;
-- disponibilite ;
-- historique de reponse ;
-- statut verifie ;
-- acceptation des conditions professionnelles ;
-- qualite ou completude du profil ;
-- pertinence par rapport a la recommandation.
+- la catégorie d’activité ;
+- la localisation ou la zone d’intervention ;
+- la disponibilité ;
+- l’historique de réponse ;
+- le statut vérifié ;
+- l’acceptation des conditions professionnelles ;
+- la qualité ou la complétude du profil ;
+- la pertinence par rapport à la recommandation.
 
-Winelio peut dereferencer ou limiter l'affichage d'un professionnel en cas d'informations incompletes, de comportement abusif, de non-paiement, de litige grave, de non-respect des obligations legales ou de risque pour les utilisateurs.
+Winelio peut déréférencer ou limiter l’affichage d’un professionnel en cas d’informations incomplètes, de comportement abusif, de non-paiement, de litige grave, de non-respect des obligations légales ou de risque pour les utilisateurs.
 
-Lorsque la loi l'exige, Winelio informe les utilisateurs de maniere loyale, claire et transparente sur les criteres principaux de classement et de referencement.
+Lorsque la loi l’exige, Winelio informe les utilisateurs de manière loyale, claire et transparente sur les critères principaux de classement et de référencement.
 
-## 12. Responsabilite de Winelio
+## 12. Responsabilité de Winelio
 
-Winelio ne garantit aucun volume de recommandations, chiffre d'affaires, conversion ou revenu.
+Winelio ne garantit aucun volume de recommandations, chiffre d’affaires, conversion ou revenu.
 
-Winelio n'est pas responsable :
+Winelio n’est pas responsable :
 
-- du refus d'un Client final ;
-- de l'annulation d'une mission ;
-- d'un impaye du Client final envers le Professionnel ;
-- d'un litige entre le Professionnel et le Client final ;
-- de la mauvaise execution d'une prestation par le Professionnel ;
-- d'une erreur due a des informations inexactes fournies par le Professionnel.
+- du refus d’un Client final ;
+- de l’annulation d’une mission ;
+- d’un impayé du Client final envers le Professionnel ;
+- d’un litige entre le Professionnel et le Client final ;
+- de la mauvaise exécution d’une prestation par le Professionnel ;
+- d’une erreur due à des informations inexactes fournies par le Professionnel.
 
-Dans les limites permises par la loi, la responsabilite de Winelio est limitee aux commissions d'intermédiation effectivement encaissees par Winelio au titre de l'operation litigieuse au cours des trois derniers mois precedant le fait generateur.
+Dans les limites permises par la loi, la responsabilité de Winelio est limitée aux commissions d’intermédiation effectivement encaissées par Winelio au titre de l’opération litigieuse au cours des trois derniers mois précédant le fait générateur.
 
-## 13. Duree et resiliation
+## 13. Durée et résiliation
 
-Les presentes Conditions Professionnels s'appliquent tant que le Professionnel utilise le service professionnel Winelio.
+Les présentes Conditions Professionnels s’appliquent tant que le Professionnel utilise le service professionnel Winelio.
 
-Le Professionnel peut demander la resiliation de son compte professionnel. Les commissions d'intermédiation dues au titre des mises en relation initiees avant la resiliation restent exigibles.
+Le Professionnel peut demander la résiliation de son compte professionnel. Les commissions d’intermédiation dues au titre des mises en relation initiées avant la résiliation restent exigibles.
 
-Winelio peut suspendre ou resilier l'acces professionnel en cas de manquement, fraude, defaut de paiement, risque juridique, perte d'une autorisation professionnelle ou comportement portant atteinte au service.
+Winelio peut suspendre ou résilier l’accès professionnel en cas de manquement, de fraude, de défaut de paiement, de risque juridique, de perte d’une autorisation professionnelle ou de comportement portant atteinte au service.
 
-## 14. Donnees personnelles
+## 14. Données personnelles
 
-Les traitements de donnees personnelles relatifs aux professionnels sont decrits dans la Politique de confidentialite.
+Les traitements de données personnelles relatifs aux professionnels sont décrits dans la Politique de confidentialité.
 
-Le Professionnel reste responsable des traitements de donnees personnelles qu'il realise pour son propre compte avec les Clients finaux, prospects, collaborateurs, sous-traitants ou partenaires. Il s'engage notamment a respecter ses obligations d'information, de minimisation, de securite, de conservation et de gestion des droits des personnes.
+Le Professionnel reste responsable des traitements de données personnelles qu’il réalise pour son propre compte avec les Clients finaux, prospects, collaborateurs, sous-traitants ou partenaires. Il s’engage notamment à respecter ses obligations d’information, de minimisation, de sécurité, de conservation et de gestion des droits des personnes.
 
-Lorsque le Professionnel recoit une recommandation via Winelio, il ne peut utiliser les donnees transmises que pour traiter l'opportunite concernee, repondre a la demande, executer ses obligations contractuelles et conserver les preuves strictement necessaires. Toute prospection ulterieure ou reutilisation des coordonnees du Contact doit reposer sur une base legale propre et respecter les droits de la personne concernee.
+Lorsque le Professionnel reçoit une recommandation via Winelio, il ne peut utiliser les données transmises que pour traiter l’opportunité concernée, répondre à la demande, exécuter ses obligations contractuelles et conserver les preuves strictement nécessaires. Toute prospection ultérieure ou réutilisation des coordonnées du Contact doit reposer sur une base légale propre et respecter les droits de la personne concernée.
 
-Le Professionnel reconnait que certaines informations professionnelles peuvent etre affichees ou transmises aux utilisateurs ou Clients finaux dans le cadre de la mise en relation.
+Le Professionnel reconnaît que certaines informations professionnelles peuvent être affichées ou transmises aux utilisateurs ou Clients finaux dans le cadre de la mise en relation.
 
 ## 15. Droit applicable et litiges
 
-Les presentes Conditions Professionnels sont soumises au droit francais.
+Les présentes Conditions Professionnels sont soumises au droit français.
 
-En cas de litige entre professionnels, les parties rechercheront une solution amiable pendant un delai de 30 jours.
+En cas de litige entre professionnels, les parties rechercheront une solution amiable pendant un délai de 30 jours.
 
-A defaut d'accord, le litige sera soumis aux juridictions competentes dans les conditions du droit commun. Une clause attributive de competence pourra etre ajoutee apres validation de l'entite juridique et du tribunal competent.
+À défaut d’accord, le litige sera soumis aux juridictions compétentes dans les conditions du droit commun. Une clause attributive de compétence pourra être ajoutée après validation du tribunal compétent.

@@ -1,213 +1,214 @@
-# Conditions Generales d'Utilisation - Winelio
+# Conditions générales d’utilisation
 
-Version publiee - 2026-10-22
+Dernière mise à jour : 17 décembre 2026
 
 ## 1. Objet
 
-Les presentes Conditions Generales d'Utilisation (ci-apres les "CGU") definissent les conditions d'acces et d'utilisation de la plateforme Winelio.
+Les présentes Conditions générales d’utilisation (ci-après les « CGU ») définissent les conditions d’accès et d’utilisation de la plateforme Winelio, éditée par la société EXASUD (voir les Mentions légales).
 
-Winelio est une plateforme de mise en relation professionnelle par recommandation permettant notamment :
+Winelio est une plateforme de mise en relation professionnelle par recommandation permettant notamment :
 
-- la creation d'un compte utilisateur ;
-- la recommandation de professionnels a des contacts ou clients potentiels ;
-- le suivi d'opportunites commerciales ;
-- l'acces a un reseau de parrainage limite a cinq niveaux ;
-- l'affichage d'une cagnotte et, sous conditions, la demande de reversement de commissions d'intermédiation.
+- la création d’un compte utilisateur ;
+- la recommandation de professionnels à des contacts ou clients potentiels ;
+- le suivi d’opportunités commerciales ;
+- l’accès à un réseau de parrainage limité à cinq niveaux ;
+- l’affichage d’une cagnotte et, sous conditions, la demande de reversement de commissions d’intermédiation.
 
-Winelio agit comme operateur de plateforme et intermediaire de mise en relation. Winelio ne fournit pas elle-meme les prestations proposees par les professionnels et n'est pas partie au contrat conclu entre un client final et un professionnel.
+Winelio agit comme opérateur de plateforme et intermédiaire de mise en relation. Winelio ne fournit pas elle-même les prestations proposées par les professionnels et n’est pas partie au contrat conclu entre un client final et un professionnel.
 
-## 2. Definitions
+## 2. Définitions
 
-"Utilisateur" designe toute personne disposant d'un compte Winelio.
+« Utilisateur » désigne toute personne disposant d’un compte Winelio.
 
-"Affilie" designe un utilisateur pouvant recommander des professionnels ou contacts, participer au programme d'affiliation et, lorsque les conditions sont reunies, percevoir des commissions d'intermédiation.
+« Affilié » désigne un utilisateur pouvant recommander des professionnels ou contacts, participer au programme d’affiliation et, lorsque les conditions sont réunies, percevoir des commissions d’intermédiation.
 
-"Professionnel" designe tout utilisateur ayant active un compte professionnel afin de recevoir et gerer des recommandations via Winelio.
+« Professionnel » désigne tout utilisateur ayant activé un compte professionnel afin de recevoir et gérer des recommandations via Winelio.
 
-"Client final" ou "Contact" designe la personne mise en relation avec un professionnel a la suite d'une recommandation.
+« Client final » ou « Contact » désigne la personne mise en relation avec un professionnel à la suite d’une recommandation.
 
-"Recommandation" designe une opportunite transmise via la plateforme a un professionnel.
+« Recommandation » désigne une opportunité transmise via la plateforme à un professionnel.
 
-"Commission d'intermédiation Winelio" designe la commission d'intermédiation due par le professionnel a Winelio dans les conditions prevues aux Conditions Professionnels / CGV.
+« Commission d’intermédiation Winelio » désigne la commission d’intermédiation due par le professionnel à Winelio dans les conditions prévues aux Conditions Professionnels / CGV.
 
-"Reversement affilie" designe la part de commission d'intermédiation pouvant etre creditee a un utilisateur eligible, sous reserve des conditions du programme d'affiliation.
+« Reversement affilié » désigne la part de commission d’intermédiation pouvant être créditée à un utilisateur éligible, sous réserve des conditions du programme d’affiliation.
 
 ## 3. Acceptation des CGU
 
-L'utilisation de Winelio implique l'acceptation pleine et entiere des presentes CGU.
+L’utilisation de Winelio implique l’acceptation pleine et entière des présentes CGU.
 
-L'acceptation peut etre materialisee par une case a cocher, la creation d'un compte, la poursuite de l'utilisation du service ou tout autre mecanisme d'acceptation prevu dans l'application.
+L’acceptation peut être matérialisée par une case à cocher, la création d’un compte, la poursuite de l’utilisation du service ou tout autre mécanisme d’acceptation prévu dans l’application.
 
-Winelio peut modifier les CGU. En cas de modification substantielle, les utilisateurs seront informes par tout moyen approprie. Lorsque la modification affecte substantiellement les droits ou obligations de l'utilisateur, Winelio pourra demander une nouvelle acceptation.
+Winelio peut modifier les CGU. En cas de modification substantielle, les utilisateurs seront informés par tout moyen approprié. Lorsque la modification affecte substantiellement les droits ou obligations de l’utilisateur, Winelio pourra demander une nouvelle acceptation.
 
-## 4. Conditions d'inscription
+## 4. Conditions d’inscription
 
-L'utilisation de Winelio est reservee aux personnes physiques majeures et capables, ainsi qu'aux personnes morales representees par une personne habilitee.
+L’utilisation de Winelio est réservée aux personnes physiques majeures et capables, ainsi qu’aux personnes morales représentées par une personne habilitée.
 
-L'inscription a Winelio repose sur un systeme de parrainage. Sauf invitation specifique reconnue par Winelio, l'utilisateur doit utiliser un code parrain ou un lien d'invitation valide.
+L’inscription à Winelio repose sur un système de parrainage. Sauf invitation spécifique reconnue par Winelio, l’utilisateur doit utiliser un code parrain ou un lien d’invitation valide.
 
-L'utilisateur s'engage a fournir des informations exactes, completes et a jour. Winelio peut suspendre un compte si les informations fournies sont inexactes, incompletes, frauduleuses ou non verifiables.
+L’utilisateur s’engage à fournir des informations exactes, complètes et à jour. Winelio peut suspendre un compte si les informations fournies sont inexactes, incomplètes, frauduleuses ou non vérifiables.
 
-Un utilisateur ne peut detenir qu'un seul compte personnel, sauf autorisation expresse de Winelio.
+Un utilisateur ne peut détenir qu’un seul compte personnel, sauf autorisation expresse de Winelio.
 
-## 5. Compte et securite
+## 5. Compte et sécurité
 
-L'utilisateur est responsable de l'utilisation de son compte et de la confidentialite de ses moyens d'authentification.
+L’utilisateur est responsable de l’utilisation de son compte et de la confidentialité de ses moyens d’authentification.
 
-Toute utilisation du compte est presumee effectuee par l'utilisateur, sauf preuve contraire.
+Toute utilisation du compte est présumée effectuée par l’utilisateur, sauf preuve contraire.
 
-L'utilisateur doit informer Winelio sans delai en cas d'acces non autorise, suspicion de fraude ou compromission de son compte.
+L’utilisateur doit informer Winelio sans délai en cas d’accès non autorisé, de suspicion de fraude ou de compromission de son compte.
 
-## 6. Role de Winelio comme plateforme
+## 6. Rôle de Winelio comme plateforme
 
-Winelio fournit un service technique et commercial de mise en relation. A ce titre, Winelio peut :
+Winelio fournit un service technique et commercial de mise en relation. À ce titre, Winelio peut :
 
-- referencer des professionnels ;
-- transmettre des recommandations ;
-- organiser un workflow de suivi ;
-- collecter certaines informations necessaires au calcul des commissions d'intermédiation ;
-- notifier les parties ;
-- mettre a disposition des outils de paiement operes par des prestataires tiers.
+- référencer des professionnels ;
+- transmettre des recommandations ;
+- organiser un workflow de suivi ;
+- collecter certaines informations nécessaires au calcul des commissions d’intermédiation ;
+- notifier les parties ;
+- mettre à disposition des outils de paiement opérés par des prestataires tiers.
 
-Conformement a l'article L111-7 du Code de la consommation, lorsque Winelio agit comme operateur de plateforme en ligne, elle s'efforce de fournir une information loyale, claire et transparente sur les modalites de mise en relation, de classement et de referencement.
+Conformément à l’article L111-7 du Code de la consommation, lorsque Winelio agit comme opérateur de plateforme en ligne, elle s’efforce de fournir une information loyale, claire et transparente sur les modalités de mise en relation, de classement et de référencement.
 
-Sources :
+Sources :
+
 - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033219601
 - https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035733561
 
 ## 7. Recommandations
 
-L'utilisateur peut recommander un professionnel ou transmettre une opportunite commerciale selon les fonctionnalites disponibles dans l'application.
+L’utilisateur peut recommander un professionnel ou transmettre une opportunité commerciale selon les fonctionnalités disponibles dans l’application.
 
-L'utilisateur garantit que les informations transmises dans une recommandation sont exactes, loyales, pertinentes, necessaires et obtenues licitement.
+L’utilisateur garantit que les informations transmises dans une recommandation sont exactes, loyales, pertinentes, nécessaires et obtenues licitement.
 
-Lorsqu'une recommandation contient des donnees personnelles d'un tiers, notamment les coordonnees d'un client final ou d'un contact recommande, l'utilisateur s'engage a :
+Lorsqu’une recommandation contient des données personnelles d’un tiers, notamment les coordonnées d’un client final ou d’un contact recommandé, l’utilisateur s’engage à :
 
-- disposer d'une base legitime pour transmettre ces donnees a Winelio ;
-- informer la personne concernee de la transmission, de la finalite de mise en relation, des destinataires possibles et de ses droits, lorsque cette information est requise ;
-- obtenir le consentement de la personne concernee lorsque la loi l'exige, notamment pour certaines communications de prospection ;
-- ne transmettre aucune donnee sensible, excessive, trompeuse ou manifestement inutile ;
-- respecter toute demande d'opposition, de retrait ou de suppression formulee par la personne concernee.
+- disposer d’une base légitime pour transmettre ces données à Winelio ;
+- informer la personne concernée de la transmission, de la finalité de mise en relation, des destinataires possibles et de ses droits, lorsque cette information est requise ;
+- obtenir le consentement de la personne concernée lorsque la loi l’exige, notamment pour certaines communications de prospection ;
+- ne transmettre aucune donnée sensible, excessive, trompeuse ou manifestement inutile ;
+- respecter toute demande d’opposition, de retrait ou de suppression formulée par la personne concernée.
 
-Winelio peut refuser, supprimer, suspendre ou controler une recommandation en cas de suspicion de fraude, d'abus, d'information inexacte, de doublon, d'auto-contournement ou d'usage contraire aux presentes CGU.
+Winelio peut refuser, supprimer, suspendre ou contrôler une recommandation en cas de suspicion de fraude, d’abus, d’information inexacte, de doublon, d’auto-contournement ou d’usage contraire aux présentes CGU.
 
-## 8. Programme d'affiliation
+## 8. Programme d’affiliation
 
-Le programme d'affiliation Winelio repose exclusivement sur des prestations reelles, facturees et payees.
+Le programme d’affiliation Winelio repose exclusivement sur des prestations réelles, facturées et payées.
 
-Aucune remuneration n'est due pour la simple inscription d'un utilisateur, la simple invitation d'une personne, la constitution d'une equipe ou la progression du nombre d'inscrits.
+Aucune rémunération n’est due pour la simple inscription d’un utilisateur, la simple invitation d’une personne, la constitution d’une équipe ou la progression du nombre d’inscrits.
 
-Les conditions detaillees du programme d'affiliation figurent dans le Reglement du programme d'affiliation.
+Les conditions détaillées du programme d’affiliation figurent dans le Règlement du programme d’affiliation.
 
-Cette regle vise notamment a eviter tout mecanisme prohibe de type vente pyramidale ou "boule de neige", au sens de l'article L121-15 du Code de la consommation.
+Cette règle vise notamment à éviter tout mécanisme prohibé de type vente pyramidale ou « boule de neige », au sens de l’article L121-15 du Code de la consommation.
 
-Source : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032227258
+Source : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032227258
 
-## 9. Cagnotte, gains affiches et retraits
+## 9. Cagnotte, gains affichés et retraits
 
-Les montants affiches dans le wallet ou la cagnotte peuvent comprendre :
+Les montants affichés dans le wallet ou la cagnotte peuvent comprendre :
 
-- des commissions d'intermédiation acquises ;
-- des commissions d'intermédiation en attente ;
-- des montants soumis a verification.
+- des commissions d’intermédiation acquises ;
+- des commissions d’intermédiation en attente ;
+- des montants soumis à vérification.
 
-Un montant affiche ne vaut pas necessairement droit immediat, inconditionnel et definitif au paiement. Winelio peut differer, corriger, annuler ou suspendre un montant en cas d'erreur, d'annulation de l'operation, de non-paiement, de remboursement, de litige, de fraude ou de controle.
+Un montant affiché ne vaut pas nécessairement droit immédiat, inconditionnel et définitif au paiement. Winelio peut différer, corriger, annuler ou suspendre un montant en cas d’erreur, d’annulation de l’opération, de non-paiement, de remboursement, de litige, de fraude ou de contrôle.
 
-Les retraits sont soumis :
+Les retraits sont soumis :
 
-- a la disponibilite effective du solde ;
-- aux controles anti-fraude ;
-- aux obligations fiscales, sociales, comptables et de lutte contre le blanchiment applicables ;
-- aux informations de paiement fournies par l'utilisateur ;
-- aux frais de retrait prevus dans l'application.
+- à la disponibilité effective du solde ;
+- aux contrôles anti-fraude ;
+- aux obligations fiscales, sociales, comptables et de lutte contre le blanchiment applicables ;
+- aux informations de paiement fournies par l’utilisateur ;
+- aux frais de retrait prévus dans l’application.
 
-Sauf modification affichee dans l'application :
+Sauf modification affichée dans l’application :
 
-- les retraits d'un montant egal ou superieur a 50 euros ne supportent pas de frais fixes Winelio ;
-- les retraits inferieurs a 50 euros peuvent supporter des frais fixes de 0,25 euro.
+- les retraits d’un montant égal ou supérieur à 50 euros ne supportent pas de frais fixes Winelio ;
+- les retraits inférieurs à 50 euros peuvent supporter des frais fixes de 0,25 euro.
 
-Winelio peut demander des justificatifs d'identite, d'activite, de statut fiscal/social ou de paiement avant tout retrait.
+Winelio peut demander des justificatifs d’identité, d’activité, de statut fiscal ou social, ou de paiement avant tout retrait.
 
 ## 10. Obligations fiscales et sociales des utilisateurs
 
-Les utilisateurs sont seuls responsables de leurs obligations fiscales, sociales, comptables et declaratives relatives aux sommes ou avantages qu'ils percoivent via Winelio.
+Les utilisateurs sont seuls responsables de leurs obligations fiscales, sociales, comptables et déclaratives relatives aux sommes ou avantages qu’ils perçoivent via Winelio.
 
-Winelio ne fournit pas de conseil fiscal, social ou comptable personnalise.
+Winelio ne fournit pas de conseil fiscal, social ou comptable personnalisé.
 
-Winelio peut suspendre les reversements si elle estime que l'utilisateur ne dispose pas des justificatifs ou du statut necessaires a la perception reguliere de commissions d'intermédiation.
+Winelio peut suspendre les reversements si elle estime que l’utilisateur ne dispose pas des justificatifs ou du statut nécessaires à la perception régulière de commissions d’intermédiation.
 
 ## 11. Comportements interdits
 
-Il est interdit de :
+Il est interdit de :
 
-- fournir des informations fausses, inexactes ou trompeuses ;
-- creer plusieurs comptes sans autorisation ;
-- usurper l'identite d'un tiers ;
-- utiliser la plateforme pour des prestations illicites ;
-- manipuler le systeme de recommandation ou le reseau de parrainage ;
-- generer de fausses recommandations ;
-- contourner la plateforme apres une mise en relation ;
-- tenter d'obtenir une commission d'intermédiation sans prestation reelle ;
-- utiliser des scripts, robots ou automatisations non autorises ;
-- porter atteinte a la securite, a l'integrite ou au fonctionnement de Winelio.
+- fournir des informations fausses, inexactes ou trompeuses ;
+- créer plusieurs comptes sans autorisation ;
+- usurper l’identité d’un tiers ;
+- utiliser la plateforme pour des prestations illicites ;
+- manipuler le système de recommandation ou le réseau de parrainage ;
+- générer de fausses recommandations ;
+- contourner la plateforme après une mise en relation ;
+- tenter d’obtenir une commission d’intermédiation sans prestation réelle ;
+- utiliser des scripts, robots ou automatisations non autorisés ;
+- porter atteinte à la sécurité, à l’intégrité ou au fonctionnement de Winelio.
 
 ## 12. Anti-contournement
 
-Lorsqu'une mise en relation a ete initiee par Winelio, les utilisateurs s'engagent a ne pas organiser volontairement l'operation hors plateforme dans le but d'eviter la commission d'intermédiation ou le suivi contractuel.
+Lorsqu’une mise en relation a été initiée par Winelio, les utilisateurs s’engagent à ne pas organiser volontairement l’opération hors plateforme dans le but d’éviter la commission d’intermédiation ou le suivi contractuel.
 
-En cas de contournement, Winelio peut notamment :
+En cas de contournement, Winelio peut notamment :
 
-- suspendre ou resilier les comptes concernes ;
-- annuler les commissions d'intermédiation ou avantages ;
-- reclamer les sommes dues ;
-- demander reparation du prejudice subi.
+- suspendre ou résilier les comptes concernés ;
+- annuler les commissions d’intermédiation ou avantages ;
+- réclamer les sommes dues ;
+- demander réparation du préjudice subi.
 
-## 13. Suspension et resiliation
+## 13. Suspension et résiliation
 
-Winelio peut suspendre ou fermer un compte, avec ou sans preavis selon la gravite, en cas de :
+Winelio peut suspendre ou fermer un compte, avec ou sans préavis selon la gravité, en cas de :
 
-- violation des CGU ;
-- fraude ou suspicion serieuse de fraude ;
-- usage abusif ;
-- risque juridique, financier ou securitaire ;
-- demande d'une autorite ;
-- inactivite prolongee ;
-- impossibilite de verifier les informations du compte.
+- violation des CGU ;
+- fraude ou suspicion sérieuse de fraude ;
+- usage abusif ;
+- risque juridique, financier ou sécuritaire ;
+- demande d’une autorité ;
+- inactivité prolongée ;
+- impossibilité de vérifier les informations du compte.
 
-L'utilisateur peut demander la fermeture de son compte, sous reserve du traitement des operations en cours et des obligations de conservation applicables.
+L’utilisateur peut demander la fermeture de son compte, sous réserve du traitement des opérations en cours et des obligations de conservation applicables.
 
-## 14. Responsabilite
+## 14. Responsabilité
 
-Winelio ne garantit pas :
+Winelio ne garantit pas :
 
-- l'obtention de recommandations ;
-- la conclusion d'une affaire ;
-- le paiement par un client final ;
-- la qualite ou la bonne execution d'une prestation par un professionnel ;
-- un niveau de gain, revenu ou avantage.
+- l’obtention de recommandations ;
+- la conclusion d’une affaire ;
+- le paiement par un client final ;
+- la qualité ou la bonne exécution d’une prestation par un professionnel ;
+- un niveau de gain, de revenu ou d’avantage.
 
-Winelio n'intervient pas dans l'execution des prestations et n'est pas responsable des litiges entre clients finaux, utilisateurs et professionnels, sauf faute directement imputable a Winelio.
+Winelio n’intervient pas dans l’exécution des prestations et n’est pas responsable des litiges entre clients finaux, utilisateurs et professionnels, sauf faute directement imputable à Winelio.
 
-Dans les limites permises par la loi, la responsabilite de Winelio est limitee aux dommages directs et previsibles, a l'exclusion des dommages indirects, pertes d'exploitation, pertes de chance, pertes de donnees ou atteintes a l'image.
+Dans les limites permises par la loi, la responsabilité de Winelio est limitée aux dommages directs et prévisibles, à l’exclusion des dommages indirects, pertes d’exploitation, pertes de chance, pertes de données ou atteintes à l’image.
 
-## 15. Donnees personnelles
+## 15. Données personnelles
 
-Les traitements de donnees personnelles sont decrits dans la Politique de confidentialite de Winelio.
+Les traitements de données personnelles sont décrits dans la Politique de confidentialité de Winelio.
 
-Chaque utilisateur reste responsable de la liceite des donnees personnelles qu'il transmet a Winelio au sujet de tiers. Winelio peut demander des informations complementaires, limiter une recommandation ou supprimer des donnees si leur traitement apparait illicite, excessif, conteste ou non necessaire.
+Chaque utilisateur reste responsable de la licéité des données personnelles qu’il transmet à Winelio au sujet de tiers. Winelio peut demander des informations complémentaires, limiter une recommandation ou supprimer des données si leur traitement apparaît illicite, excessif, contesté ou non nécessaire.
 
-## 16. Deces d'un utilisateur
+## 16. Décès d’un utilisateur
 
-En cas de deces d'un utilisateur, Winelio peut suspendre puis cloturer le compte sur presentation de justificatifs suffisants, notamment acte de deces et justificatifs de qualite d'ayant droit.
+En cas de décès d’un utilisateur, Winelio peut suspendre puis clôturer le compte sur présentation de justificatifs suffisants, notamment l’acte de décès et les justificatifs de la qualité d’ayant droit.
 
-Les sommes disponibles et definitivement acquises a la date du deces peuvent etre reversees aux ayants droit legalement reconnus, apres verification des pieces necessaires.
+Les sommes disponibles et définitivement acquises à la date du décès peuvent être reversées aux ayants droit légalement reconnus, après vérification des pièces nécessaires.
 
-Les commissions d'intermédiation, bonus, avantages ou reversements generes posterieurement au deces cessent automatiquement, sauf obligation legale contraire ou decision expresse de Winelio.
+Les commissions d’intermédiation, bonus, avantages ou reversements générés postérieurement au décès cessent automatiquement, sauf obligation légale contraire ou décision expresse de Winelio.
 
 ## 17. Droit applicable et litiges
 
-Les presentes CGU sont soumises au droit francais.
+Les présentes CGU sont soumises au droit français.
 
-Les parties s'efforcent de resoudre amiablement tout differend. A defaut, le litige sera porte devant les juridictions competentes selon les regles de procedure applicables.
+Les parties s’efforcent de résoudre à l’amiable tout différend. À défaut, le litige sera porté devant les juridictions compétentes selon les règles de procédure applicables.
 
-Lorsque l'utilisateur agit en qualite de consommateur, les regles protectrices imperatives applicables aux consommateurs demeurent reservees.
+Lorsque l’utilisateur agit en qualité de consommateur, les règles protectrices impératives applicables aux consommateurs demeurent réservées.

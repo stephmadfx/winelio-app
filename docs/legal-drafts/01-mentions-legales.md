@@ -1,72 +1,67 @@
-# Mentions legales Winelio
+# Mentions légales
 
-Version publiee - 2026-06-04
+Dernière mise à jour : 17 décembre 2026
 
-Certaines informations administratives sont en attente de validation et seront completees apres confirmation definitive.
+## 1. Éditeur du service
 
-## 1. Editeur du service
-
-Le service Winelio, accessible notamment a l'adresse :
+Le service Winelio, accessible notamment à l’adresse :
 
 `https://winelio.app`
 
-est edite par :
+est édité et exploité par :
 
-- Denomination sociale : en attente de validation
-- Forme juridique : en attente de validation
-- Capital social : en attente de validation
-- Siege social : en attente de validation
-- SIREN / SIRET : en attente de validation
-- RCS : en attente de validation
-- Numero TVA intracommunautaire : en attente de validation, si applicable
-- Directeur de la publication : en attente de validation
-- Email : contact@winelio.app
-- Telephone : en attente de validation
+- Dénomination sociale : EXASUD
+- Forme juridique : société par actions simplifiée (SAS)
+- Capital social : 7 622,45 euros
+- Siège social : 133 rue des Thons, 11100 Narbonne, France
+- SIREN : 422 432 864 — SIRET du siège : 422 432 864 00029
+- RCS : Narbonne 422 432 864
+- Numéro de TVA intracommunautaire : FR06422432864
+- Directeur de la publication : Christophe Carlier, président d’EXASUD
+- Adresse e-mail : contact@winelio.app
+- Téléphone : 06 45 59 98 17
 
-Ci-apres "Winelio".
+Ci-après « Winelio ».
 
-## 2. Hebergement
+## 2. Hébergement
 
-Le service est heberge par :
+Le service est hébergé par :
 
-- Hebergeur applicatif / infrastructure : en attente de validation
-- Adresse : en attente de validation
-- Telephone : en attente de validation
-- Site web : en attente de validation
+- Hébergeur : Hostinger International Ltd
+- Adresse : 61 Lordou Vironos Street, 6023 Larnaca, Chypre
+- Site web : https://www.hostinger.fr
 
-La base de donnees et certains services techniques peuvent etre operes sur une infrastructure Supabase auto-hebergee par Winelio ou pour son compte.
+La base de données et certains services techniques peuvent être opérés sur une infrastructure Supabase auto-hébergée par Winelio ou pour son compte.
 
-## 3. Activite du service
+## 3. Activité du service
 
-Winelio est une plateforme numerique de mise en relation professionnelle par recommandation. Elle permet notamment :
+Winelio est une plateforme numérique de mise en relation professionnelle par recommandation. Elle permet notamment :
 
-- a des utilisateurs de recommander des professionnels ;
-- a des professionnels de recevoir et suivre des opportunites commerciales ;
-- a Winelio de percevoir une commission d'intermédiation lorsque les conditions contractuelles sont reunies ;
-- a certains utilisateurs eligibles de recevoir des reversements lies a des prestations reelles, facturees et payees.
+- à des utilisateurs de recommander des professionnels ;
+- à des professionnels de recevoir et suivre des opportunités commerciales ;
+- à Winelio de percevoir une commission d’intermédiation lorsque les conditions contractuelles sont réunies ;
+- à certains utilisateurs éligibles de recevoir des reversements liés à des prestations réelles, facturées et payées.
 
-Winelio n'execute pas les prestations proposees par les professionnels references et n'est pas partie au contrat conclu entre le client final et le professionnel.
+Winelio n’exécute pas les prestations proposées par les professionnels référencés et n’est pas partie au contrat conclu entre le client final et le professionnel.
 
-## 4. Propriete intellectuelle
+## 4. Propriété intellectuelle
 
-L'ensemble des elements composant le service Winelio, notamment les textes, interfaces, bases de donnees, logiciels, marques, logos, graphismes, contenus, structures et developpements techniques, est protege par le droit de la propriete intellectuelle.
+L’ensemble des éléments composant le service Winelio, notamment les textes, interfaces, bases de données, logiciels, marques, logos, graphismes, contenus, structures et développements techniques, est protégé par le droit de la propriété intellectuelle.
 
-Toute reproduction, representation, adaptation, extraction, diffusion ou exploitation non autorisee, totale ou partielle, est interdite.
+Toute reproduction, représentation, adaptation, extraction, diffusion ou exploitation non autorisée, totale ou partielle, est interdite.
 
-Le nom "Winelio", ses logos et signes distinctifs sont proteges ou en cours de protection. Aucun droit d'utilisation n'est accorde sans autorisation ecrite prealable.
+Le nom « Winelio », ses logos et signes distinctifs sont protégés ou en cours de protection. Aucun droit d’utilisation n’est accordé sans autorisation écrite préalable.
 
 ## 5. Signalement et contact
 
-Pour toute question relative au service, aux contenus, a une mise en relation ou a un signalement, Winelio peut etre contacte a l'adresse :
+Pour toute question relative au service, aux contenus, à une mise en relation ou à un signalement, Winelio peut être contactée à l’adresse :
 
 contact@winelio.app
 
-Pour les demandes relatives aux donnees personnelles :
+Les demandes relatives aux données personnelles peuvent être adressées à la même adresse. Elles sont traitées dans les conditions prévues par la Politique de confidentialité.
 
-Contact RGPD en attente de validation. Dans l'intervalle, les demandes peuvent etre adressees a contact@winelio.app.
+## 6. Références légales
 
-## 6. References legales
+Ces mentions légales sont établies notamment au regard de l’article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique.
 
-Ces mentions legales sont etablies notamment au regard de l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'economie numerique.
-
-Source : https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044067469
+Source : https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044067469

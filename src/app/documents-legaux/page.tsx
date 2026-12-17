@@ -73,8 +73,8 @@ export default async function LegalDocumentsIndexPage() {
             Documents légaux
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-winelio-gray">
-            Retrouvez les textes applicables à l'utilisation de Winelio, aux professionnels,
-            au programme d'affiliation et au traitement des données personnelles.
+            Retrouvez les textes applicables à l’utilisation de Winelio, aux professionnels,
+            au programme d’affiliation et au traitement des données personnelles.
           </p>
         </section>
 
