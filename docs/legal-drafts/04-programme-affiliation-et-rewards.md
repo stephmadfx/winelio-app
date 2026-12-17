@@ -54,12 +54,12 @@ Les codes de parrainage supprimés peuvent être réservés définitivement afin
 Sous réserve de validation commerciale et comptable, la commission d’intermédiation Winelio peut être répartie selon le schéma suivant :
 
 - recommandeur direct : 60 % de la commission d’intermédiation Winelio ;
-- sponsor de niveau 1 : 3 % ;
-- sponsor de niveau 2 : 3 % ;
-- sponsor de niveau 3 : 3 % ;
-- sponsor de niveau 4 : 3 % ;
-- sponsor de niveau 5 : 3 % ;
-- bonus du sponsor du professionnel : 1 %.
+- parrain de niveau 1 : 3 % ;
+- parrain de niveau 2 : 3 % ;
+- parrain de niveau 3 : 3 % ;
+- parrain de niveau 4 : 3 % ;
+- parrain de niveau 5 : 3 % ;
+- bonus du parrain du professionnel : 1 %.
 
 Cette répartition correspond au plan standard actif applicable au 22 octobre 2026.
 
@@ -91,7 +91,7 @@ Le traitement dépend du plan de compensation en vigueur au moment de l’opéra
 
 ## 8. Bonus d’affiliation professionnel
 
-Lorsqu’un professionnel rejoint Winelio grâce à un utilisateur et génère ensuite une commission d’intermédiation Winelio, un bonus peut être attribué au sponsor du professionnel.
+Lorsqu’un professionnel rejoint Winelio grâce à un utilisateur et génère ensuite une commission d’intermédiation Winelio, un bonus peut être attribué au parrain du professionnel.
 
 Le parrain du professionnel reçoit automatiquement 1 % de chaque commission d’intermédiation Winelio effectivement encaissée pour une affaire aboutie de ce professionnel, même lorsqu’un autre membre est le recommandeur. Ce bonus est crédité en euros dans son portefeuille.
 
@@ -109,6 +109,8 @@ Les retraits sont soumis :
 - aux contrôles anti-fraude ;
 - aux délais bancaires et techniques ;
 - aux frais affichés dans l’application.
+
+Les retraits sont effectués par virement bancaire. Chaque demande de retrait doit être comprise entre 10 euros et 10 000 euros, dans la limite du solde disponible.
 
 Sauf modification affichée :
 

@@ -2,7 +2,7 @@
 
 Dernière mise à jour : 17 décembre 2026
 
-Historique des mises à jour : fil national d’actualité (section 7.1) le 30 octobre 2026 ; membres en ligne de la communauté (section 7.2) le 3 décembre 2026 ; assistant vocal de recommandation (section 7.3), identification du responsable du traitement et liste des prestataires le 17 décembre 2026.
+Historique des mises à jour : fil national d’actualité (section 7.1) le 30 octobre 2026 ; membres en ligne de la communauté (section 7.2) le 3 décembre 2026 ; assistant vocal de recommandation (section 7.3), identification du responsable du traitement, liste des prestataires, lieux de traitement et cookies le 17 décembre 2026.
 
 ## 1. Objet
 
@@ -43,10 +43,10 @@ Winelio peut traiter les catégories de données suivantes, selon le rôle de la
 
 - identité : nom, prénom, date de naissance lorsque nécessaire ;
 - coordonnées : adresse e-mail, téléphone, adresse postale, zone géographique ou zone d’intervention ;
-- données de compte : identifiant, rôle, statut professionnel, sponsor, code parrain, historique d’acceptation des documents contractuels ;
+- données de compte : identifiant, rôle, statut professionnel, parrain, code parrain, historique d’acceptation des documents contractuels ;
 - données professionnelles : SIRET, SIREN, dénomination, catégorie, zone d’intervention, justificatifs, assurances, informations publiques d’entreprise, statut de vérification ;
 - données de recommandation : description du besoin, contact recommandé, professionnel pressenti, statut, montant du devis ou de la facture, historique des étapes, commentaires opérationnels ;
-- données financières : cagnotte, commissions d’intermédiation, retraits, frais, informations nécessaires à l’exécution d’un reversement ;
+- données financières : portefeuille, commissions d’intermédiation, retraits, frais, informations nécessaires à l’exécution d’un reversement ;
 - données de paiement : informations traitées par les prestataires de paiement, sans stockage par Winelio des données complètes de carte bancaire ;
 - données de signature et de preuve : date, heure, adresse IP, version du document accepté, preuve d’acceptation, empreinte du document si applicable ;
 - données techniques : adresse IP, journaux de connexion, navigateur, terminal, horodatages, événements de sécurité ;
@@ -89,11 +89,11 @@ Les durées ci-dessous sont publiées en attente de validation finale.
 
 | Traitement | Finalité | Base légale | Durée indicative |
 | --- | --- | --- | --- |
-| Création et gestion du compte | Authentifier l’utilisateur, gérer le profil, les rôles, le sponsor et l’accès aux fonctionnalités | Exécution du contrat ou mesures précontractuelles | Durée du compte, puis archivage jusqu’à 5 ans pour preuve et litiges |
-| Parrainage obligatoire et réseau | Vérifier le code parrain, rattacher le compte à un sponsor, prévenir les abus du réseau | Exécution du contrat et intérêt légitime de sécurisation | Durée du compte, puis jusqu’à 5 ans après la dernière activité |
+| Création et gestion du compte | Authentifier l’utilisateur, gérer le profil, les rôles, le parrain et l’accès aux fonctionnalités | Exécution du contrat ou mesures précontractuelles | Durée du compte, puis archivage jusqu’à 5 ans pour preuve et litiges |
+| Parrainage obligatoire et réseau | Vérifier le code parrain, rattacher le compte à un parrain, prévenir les abus du réseau | Exécution du contrat et intérêt légitime de sécurisation | Durée du compte, puis jusqu’à 5 ans après la dernière activité |
 | Recommandations et mise en relation | Transmettre une opportunité, suivre le workflow, notifier les parties, documenter l’avancement | Exécution du contrat et intérêt légitime des parties à organiser la mise en relation | Durée de traitement de la recommandation, puis jusqu’à 5 ans pour preuve |
 | Gestion des professionnels | Vérifier le SIRET, la catégorie, la zone, les justificatifs et le statut professionnel | Exécution du contrat, obligation légale selon l’activité, intérêt légitime de sécurisation | Durée du compte professionnel, puis jusqu’à 5 ans, ou plus si obligation légale |
-| Commissions d’intermédiation, wallet et retraits | Calculer les commissions d’intermédiation, gérer les soldes, valider les demandes de retrait, prévenir la fraude | Exécution du contrat, obligations légales comptables et fiscales, intérêt légitime anti-fraude | Données opérationnelles pendant la relation, pièces comptables jusqu’à 10 ans |
+| Commissions d’intermédiation, portefeuille et retraits | Calculer les commissions d’intermédiation, gérer les soldes, valider les demandes de retrait, prévenir la fraude | Exécution du contrat, obligations légales comptables et fiscales, intérêt légitime anti-fraude | Données opérationnelles pendant la relation, pièces comptables jusqu’à 10 ans |
 | Paiements | Exécuter ou faciliter les paiements, encaissements, reversements et relances | Exécution du contrat, obligations légales, intérêt légitime de recouvrement | Selon le prestataire et les obligations comptables, justificatifs jusqu’à 10 ans |
 | E-mails transactionnels et notifications | Envoyer les codes de connexion, invitations, alertes, relances et informations de suivi | Exécution du contrat et intérêt légitime | Durée nécessaire à l’envoi et à la preuve, puis jusqu’à 3 ans selon le contexte |
 | Mesure d’ouverture et de clic des e-mails | Suivre la délivrabilité, sécuriser les envois, prouver l’envoi, améliorer les relances | Intérêt légitime, sous réserve du droit d’opposition | Jusqu’à 13 mois pour les traceurs, ou jusqu’à la durée de preuve applicable |
@@ -158,12 +158,13 @@ Les sous-traitants doivent traiter les données uniquement sur instruction de Wi
 
 Principaux prestataires utilisés :
 
-- Hostinger : hébergement du serveur de l’application et de la base de données Supabase auto-hébergée ;
+- Hostinger : hébergement du serveur de l’application et de la base de données Supabase auto-hébergée, dans un centre de données situé à Paris ;
 - Cloudflare : nom de domaine, protection du site et stockage de fichiers (photos de profil, logos, médias) ;
 - Amazon Web Services (Amazon SES, région de Paris) : envoi des e-mails transactionnels et des newsletters ;
 - Stripe : paiements par carte et encaissement des commissions d’intermédiation ;
 - Sentry : supervision technique et suivi des erreurs ;
 - Apple et Google (Firebase Cloud Messaging) : notifications push sur les applications mobiles ;
+- service de notification de l’éditeur du navigateur utilisé (Apple, Google, Mozilla ou Microsoft) : notifications dans le navigateur ;
 - Groq, Google (Gemini) et Mistral AI : transcription et analyse des demandes faites à l’assistant vocal ;
 - Gradium, Google et Mistral AI : synthèse vocale des réponses de l’assistant.
 
@@ -173,7 +174,15 @@ Certains prestataires peuvent traiter des données hors Union européenne ou dan
 
 Dans ce cas, Winelio met en place ou vérifie l’existence de garanties appropriées, notamment les clauses contractuelles types de la Commission européenne, des règles d’entreprise contraignantes, des mesures supplémentaires de sécurité ou le recours à des prestataires offrant des garanties conformes au RGPD.
 
-Point en attente de validation finale : confirmer les pays de traitement de chaque prestataire et les garanties contractuelles applicables.
+Lieux de traitement des principaux prestataires :
+
+- Hostinger et Amazon SES : en France (région de Paris) ;
+- Cloudflare : réseau mondial, société établie aux États-Unis ;
+- Stripe, Sentry, Groq, Apple et Google : traitements pouvant avoir lieu aux États-Unis ;
+- Mistral AI et Gradium : sociétés établies en France, dont les traitements peuvent avoir lieu dans ou hors de l’Union européenne selon leurs infrastructures ;
+- éditeurs de navigateurs : selon le service de notification du navigateur utilisé.
+
+Pour les transferts vers les États-Unis, Winelio s’appuie sur la certification du prestataire au cadre de protection des données UE–États-Unis (Data Privacy Framework) lorsqu’elle existe et, à défaut, sur les clauses contractuelles types de la Commission européenne prévues par les conditions de traitement des données du prestataire.
 
 ## 11. Droits des personnes
 
@@ -210,15 +219,13 @@ Source :
 
 ## 13. Cookies et traceurs
 
-Winelio peut utiliser des cookies ou traceurs :
+Winelio utilise uniquement des cookies et traceurs nécessaires au fonctionnement du service :
 
-- strictement nécessaires au fonctionnement du service ;
-- d’authentification et de sécurité ;
-- de préférence utilisateur ;
-- de mesure d’audience ;
-- éventuellement de marketing ou de suivi, sous réserve du consentement lorsque requis.
+- cookies de session et d’authentification ;
+- traceurs de sécurité, notamment ceux déposés par Cloudflare pour protéger le site et par Stripe sur les pages d’enregistrement de carte pour prévenir la fraude ;
+- stockage local, sur votre appareil, de préférences d’affichage, du dernier e-mail utilisé pour se connecter et du code parrain reçu.
 
-Les traceurs non strictement nécessaires sont soumis à information et, lorsque la loi l’exige, au consentement préalable.
+Winelio n’utilise à ce jour aucun traceur de mesure d’audience ni de publicité. Si de tels traceurs étaient ajoutés, ils seraient soumis à information et, lorsque la loi l’exige, à votre consentement préalable.
 
 Source :
 

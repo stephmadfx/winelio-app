@@ -12,7 +12,7 @@ Winelio est une plateforme de mise en relation professionnelle par recommandatio
 - la recommandation de professionnels à des contacts ou clients potentiels ;
 - le suivi d’opportunités commerciales ;
 - l’accès à un réseau de parrainage limité à cinq niveaux ;
-- l’affichage d’une cagnotte et, sous conditions, la demande de reversement de commissions d’intermédiation.
+- l’affichage d’un portefeuille et, sous conditions, la demande de reversement de commissions d’intermédiation.
 
 Winelio agit comme opérateur de plateforme et intermédiaire de mise en relation. Winelio ne fournit pas elle-même les prestations proposées par les professionnels et n’est pas partie au contrat conclu entre un client final et un professionnel.
 
@@ -104,9 +104,9 @@ Cette règle vise notamment à éviter tout mécanisme prohibé de type vente py
 
 Source : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032227258
 
-## 9. Cagnotte, gains affichés et retraits
+## 9. Portefeuille, gains affichés et retraits
 
-Les montants affichés dans le wallet ou la cagnotte peuvent comprendre :
+Les montants affichés dans le portefeuille peuvent comprendre :
 
 - des commissions d’intermédiation acquises ;
 - des commissions d’intermédiation en attente ;
@@ -121,6 +121,8 @@ Les retraits sont soumis :
 - aux obligations fiscales, sociales, comptables et de lutte contre le blanchiment applicables ;
 - aux informations de paiement fournies par l’utilisateur ;
 - aux frais de retrait prévus dans l’application.
+
+Les retraits sont effectués par virement bancaire sur le compte indiqué par l’utilisateur. Chaque demande de retrait doit être comprise entre 10 euros et 10 000 euros, dans la limite du solde disponible.
 
 Sauf modification affichée dans l’application :
 

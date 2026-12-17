@@ -30,13 +30,13 @@ Winelio peut vérifier ces informations, notamment via des bases publiques, des 
 
 Winelio peut refuser, suspendre ou déréférencer un professionnel si les informations fournies sont inexactes, incomplètes, non vérifiables ou incompatibles avec les obligations légales applicables.
 
-## 3. Exclusion ou parcours spécifique des professions réglementées
+## 3. Parcours spécifique des professions réglementées
 
-Certaines activités réglementées peuvent nécessiter des conditions spécifiques.
+Certaines activités réglementées nécessitent des conditions spécifiques.
 
-Les activités soumises à la loi n° 70-9 du 2 janvier 1970, dite loi Hoguet, notamment certaines opérations immobilières, sont exclues du parcours standard tant qu’un cadre juridique spécifique n’a pas été validé par Winelio.
+Les professionnels dont l’activité relève de la loi n° 70-9 du 2 janvier 1970, dite loi Hoguet, notamment les agents immobiliers, suivent un parcours d’inscription dédié. Pour activer leur compte professionnel, ils doivent signer électroniquement, avec horodatage, les CGU Agents Immobiliers, qui complètent les présentes Conditions Professionnels.
 
-Si Winelio ouvre un parcours dédié aux agents immobiliers ou professions assimilées, celui-ci devra faire l’objet de conditions spécifiques, d’une signature adaptée et, le cas échéant, de contrôles relatifs à la carte professionnelle, aux mandats, à l’assurance et à la garantie financière.
+Winelio peut demander à tout moment la justification de la carte professionnelle, des mandats, de l’assurance de responsabilité civile professionnelle et de la garantie financière exigées par cette réglementation, et suspendre le compte professionnel en leur absence.
 
 ## 4. Nature du service Winelio
 
@@ -88,7 +88,9 @@ La commission est calculée pour chaque affaire prise individuellement, par tran
 
 Le taux de 5 % s’applique donc uniquement à la fraction du montant TTC dépassant 25 000 euros TTC. La tranche jusqu’à 25 000 euros TTC reste toujours soumise au taux de 10 %.
 
-Exemple : pour une affaire de 30 000 euros TTC, la commission est de 10 % × 25 000 euros, soit 2 500 euros, plus 5 % × 5 000 euros, soit 250 euros, pour un total de 2 750 euros.
+La commission ainsi calculée s’entend TVA incluse : c’est un montant TTC, dont la part hors taxes et la TVA au taux en vigueur sont détaillées sur la facture.
+
+Exemple : pour une affaire de 30 000 euros TTC, la commission est de 10 % × 25 000 euros, soit 2 500 euros, plus 5 % × 5 000 euros, soit 250 euros, pour un total de 2 750 euros TTC.
 
 Ce barème s’applique à toute commission d’intermédiation calculée à compter du 26 novembre 2026, date d’entrée en vigueur de ce barème.
 

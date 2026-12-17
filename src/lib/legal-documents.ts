@@ -18,7 +18,7 @@ export const legalDocuments: LegalDocumentMeta[] = [
   {
     slug: "conditions-generales-utilisation",
     title: "Conditions générales d’utilisation",
-    description: "Règles d’accès, de compte, de recommandation, de wallet et d’usage de Winelio.",
+    description: "Règles d’accès, de compte, de recommandation, de portefeuille et d’usage de Winelio.",
     fileName: "02-cgu-utilisateurs.md",
   },
   {
@@ -30,7 +30,7 @@ export const legalDocuments: LegalDocumentMeta[] = [
   {
     slug: "programme-affiliation-rewards",
     title: "Règlement du programme d’affiliation",
-    description: "Répartition des commissions d’intermédiation, réseau MLM, bonus du parrain du professionnel, retraits et règles anti-fraude.",
+    description: "Répartition des commissions d’intermédiation, parrainage sur cinq niveaux, bonus du parrain du professionnel, retraits et règles anti-fraude.",
     fileName: "04-programme-affiliation-et-rewards.md",
   },
   {
