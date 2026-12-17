@@ -85,9 +85,7 @@ Winelio peut supprimer, bloquer ou limiter le traitement d’une recommandation 
 
 Les données ne sont conservées que pendant la durée nécessaire aux finalités poursuivies, puis supprimées ou archivées lorsque cela est requis pour respecter une obligation légale, établir une preuve ou gérer un litige.
 
-Les durées ci-dessous sont publiées en attente de validation finale.
-
-| Traitement | Finalité | Base légale | Durée indicative |
+| Traitement | Finalité | Base légale | Durée de conservation |
 | --- | --- | --- | --- |
 | Création et gestion du compte | Authentifier l’utilisateur, gérer le profil, les rôles, le parrain et l’accès aux fonctionnalités | Exécution du contrat ou mesures précontractuelles | Durée du compte, puis archivage jusqu’à 5 ans pour preuve et litiges |
 | Parrainage obligatoire et réseau | Vérifier le code parrain, rattacher le compte à un parrain, prévenir les abus du réseau | Exécution du contrat et intérêt légitime de sécurisation | Durée du compte, puis jusqu’à 5 ans après la dernière activité |

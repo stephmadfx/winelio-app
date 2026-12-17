@@ -241,4 +241,6 @@ Les présentes Conditions Professionnels sont soumises au droit français.
 
 En cas de litige entre professionnels, les parties rechercheront une solution amiable pendant un délai de 30 jours.
 
-À défaut d’accord, le litige sera soumis aux juridictions compétentes dans les conditions du droit commun. Une clause attributive de compétence pourra être ajoutée après validation du tribunal compétent.
+**À défaut d’accord, lorsque le Professionnel a la qualité de commerçant, tout litige relatif aux présentes Conditions Professionnels relève de la compétence exclusive du tribunal de commerce de Narbonne.**
+
+Dans les autres cas, le litige est soumis aux juridictions compétentes dans les conditions du droit commun.

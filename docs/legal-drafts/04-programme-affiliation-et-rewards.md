@@ -51,7 +51,7 @@ Les codes de parrainage supprimés peuvent être réservés définitivement afin
 
 ## 5. Répartition de la commission d’intermédiation
 
-Sous réserve de validation commerciale et comptable, la commission d’intermédiation Winelio peut être répartie selon le schéma suivant :
+La commission d’intermédiation Winelio est répartie selon le schéma suivant :
 
 - recommandeur direct : 60 % de la commission d’intermédiation Winelio ;
 - parrain de niveau 1 : 3 % ;
