@@ -270,17 +270,11 @@ function renderRoleBadge(badge: string, messageType?: MessageItem["messageType"]
       </span>
     );
   }
-  if (badge === "admin") {
+  // Les fondateurs (les trois associés) s'affichent comme l'équipe, sans mention « Fondateur ».
+  if (badge === "admin" || badge === "founder") {
     return (
       <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-winelio-orange">
         Équipe Winelio
-      </span>
-    );
-  }
-  if (badge === "founder") {
-    return (
-      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">
-        Fondateur
       </span>
     );
   }
