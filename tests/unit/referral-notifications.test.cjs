@@ -202,14 +202,18 @@ test("mot de passe : refus, échec partiel, reprise, doublon et changement ordin
     if (patch.user_metadata) user.user_metadata = patch.user_metadata;
     return { error: null };
   };
+  let sessionUser = null;
   const route = load("src/app/api/auth/set-password/route.ts", {
-    "@/lib/supabase/server": { createClient: async () => ({ auth: { getUser: async () => ({ data: { user } }) } }) },
+    "@/lib/supabase/server": { createClient: async () => ({ auth: { getUser: async () => ({ data: { user: sessionUser } }) } }) },
     "@/lib/supabase/admin": { supabaseAdmin: s.db },
     "@/lib/notify-new-referral": { notifyNewReferral: async () => {} },
   });
   const submit = async patch => (await route.POST({ json: async () => ({
-    activation: true, termsAccepted: true, password: crypto.randomUUID(), ...patch,
+    activation: true, activationUserId: user.id, termsAccepted: true, password: crypto.randomUUID(), ...patch,
   }) })).status;
+  assert.equal(await submit(), 401);
+  sessionUser = user;
+  assert.equal(await submit({ activationUserId: "other" }), 409);
   assert.equal(await submit({ password: "" }), 400);
   assert.equal(await submit({ termsAccepted: false }), 400);
   assert.equal(await submit(), 500);
@@ -363,4 +367,22 @@ test("fiche administration : motif du refus réservé au super_admin et aux doss
   }
   s.tables.recommendations_real = [];
   await assert.rejects(render, /notFound/);
+});
+
+test("activation : seul le compte confirmé en attente reçoit le formulaire", async () => {
+  const pending = { id: "member", email: "member@example.org", email_confirmed_at: "2026-12-17", user_metadata: { requires_password_setup: true } };
+  let user = pending;
+  let error = null;
+  const page = load("src/app/auth/create-password/page.tsx", {
+    "@/lib/supabase/server": { createClient: async () => ({ auth: { getUser: async () => ({ data: { user }, error }) } }) },
+    "./activation-form": { default: () => null },
+  });
+  const account = async () => (await page.default()).props.account;
+  assert.deepEqual(await account(), { id: pending.id, email: pending.email });
+  error = new Error("offline");
+  assert.equal(await account(), null);
+  error = null;
+  for (user of [null, { ...pending, email_confirmed_at: null }, { ...pending, user_metadata: {} }]) {
+    assert.equal(await account(), null);
+  }
 });

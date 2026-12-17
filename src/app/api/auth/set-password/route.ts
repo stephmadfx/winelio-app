@@ -5,7 +5,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export async function POST(req: Request) {
   try {
-    const { password, termsAccepted, activation = false } = await req.json();
+    const { password, termsAccepted, activation = false, activationUserId } = await req.json();
 
     if (typeof password !== "string" || password.length < 8) {
       return NextResponse.json(
@@ -21,6 +21,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Non authentifié." }, { status: 401 });
     }
 
+    // Une autre invitation peut avoir remplacé la session dans un second onglet.
+    if (activation === true && activationUserId !== undefined && activationUserId !== user.id) {
+      return NextResponse.json({ error: "La session d’activation a changé." }, { status: 409 });
+    }
     const requiresPasswordSetup = user.user_metadata?.requires_password_setup === true;
     if (activation === true && !requiresPasswordSetup) {
       return NextResponse.json({ error: "Ce compte n’est pas en attente d’activation." }, { status: 409 });
