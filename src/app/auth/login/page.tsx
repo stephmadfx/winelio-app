@@ -98,23 +98,29 @@ function LoginForm() {
   const returnTo = searchParams.get("returnTo") || "";
   // Toute inscription crée un compte particulier, y compris depuis un lead.
   const [refCode, setRefCode] = useState<string | null>(null);
+  // Code reçu par un lien d'invitation : verrouillé dès qu'il est validé.
+  const [refFromLink, setRefFromLink] = useState(false);
   const [checkingPromo, setCheckingPromo] = useState(true);
 
   // Charger le code de parrainage fourni par une invitation.
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const urlRef = searchParams.get("ref");
+    // Un lien collé dans un SMS peut traîner un point, une parenthèse, un espace…
+    const cleanRef = (v: string) => v.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+    const urlRef = cleanRef(searchParams.get("ref") ?? "");
     if (urlRef) {
-      setRefCode(urlRef.trim().toUpperCase());
-      localStorage.setItem("winelio_ref", urlRef.trim().toUpperCase());
+      setRefCode(urlRef);
+      setRefFromLink(true);
+      localStorage.setItem("winelio_ref", urlRef);
       // État d'interface transféré après visionnage avant installation, sans effet sur les droits.
       if (navigator.userAgent.includes("WinelioNative/") && searchParams.get("video") === "1") {
         localStorage.setItem(PROMO_WATCHED_KEY, "1");
       }
     } else {
       const storedRef = localStorage.getItem("winelio_ref");
-      if (storedRef) {
-        setRefCode(storedRef.trim().toUpperCase());
+      if (storedRef && cleanRef(storedRef)) {
+        setRefCode(cleanRef(storedRef));
+        setRefFromLink(true);
       }
     }
   }, [searchParams]);
@@ -686,6 +692,7 @@ function LoginForm() {
                   name="sponsorCode"
                   type="text"
                   value={refCode ?? ""}
+                  readOnly={refFromLink && !!sponsorId}
                   onChange={(e) => {
                     const value = e.target.value.replace(/\s+/g, "").toUpperCase();
                     setSponsorId(null);
@@ -701,11 +708,11 @@ function LoginForm() {
                   spellCheck={false}
                   aria-describedby="sponsor-code-help"
                   placeholder="Code fourni par votre parrain"
-                  className="w-full rounded-2xl border border-gray-200 bg-winelio-light/70 px-4 py-3 text-winelio-dark placeholder:text-winelio-gray/60 focus:border-winelio-orange focus:outline-none focus:ring-4 focus:ring-winelio-orange/15"
+                  className="w-full rounded-2xl border border-gray-200 bg-winelio-light/70 px-4 py-3 text-winelio-dark placeholder:text-winelio-gray/60 focus:border-winelio-orange focus:outline-none focus:ring-4 focus:ring-winelio-orange/15 read-only:cursor-default read-only:border-winelio-orange/40 read-only:font-semibold"
                 />
                 <p id="sponsor-code-help" className="text-sm text-winelio-gray" aria-live="polite">
                   {sponsorId
-                    ? `Parrain validé : ${sponsorName || refCode}`
+                    ? `Parrain validé : ${sponsorName || refCode}${refFromLink ? " (code reçu par votre lien d'invitation)" : ""}`
                     : sponsorNotFound
                     ? "Code inconnu : vérifiez-le auprès de votre parrain."
                     : "Un code de parrainage valide est obligatoire. Demandez-le à votre parrain."}
