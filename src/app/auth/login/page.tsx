@@ -449,7 +449,7 @@ function LoginForm() {
       className="relative z-10 flex min-h-dvh flex-col justify-center overflow-y-auto px-4 py-8 sm:px-6"
       style={{ paddingBottom: kbPadding }}
     >
-      <div className="my-auto w-full max-w-md">
+      <div className="mx-auto my-auto w-full max-w-md">
 
         <div className="mb-8 flex justify-center">
           <WinelioLogo variant="color" height={40} />
