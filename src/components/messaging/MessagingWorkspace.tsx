@@ -101,6 +101,28 @@ const REACTION_META: Record<
 
 const EDIT_WINDOW_MS = 15 * 60 * 1000;
 
+// Liens cliquables réservés aux messages des super admins (badge « admin » fixé
+// côté serveur à la publication) : un membre ne peut pas diffuser de lien cliquable.
+const URL_PATTERN = /(https?:\/\/[^\s<]*[^\s<.,;:!?)\]'"»])/g;
+function renderMessageText(text: string, badge: string | null | undefined) {
+  if (badge !== "admin") return text;
+  return text.split(URL_PATTERN).map((part, i) =>
+    i % 2 === 1 ? (
+      <a
+        key={i}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        className="font-semibold text-winelio-orange underline underline-offset-2 break-all"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 const REPORT_OPTIONS: { value: string; label: string }[] = [
   { value: "non_compliant", label: "Message non conforme à la charte Winelio" },
   { value: "spam", label: "Spam ou démarchage extérieur" },
@@ -2197,7 +2219,7 @@ export function MessagingWorkspace({
                           )}
                           {msg.content && (
                             <p className="text-sm leading-relaxed text-winelio-dark whitespace-pre-wrap break-words">
-                              {msg.content}
+                              {renderMessageText(msg.content, msg.author.badge)}
                             </p>
                           )}
 
@@ -2366,7 +2388,7 @@ export function MessagingWorkspace({
                     <p className="font-bold text-sm text-winelio-dark">{threadParent.title}</p>
                   )}
                   <p className="text-xs text-winelio-dark whitespace-pre-wrap">
-                    {threadParent.content}
+                    {renderMessageText(threadParent.content, threadParent.author.badge)}
                   </p>
                 </div>
 
@@ -2413,7 +2435,7 @@ export function MessagingWorkspace({
                         </div>
 
                         <p className="text-xs text-winelio-dark whitespace-pre-wrap break-words pl-9">
-                          {rep.content}
+                          {renderMessageText(rep.content, rep.author.badge)}
                         </p>
 
                         <div className="pl-9">{renderMessengerReactionControl(rep, true)}</div>
