@@ -5,6 +5,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { CategoryOptions } from "@/components/category-options";
 import dynamic from "next/dynamic";
+import { createPortal } from "react-dom";
 import { claimPath } from "@/lib/claim-path";
 import { completeProOnboarding } from "@/app/(protected)/profile/actions";
 import { verifySiren, isValidSirenOrSiret, type SirenVerification } from "@/lib/siren";
@@ -176,14 +177,16 @@ export function ProOnboardingWizard({
       )}
 
       {/* Modale signature CGU Agents Immobiliers */}
-      {showSignatureModal && cguAgentsImmoDocumentId && (
+      {/* Portail vers body : sinon l'en-tête de l'app recouvre la modale */}
+      {showSignatureModal && cguAgentsImmoDocumentId && createPortal(
         <SignatureModal
           onSigned={async () => { setShowSignatureModal(false); await handleSubmit(); }}
           returnTo={claimPath(returnTo)}
           cguDocumentId={cguAgentsImmoDocumentId}
           sections={cguAgentsImmoSections}
           onClose={() => setShowSignatureModal(false)}
-        />
+        />,
+        document.body
       )}
     </div>
   );
