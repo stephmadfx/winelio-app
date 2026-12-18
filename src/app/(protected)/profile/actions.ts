@@ -290,7 +290,7 @@ export async function completeProOnboarding(data: {
   const { data: selectedCategory } = await supabaseAdmin.from("categories").select("is_hoguet").eq("id", data.category_id).maybeSingle();
   if (!selectedCategory) return { error: "Choisissez une catégorie professionnelle valide." };
   if (selectedCategory.is_hoguet) {
-    const { data: legal } = await supabaseAdmin.from("legal_documents").select("id").eq("title", "CGU Agents Immobiliers").eq("version", "1.0").maybeSingle();
+    const { data: legal } = await supabaseAdmin.from("legal_documents").select("id").eq("title", "CGU Agents Immobiliers").eq("version", "1.1").maybeSingle();
     const { data: signed } = legal ? await supabaseAdmin.from("pro_onboarding_events").select("id").eq("user_id", user.id).eq("document_id", legal.id).eq("event_type", "signature_completed").limit(1).maybeSingle() : { data: null };
     if (!signed) return { error: "Signez d’abord les CGU spécifiques à votre activité." };
   }

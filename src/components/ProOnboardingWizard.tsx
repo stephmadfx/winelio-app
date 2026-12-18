@@ -486,7 +486,7 @@ function Step3({
             En tant qu&apos;agent immobilier (loi Hoguet), tu dois signer électroniquement les CGU spécifiques à ton activité pour activer ton compte Pro.
           </p>
           <div className="bg-orange-50 border-l-4 border-winelio-orange rounded-r-xl p-4 mb-5 text-sm text-winelio-dark leading-relaxed">
-            Les CGU Agents Immobiliers encadrent l&apos;utilisation de la plateforme Winelio conformément à la loi Hoguet et aux obligations réglementaires de la profession. Une signature électronique avec horodatage certifié te sera demandée.
+            Les CGU Agents Immobiliers encadrent l&apos;utilisation de la plateforme Winelio conformément à la loi Hoguet et aux obligations réglementaires de la profession. Une signature électronique horodatée te sera demandée.
           </div>
         </>
       ) : (

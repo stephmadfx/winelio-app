@@ -46,7 +46,7 @@ export default async function ProOnboardingPage({ searchParams }: { searchParams
       .from("legal_documents")
       .select("id")
       .eq("title", "CGU Agents Immobiliers")
-      .eq("version", "1.0")
+      .eq("version", "1.1")
       .single(),
   ]);
 
